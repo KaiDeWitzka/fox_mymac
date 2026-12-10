@@ -1,7 +1,7 @@
-# CLAUDE.md — <projekt>
+# CLAUDE.md — fox_mymac
 
 Diese Datei wird automatisch geladen. Sie fasst die stehenden Regeln von Kai zusammen; Details stehen
-in `docs/produktionsreife/`. Platzhalter `<…>` beim Anlegen eines Projekts ersetzen.
+in `docs/produktionsreife/`.
 
 **Präzedenz bei Widerspruch:** Anweisung von Kai im Chat > `docs/produktionsreife/UEBERGABE.md` >
 Session-Brief (`AGENT-UEBERGABE.md`).
@@ -40,17 +40,8 @@ Session-Brief (`AGENT-UEBERGABE.md`).
 
 ## Projektspezifisch
 
-- **Gate:** `<gate-befehl>` (z. B. `bash scripts/gate.sh`). Muss vor jedem Push grün sein.
-- `<Stack, Startbefehl, Besonderheiten, Pflichtdokumente bei jedem Merge>`
-
----
-
-## Nur in coding_vorlage (beim Anlegen eines Projekts diesen Abschnitt löschen)
-
-- Dieses Repo ist die **Quelle der Vorlagen** unter `docs/produktionsreife/`. `UEBERGABE.md` wird hier
-  gepflegt und in die Projekt-Repos synchronisiert.
-- Platzhalter `<…>` in den Vorlagen **nicht** ersetzen, sie gehören den Projekt-Repos.
-- Keine projektspezifischen Inhalte in die Vorlagen schreiben.
-- Es gibt hier kein Gate und keine Tests, die Dateien sind reine Dokumentation. Änderungen am
-  Protokoll anschließend per Sync-PR in die Projekt-Repos übertragen, nur auf Anweisung von Kai.
-- Das Repo ist privat. Nur Kai ändert die Sichtbarkeit.
+- **Stack:** SwiftUI-macOS-App als Swift Package (`Package.swift`, Ziel macOS 14+), Start mit
+  `swift run`. Keine externen Abhängigkeiten.
+- **Gate:** kein automatisiertes Gate eingerichtet; Build auf dem Mac mit `swift build` prüfen.
+- **Besonderheiten:** Login-Items über `osascript`/System Events (Accessibility-Berechtigung nötig);
+  Garantie-Check bei Apple nur als Browser-Link (keine Netzwerkaufrufe aus der App).
