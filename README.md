@@ -1,7 +1,6 @@
 # fox_mymac
 
-macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme löst –
-"Onyx, aber mit besserer Optik".
+macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme löst.
 
 ## MVP-Use-Cases
 
