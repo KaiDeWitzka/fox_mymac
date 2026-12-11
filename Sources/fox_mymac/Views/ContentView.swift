@@ -1,0 +1,51 @@
+import SwiftUI
+
+enum Section: String, CaseIterable, Identifiable {
+    case dashboard = "Übersicht"
+    case storage = "Speicher"
+    case logs = "Log-Dateien"
+    case loginItems = "Login-Items"
+    case system = "Systeminfo"
+
+    var id: String { rawValue }
+
+    var systemImage: String {
+        switch self {
+        case .dashboard: "square.grid.2x2"
+        case .storage: "externaldrive"
+        case .logs: "doc.text"
+        case .loginItems: "person.badge.key"
+        case .system: "cpu"
+        }
+    }
+}
+
+struct ContentView: View {
+    @State private var selection: Section = .dashboard
+    @State private var scanner = DiskScanner()
+    @State private var logCleaner = LogCleaner()
+    @State private var loginItems = LoginItemsService()
+    @State private var systemInfo = SystemInfoService()
+
+    var body: some View {
+        NavigationSplitView {
+            List(Section.allCases, selection: $selection) { section in
+                Label(section.rawValue, systemImage: section.systemImage)
+            }
+            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+        } detail: {
+            switch selection {
+            case .dashboard:
+                DashboardView(systemInfo: systemInfo)
+            case .storage:
+                StorageView(scanner: scanner)
+            case .logs:
+                LogsView(cleaner: logCleaner)
+            case .loginItems:
+                LoginItemsView(service: loginItems)
+            case .system:
+                SystemInfoView(service: systemInfo)
+            }
+        }
+    }
+}

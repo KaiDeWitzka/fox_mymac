@@ -1,26 +1,32 @@
-# coding_vorlage
+# fox_mymac
 
-Template für neue Coding-Projekte von Kai. Flow: `<projekt-repo>` → Runtipi-Store (`foxhole`) direkt.
+macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme löst –
+"Onyx, aber mit besserer Optik".
+
+## MVP-Use-Cases
+
+- **A1 Speicher:** größte Ordner im Home-Verzeichnis + App-Caches unter `~/Library/Caches` inkl. Löschfunktion
+- **A3 Log-Dateien:** alte Logs (`~/Library/Logs`, DiagnosticReports, CrashReporter) finden und löschen
+- **B5 Login-Items:** Startprogramme (Login Items) anzeigen, hinzufügen und entfernen (über System Events, braucht Accessibility-Berechtigung)
+- **D13 Systeminfo:** CPU, RAM, GPU, Modell, Seriennummer, macOS-Version, Volume-Füllstand
+
+## Start
+
+```bash
+swift run
+```
+
+oder in Xcode öffnen (`Package.swift` als Projekt).
 
 ## Struktur
 
-- `CLAUDE.md` — wird von Claude Code automatisch geladen, bindet `KONTEXT.md` und
-  `AGENT-UEBERGABE.md` ein und fasst Präzedenz und harte Grenzen zusammen (generische Vorlage mit
-  Platzhaltern; der Abschnitt „Nur in coding_vorlage“ ist beim Anlegen eines Projekts zu löschen)
-- `docs/produktionsreife/UEBERGABE.md` — normatives Arbeitsprotokoll für Agenten (Abschnitte 9–11; in
-  Projekt-Repos als Abschnitt 9/10 eines größeren Übergabedokuments eingebettet, Platzhalter `<…>`
-  ersetzen)
-- `docs/produktionsreife/KONTEXT.md` — Standard-Kontextfenster, das alle teilnehmenden KIs als erste
-  Nachricht in einem neuen Chat bekommen
-- `docs/produktionsreife/AGENT-UEBERGABE.md` — Session-Brief für neue Chats (nur für neue Chats, nicht
-  normativ)
-- `docs/produktionsreife/review.md` — Vorlage für Review-Runden (Autor → Reviewer → Autor, siehe
-  UEBERGABE 9.6)
-- `docs/produktionsreife/STAND.md` — Vorlage Kampagnenstand (max. eine Seite, siehe UEBERGABE 9.8)
+- `Sources/fox_mymac/fox_mymacApp.swift` — App-Einstieg
+- `Sources/fox_mymac/Models/` — Datenmodelle
+- `Sources/fox_mymac/Services/` — Fachlogik (DiskScanner, LogCleaner, LoginItemsService, SystemInfoService)
+- `Sources/fox_mymac/Views/` — SwiftUI-Views inkl. ContentView-Navigation
+- `docs/produktionsreife/` — Kampagnen-Protokoll (UEBERGABE, KONTEXT, STAND, review)
 
-## Neues Projekt starten
+## Hinweise
 
-1. Repo aus dieser Vorlage anlegen.
-2. `CLAUDE.md` und `docs/produktionsreife/` übernehmen und alle Platzhalter (`<…>`) ersetzen. In
-   `CLAUDE.md` den Abschnitt „Nur in coding_vorlage“ löschen.
-3. Ersten Chat mit dem Text aus `KONTEXT.md` starten; Wellen erst nach Go von Kai beginnen.
+- Login-Items brauchen die Accessibility-Berechtigung des Tools.
+- Der Garantie-Check bei Apple wird nicht aus der App aufgerufen, sondern als Link im Browser geöffnet.
