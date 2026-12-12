@@ -50,7 +50,7 @@ struct LogsView: View {
                 Text("Ausgewählt: \(ByteCountFormatter.string(fromByteCount: cleaner.selectedBytes, countStyle: .file))")
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
-                    _ = try? cleaner.deleteSelected()
+                    cleaner.deleteSelected()
                 } label: {
                     Label("Ausgewählte löschen", systemImage: "trash")
                 }

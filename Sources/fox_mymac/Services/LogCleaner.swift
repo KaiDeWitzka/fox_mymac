@@ -1,4 +1,6 @@
 import Foundation
+import Observation
+import FoxMymacCore
 
 @MainActor
 @Observable
@@ -56,13 +58,12 @@ final class LogCleaner {
     }
 
     @discardableResult
-    func deleteSelected() throws -> Int {
-        var deleted = 0
-        for entry in entries where entry.isSelected {
-            try fileManager.removeItem(atPath: entry.path)
-            deleted += 1
-        }
-        entries.removeAll { $0.isSelected }
-        return deleted
+    func deleteSelected() -> DeletionOutcome {
+        let paths = entries.filter(\.isSelected).map(\.path)
+        let outcome = SafeDeleter(allowedRoots: scanRoots).delete(paths: paths)
+        let done = Set(outcome.deleted.map(\.originalPath))
+        entries.removeAll { done.contains($0.path) }
+        statusMessage = outcome.summary
+        return outcome
     }
 }

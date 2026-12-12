@@ -40,7 +40,7 @@ struct StorageView: View {
                     Text(entry.sizeText).font(.body.monospacedDigit())
                     if entry.isCache {
                         Button(role: .destructive) {
-                            try? scanner.deleteCache(entry)
+                            scanner.deleteCache(entry)
                         } label: {
                             Image(systemName: "trash")
                         }

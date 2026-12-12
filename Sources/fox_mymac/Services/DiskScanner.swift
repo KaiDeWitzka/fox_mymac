@@ -1,4 +1,6 @@
 import Foundation
+import Observation
+import FoxMymacCore
 
 @MainActor
 @Observable
@@ -11,6 +13,10 @@ final class DiskScanner {
 
     private let fileManager = FileManager.default
 
+    private var cacheRoot: URL {
+        URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Caches", isDirectory: true)
+    }
+
     func scan() async {
         guard !isScanning else { return }
         isScanning = true
@@ -18,7 +24,6 @@ final class DiskScanner {
         defer { isScanning = false }
 
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        let cacheRoot = home.appendingPathComponent("Library/Caches", isDirectory: true)
 
         var top: [StorageEntry] = []
         var total: Int64 = 0
@@ -65,8 +70,13 @@ final class DiskScanner {
         return total
     }
 
-    func deleteCache(_ entry: StorageEntry) throws {
-        try fileManager.removeItem(atPath: entry.path)
-        caches.removeAll { $0.id == entry.id }
+    @discardableResult
+    func deleteCache(_ entry: StorageEntry) -> DeletionOutcome {
+        let outcome = SafeDeleter(allowedRoots: [cacheRoot]).delete(paths: [entry.path])
+        if outcome.deleted.contains(where: { $0.originalPath == entry.path }) {
+            caches.removeAll { $0.id == entry.id }
+        }
+        statusMessage = outcome.summary
+        return outcome
     }
 }
