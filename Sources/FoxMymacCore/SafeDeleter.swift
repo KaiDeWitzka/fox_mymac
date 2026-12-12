@@ -44,7 +44,11 @@ public struct DeletionOutcome: Equatable, Sendable {
     }
 }
 
-/// Löscht Dateien und Ordner für die Speicher- und Log-Ansichten.
+/// Legt Dateien und Ordner der Speicher- und Log-Ansichten in den Papierkorb (W1).
+///
+/// - Nur Pfade unterhalb von `allowedRoots` werden angefasst, die Wurzeln selbst nie.
+/// - Ein Fehler bricht nicht ab: Jeder Pfad wird versucht, Fehler werden einzeln gemeldet.
+/// - Es wird nie endgültig gelöscht; gelöschte Objekte lassen sich aus dem Papierkorb zurückholen.
 public struct SafeDeleter: Sendable {
     public let allowedRoots: [URL]
 
@@ -52,18 +56,41 @@ public struct SafeDeleter: Sendable {
         self.allowedRoots = allowedRoots
     }
 
-    // Stand vor W1, Verhalten aus LogCleaner.deleteSelected übernommen:
-    // endgültig löschen, beim ersten Fehler abbrechen.
     public func delete(paths: [String]) -> DeletionOutcome {
         var outcome = DeletionOutcome()
         for path in paths {
+            let url = URL(fileURLWithPath: path).standardizedFileURL
+            guard isInsideAllowedRoot(url) else {
+                outcome.failures.append(DeletionFailure(path: path, reason: "liegt außerhalb der erlaubten Ordner"))
+                continue
+            }
             do {
-                try FileManager.default.removeItem(atPath: path)
-                outcome.deleted.append(DeletedItem(originalPath: path, trashPath: nil))
+                let trashPath = try moveToTrash(url)
+                outcome.deleted.append(DeletedItem(originalPath: path, trashPath: trashPath))
             } catch {
-                break
+                outcome.failures.append(DeletionFailure(path: path, reason: error.localizedDescription))
             }
         }
         return outcome
+    }
+
+    func isInsideAllowedRoot(_ url: URL) -> Bool {
+        let path = url.path
+        return allowedRoots.contains { root in
+            let rootPath = root.standardizedFileURL.path
+            let prefix = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+            return path.hasPrefix(prefix) && path.count > prefix.count
+        }
+    }
+
+    private func moveToTrash(_ url: URL) throws -> String? {
+        #if os(macOS)
+        var resulting: NSURL?
+        try FileManager.default.trashItem(at: url, resultingItemURL: &resulting)
+        return resulting?.path
+        #else
+        // Kein Papierkorb verfügbar: lieber nicht löschen als endgültig löschen.
+        throw CocoaError(.featureUnsupported)
+        #endif
     }
 }

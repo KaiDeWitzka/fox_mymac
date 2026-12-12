@@ -2,6 +2,15 @@ import SwiftUI
 
 struct LogsView: View {
     @Bindable var cleaner: LogCleaner
+    @State private var confirmDeletion = false
+
+    private var selectedCount: Int {
+        cleaner.entries.filter(\.isSelected).count
+    }
+
+    private var selectedSizeText: String {
+        ByteCountFormatter.string(fromByteCount: cleaner.selectedBytes, countStyle: .file)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -26,6 +35,7 @@ struct LogsView: View {
                     HStack {
                         Toggle("", isOn: $entry.isSelected)
                             .labelsHidden()
+                            .accessibilityLabel("\(entry.name) auswählen")
                         VStack(alignment: .leading) {
                             Text(entry.name).font(.headline)
                             Text(entry.path)
@@ -47,18 +57,29 @@ struct LogsView: View {
                 Text(cleaner.statusMessage)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("Ausgewählt: \(ByteCountFormatter.string(fromByteCount: cleaner.selectedBytes, countStyle: .file))")
+                Text("Ausgewählt: \(selectedSizeText)")
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
-                    cleaner.deleteSelected()
+                    confirmDeletion = true
                 } label: {
-                    Label("Ausgewählte löschen", systemImage: "trash")
+                    Label("In den Papierkorb legen", systemImage: "trash")
                 }
                 .buttonStyle(.borderedProminent)
-                .disabled(cleaner.selectedBytes == 0)
+                .disabled(selectedCount == 0)
             }
         }
         .padding(24)
+        .confirmationDialog(
+            "\(selectedCount) Dateien in den Papierkorb legen?",
+            isPresented: $confirmDeletion
+        ) {
+            Button("In den Papierkorb legen (\(selectedSizeText))", role: .destructive) {
+                cleaner.deleteSelected()
+            }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Die Dateien lassen sich aus dem Papierkorb wiederherstellen.")
+        }
         .onAppear {
             if cleaner.entries.isEmpty && !cleaner.isScanning {
                 Task { await cleaner.scan() }

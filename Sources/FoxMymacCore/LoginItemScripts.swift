@@ -20,20 +20,35 @@ public enum LoginItemScripts {
         return OsascriptInvocation(arguments: ["-e", script])
     }
 
-    // Stand vor W1, unverändert aus LoginItemsService übernommen.
+    // Werte stehen nie im Skripttext, sondern kommen über argv an (W1). Ein Name wie
+    // `x" & (do shell script "…") & "` bleibt so ein harmloser String.
     public static func remove(name: String) -> OsascriptInvocation {
         let script = """
-        tell application "System Events" to delete login item "\(name)"
+        on run argv
+            tell application "System Events" to delete login item (item 1 of argv)
+        end run
         """
-        return OsascriptInvocation(arguments: ["-e", script])
+        return OsascriptInvocation(script: script, values: [name])
     }
 
-    // Stand vor W1, unverändert aus LoginItemsService übernommen.
+    /// Fügt eine App als Login-Item hinzu. Erlaubt sind nur absolute Pfade auf ein `.app`-Bundle.
     public static func add(appPath: String) throws -> OsascriptInvocation {
+        try validateAppPath(appPath)
         let script = """
-        tell application "System Events" to make login item at end with properties {path:"\(appPath)"}
+        on run argv
+            tell application "System Events" to make login item at end with properties {path:(item 1 of argv), hidden:false}
+        end run
         """
-        return OsascriptInvocation(arguments: ["-e", script])
+        return OsascriptInvocation(script: script, values: [appPath])
+    }
+
+    public static func validateAppPath(_ path: String) throws {
+        guard path.hasPrefix("/") else { throw AppPathError.notAbsolute }
+        var trimmed = path
+        while trimmed.count > 1 && trimmed.hasSuffix("/") {
+            trimmed.removeLast()
+        }
+        guard trimmed.lowercased().hasSuffix(".app") else { throw AppPathError.notAnApplication }
     }
 
     /// Zerlegt die Ausgabe von `list()` in Name und Pfad.
