@@ -3,6 +3,7 @@ import SwiftUI
 struct StorageView: View {
     @Bindable var scanner: DiskScanner
     @State private var showCaches = false
+    @State private var pendingDeletion: StorageEntry?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -40,12 +41,13 @@ struct StorageView: View {
                     Text(entry.sizeText).font(.body.monospacedDigit())
                     if entry.isCache {
                         Button(role: .destructive) {
-                            try? scanner.deleteCache(entry)
+                            pendingDeletion = entry
                         } label: {
                             Image(systemName: "trash")
                         }
                         .buttonStyle(.borderless)
-                        .help("Cache löschen")
+                        .help("Cache in den Papierkorb legen")
+                        .accessibilityLabel("Cache \(entry.name) in den Papierkorb legen")
                     }
                 }
                 .padding(.vertical, 2)
@@ -55,6 +57,24 @@ struct StorageView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(24)
+        .confirmationDialog(
+            "„\(pendingDeletion?.name ?? "")“ in den Papierkorb legen?",
+            isPresented: Binding(
+                get: { pendingDeletion != nil },
+                set: { if !$0 { pendingDeletion = nil } }
+            ),
+            presenting: pendingDeletion
+        ) { entry in
+            Button("In den Papierkorb legen (\(entry.sizeText))", role: .destructive) {
+                scanner.deleteCache(entry)
+                pendingDeletion = nil
+            }
+            Button("Abbrechen", role: .cancel) {
+                pendingDeletion = nil
+            }
+        } message: { entry in
+            Text("\(entry.path) wird in den Papierkorb verschoben. Die App legt ihren Cache bei Bedarf neu an.")
+        }
         .onAppear {
             if scanner.topLevel.isEmpty && !scanner.isScanning {
                 Task { await scanner.scan() }

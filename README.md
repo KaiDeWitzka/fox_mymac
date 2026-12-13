@@ -4,8 +4,8 @@ macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme 
 
 ## MVP-Use-Cases
 
-- **A1 Speicher:** größte Ordner im Home-Verzeichnis + App-Caches unter `~/Library/Caches` inkl. Löschfunktion
-- **A3 Log-Dateien:** alte Logs (`~/Library/Logs`, DiagnosticReports, CrashReporter) finden und löschen
+- **A1 Speicher:** größte Ordner im Home-Verzeichnis + App-Caches unter `~/Library/Caches`; Caches lassen sich nach Rückfrage in den Papierkorb legen
+- **A3 Log-Dateien:** alte Logs (`~/Library/Logs`, DiagnosticReports, CrashReporter) finden und nach Rückfrage in den Papierkorb legen
 - **B5 Login-Items:** Startprogramme (Login Items) anzeigen, hinzufügen und entfernen (über System Events, braucht Accessibility-Berechtigung)
 - **D13 Systeminfo:** CPU, RAM, GPU, Modell, Seriennummer, macOS-Version, Volume-Füllstand
 
@@ -15,17 +15,27 @@ macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme 
 swift run
 ```
 
+Tests der Fachlogik:
+
+```bash
+swift test
+```
+
 oder in Xcode öffnen (`Package.swift` als Projekt).
 
 ## Struktur
 
 - `Sources/fox_mymac/fox_mymacApp.swift` — App-Einstieg
 - `Sources/fox_mymac/Models/` — Datenmodelle
-- `Sources/fox_mymac/Services/` — Fachlogik (DiskScanner, LogCleaner, LoginItemsService, SystemInfoService)
+- `Sources/FoxMymacCore/` — Fachlogik ohne SwiftUI, per `swift test` geprüft (osascript-Aufrufe, sicheres Löschen)
+- `Sources/fox_mymac/Services/` — Services der App (DiskScanner, LogCleaner, LoginItemsService, SystemInfoService)
+- `Tests/FoxMymacCoreTests/` — Tests für `FoxMymacCore`
 - `Sources/fox_mymac/Views/` — SwiftUI-Views inkl. ContentView-Navigation
 - `docs/produktionsreife/` — Kampagnen-Protokoll (UEBERGABE, KONTEXT, STAND, review)
 
 ## Hinweise
 
 - Login-Items brauchen die Accessibility-Berechtigung des Tools.
+- Gelöscht wird nie endgültig: Caches und Logs landen im Papierkorb, und nur Pfade unterhalb der jeweiligen Ordner werden angefasst.
+- Werte wie Namen von Login-Items oder App-Pfade werden osascript nur als Argumente übergeben, nie in den Skripttext eingesetzt.
 - Der Garantie-Check bei Apple wird nicht aus der App aufgerufen, sondern als Link im Browser geöffnet.

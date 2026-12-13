@@ -5,11 +5,19 @@ on:
     branches: [main, 'vibe/**']
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Swift Build
-    runs-on: macos-14
+    name: Swift Build und Tests
+    # macos-14 wurde bisher sofort abgebrochen ("configuration 'macos-14-arm64-us-xl' is not supported").
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Toolchain
+        run: swift --version
       - name: Build (Debug)
         run: swift build
+      - name: Tests
+        run: swift test
