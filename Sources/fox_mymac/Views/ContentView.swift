@@ -5,6 +5,7 @@ enum Section: String, CaseIterable, Identifiable {
     case storage = "Speicher"
     case logs = "Log-Dateien"
     case loginItems = "Login-Items"
+    case security = "Sicherheit"
     case system = "Systeminfo"
 
     var id: String { rawValue }
@@ -15,6 +16,7 @@ enum Section: String, CaseIterable, Identifiable {
         case .storage: "externaldrive"
         case .logs: "doc.text"
         case .loginItems: "person.badge.key"
+        case .security: "checkmark.shield"
         case .system: "cpu"
         }
     }
@@ -25,6 +27,7 @@ struct ContentView: View {
     @State private var scanner = DiskScanner()
     @State private var logCleaner = LogCleaner()
     @State private var loginItems = LoginItemsService()
+    @State private var security = SecurityOverviewService()
     @State private var systemInfo = SystemInfoService()
 
     var body: some View {
@@ -56,6 +59,8 @@ struct ContentView: View {
                 LogsView(cleaner: logCleaner)
             case .loginItems:
                 LoginItemsView(service: loginItems)
+            case .security:
+                SecurityView(service: security)
             case .system:
                 SystemInfoView(service: systemInfo)
             }
