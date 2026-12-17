@@ -66,8 +66,10 @@ final class SystemInfoService {
         guard process.terminationStatus == 0 else { return nil }
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
         guard let output = String(data: data, encoding: .utf8),
-              let match = output.firstMatch(of: /"IOPlatformSerialNumber" = "([^"]+)"/) else { return nil }
-        return String(match.1)
+              let regex = try? NSRegularExpression(pattern: "\"IOPlatformSerialNumber\" = \"([^\"]+)\""),
+              let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
+              let range = Range(match.range(at: 1), in: output) else { return nil }
+        return String(output[range])
     }
 
     private func loadDisplayProfile(into result: inout SystemInfo) {
