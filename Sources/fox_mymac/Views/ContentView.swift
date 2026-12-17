@@ -32,6 +32,7 @@ struct ContentView: View {
             List(Section.allCases, selection: $selection) { section in
                 Label(section.rawValue, systemImage: section.systemImage)
             }
+            .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200)
         } detail: {
             switch selection {

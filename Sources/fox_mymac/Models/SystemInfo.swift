@@ -11,6 +11,7 @@ struct SystemInfo: Equatable {
     var osVersion: String = ""
     var volumeTotal: Int64 = 0
     var volumeFree: Int64 = 0
+    var pendingUpdates: [String] = []
 
     var ramText: String {
         ByteCountFormatter.string(fromByteCount: ramBytes, countStyle: .memory)

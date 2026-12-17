@@ -15,12 +15,28 @@ struct DashboardView: View {
                     InfoCard(title: "Prozessor", value: systemInfo.info.cpuBrand, detail: systemInfo.info.chip, systemImage: "cpu")
                     InfoCard(title: "Grafik", value: systemInfo.info.gpu, detail: systemInfo.info.modelIdentifier, systemImage: "display")
                     InfoCard(title: "Seriennummer", value: systemInfo.info.serial.isEmpty ? "–" : systemInfo.info.serial, detail: "macOS \(systemInfo.info.osVersion)", systemImage: "number")
+                    InfoCard(title: "Betriebssystem", value: "macOS \(systemInfo.info.osVersion)", detail: systemInfo.info.pendingUpdates.isEmpty ? "keine Updates geprüft" : "\(systemInfo.info.pendingUpdates.count) Update(s) verfügbar", systemImage: "apple.logo")
                 }
 
-                Button("Systeminfos aktualisieren") {
-                    Task { await systemInfo.load() }
+                HStack {
+                    Button("Systeminfos aktualisieren") {
+                        Task { await systemInfo.load() }
+                    }
+                    Button(systemInfo.isCheckingUpdates ? "Suche Updates …" : "Nach Updates suchen") {
+                        Task { await systemInfo.checkUpdates() }
+                    }
+                    .disabled(systemInfo.isCheckingUpdates)
                 }
                 .buttonStyle(.borderedProminent)
+
+                if !systemInfo.info.pendingUpdates.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Verfügbare Updates:").font(.headline)
+                        ForEach(systemInfo.info.pendingUpdates, id: \.self) { update in
+                            Text("• \(update)").font(.caption)
+                        }
+                    }
+                }
 
                 Text(systemInfo.statusMessage)
                     .foregroundStyle(.secondary)
