@@ -44,6 +44,7 @@ struct SystemInfoView: View {
                     }
                 }
                 .font(.body)
+                .textSelection(.enabled)
 
                 HStack {
                     Button("Erneut laden") {

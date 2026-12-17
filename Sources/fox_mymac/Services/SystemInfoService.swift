@@ -52,6 +52,25 @@ final class SystemInfoService {
         if result.chip.isEmpty, let model = hw["machine_model"] as? String {
             result.chip = model
         }
+        if result.serial.isEmpty {
+            result.serial = serialFromIOReg() ?? ""
+        }
+    }
+
+    private func serialFromIOReg() -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/ioreg")
+        process.arguments = ["-c", "IOPlatformExpertDevice", "-d", "2"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = Pipe()
+        guard (try? process.run()) != nil else { return nil }
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else { return nil }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        guard let output = String(data: data, encoding: .utf8),
+              let match = output.firstMatch(of: /"IOPlatformSerialNumber" = "([^"]+)"/) else { return nil }
+        return String(match.1)
     }
 
     private func loadDisplayProfile(into result: inout SystemInfo) {

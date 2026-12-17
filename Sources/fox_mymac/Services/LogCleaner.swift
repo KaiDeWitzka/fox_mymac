@@ -34,27 +34,33 @@ final class LogCleaner {
         let cutoff = Calendar.current.date(byAdding: .day, value: -minAgeDays, to: Date()) ?? Date()
         var found: [LogFileEntry] = []
         for root in scanRoots {
-            guard let enumerator = fileManager.enumerator(
-                at: root,
-                includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey, .isDirectoryKey],
-                options: [.skipsHiddenFiles]
-            ) else { continue }
-            for case let file as URL in enumerator {
-                let values = try? file.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey])
-                guard values?.isDirectory == false,
-                      let modified = values?.contentModificationDate,
-                      modified < cutoff else { continue }
-                found.append(LogFileEntry(
-                    path: file.path,
-                    name: file.lastPathComponent,
-                    sizeBytes: Int64(values?.fileSize ?? 0),
-                    modified: modified
-                ))
-                await Task.yield()
-            }
+            found.append(contentsOf: collectEntries(in: root, cutoff: cutoff))
+            await Task.yield()
         }
         entries = found.sorted { $0.sizeBytes > $1.sizeBytes }
         statusMessage = "\(entries.count) Dateien älter als \(minAgeDays) Tage gefunden."
+    }
+
+    private func collectEntries(in root: URL, cutoff: Date) -> [LogFileEntry] {
+        guard let enumerator = fileManager.enumerator(
+            at: root,
+            includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey, .isDirectoryKey],
+            options: [.skipsHiddenFiles]
+        ) else { return [] }
+        var found: [LogFileEntry] = []
+        for case let file as URL in enumerator {
+            let values = try? file.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey])
+            guard values?.isDirectory == false,
+                  let modified = values?.contentModificationDate,
+                  modified < cutoff else { continue }
+            found.append(LogFileEntry(
+                path: file.path,
+                name: file.lastPathComponent,
+                sizeBytes: Int64(values?.fileSize ?? 0),
+                modified: modified
+            ))
+        }
+        return found
     }
 
     @discardableResult
