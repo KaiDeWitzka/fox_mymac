@@ -42,10 +42,7 @@ final class SystemInfoService {
 
     private func loadHardwareProfile(into result: inout SystemInfo) {
         guard let json = runSystemProfiler("SPHardwareDataType"),
-              let data = json.data(using: .utf8),
-              let parsed = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]],
-              let first = parsed.first,
-              let items = first["_items"] as? [[String: Any]],
+              let items = itemsArray(from: json),
               let hw = items.first else { return }
         result.chip = hw["chip_type"] as? String ?? result.chip
         result.serial = hw["serial_number"] as? String ?? ""
@@ -75,14 +72,29 @@ final class SystemInfoService {
 
     private func loadDisplayProfile(into result: inout SystemInfo) {
         guard let json = runSystemProfiler("SPDisplaysDataType"),
-              let data = json.data(using: .utf8),
-              let parsed = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]],
-              let first = parsed.first,
-              let gpus = first["_items"] as? [[String: Any]],
+              let gpus = itemsArray(from: json),
               let gpu = gpus.first else { return }
         let chip = gpu["_name"] as? String ?? ""
         let vram = gpu["sppci_vram"] as? String ?? ""
         result.gpu = vram.isEmpty ? chip : "\(chip) (\(vram))"
+    }
+
+    private func itemsArray(from json: String) -> [[String: Any]]? {
+        guard let data = json.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) else { return nil }
+        if let arr = obj as? [[String: Any]] {
+            return arr.first?["_items"] as? [[String: Any]]
+        }
+        if let dict = obj as? [String: Any] {
+            if let items = dict["_items"] as? [[String: Any]] { return items }
+            for value in dict.values {
+                if let arr = value as? [[String: Any]],
+                   let items = arr.first?["_items"] as? [[String: Any]] {
+                    return items
+                }
+            }
+        }
+        return nil
     }
 
     private func loadVolumeInfo(into result: inout SystemInfo) {
