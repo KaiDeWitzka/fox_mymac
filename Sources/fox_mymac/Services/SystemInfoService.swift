@@ -15,6 +15,8 @@ final class SystemInfoService {
         var result = SystemInfo()
         result.cpuBrand = sysctlString("machdep.cpu.brand_string") ?? "Unbekannt"
         result.cpuCores = Int(sysctlString("hw.ncpu") ?? "0") ?? 0
+        result.perfCores = Int(sysctlString("hw.perflevel0.physicalcpu") ?? "0") ?? 0
+        result.effCores = Int(sysctlString("hw.perflevel1.physicalcpu") ?? "0") ?? 0
         if let mem = sysctlString("hw.memsize"), let bytes = Int64(mem) {
             result.ramBytes = bytes
         }
@@ -82,6 +84,13 @@ final class SystemInfoService {
             if result.chip.isEmpty, let model = hw["machine_model"] as? String {
                 result.chip = model
             }
+            result.modelName = hw["model_name"] as? String ?? ""
+        }
+        if result.modelName.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false),
+           let regex = try? NSRegularExpression(pattern: "Model Name:\\s*(.+)"),
+           let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
+           let range = Range(match.range(at: 1), in: output) {
+            result.modelName = String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
         }
         if result.serial.isEmpty {
             result.serial = serialFromIOReg() ?? serialFromPlainProfiler() ?? ""
@@ -150,8 +159,8 @@ final class SystemInfoService {
 
     private func loadVolumeInfo(into result: inout SystemInfo) {
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey]) {
-            result.volumeFree = Int64(values.volumeAvailableCapacity ?? 0)
+        if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeTotalCapacityKey]) {
+            result.volumeFree = Int64(values.volumeAvailableCapacityForImportantUsage ?? 0)
             result.volumeTotal = Int64(values.volumeTotalCapacity ?? 0)
         }
     }

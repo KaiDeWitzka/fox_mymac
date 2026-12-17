@@ -11,10 +11,10 @@ struct DashboardView: View {
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 16)], spacing: 16) {
                     InfoCard(title: "Freier Speicher", value: systemInfo.info.volumeFreeText, detail: "von \(systemInfo.info.volumeTotalText) gesamt", systemImage: "externaldrive")
-                    InfoCard(title: "Arbeitsspeicher", value: systemInfo.info.ramText, detail: "\(systemInfo.info.cpuCores) CPU-Kerne", systemImage: "memorychip")
-                    InfoCard(title: "Prozessor", value: systemInfo.info.cpuBrand, detail: systemInfo.info.chip, systemImage: "cpu")
-                    InfoCard(title: "Grafik", value: systemInfo.info.gpu, detail: systemInfo.info.modelIdentifier, systemImage: "display")
-                    InfoCard(title: "Seriennummer", value: systemInfo.info.serial.isEmpty ? "–" : systemInfo.info.serial, detail: "macOS \(systemInfo.info.osVersion)", systemImage: "number")
+                    InfoCard(title: "Arbeitsspeicher", value: systemInfo.info.ramText, detail: "", systemImage: "memorychip")
+                    InfoCard(title: "Prozessor", value: systemInfo.info.cpuBrand, detail: systemInfo.info.cpuCoresText, systemImage: "cpu")
+                    InfoCard(title: "Modell", value: systemInfo.info.modelName.isEmpty ? "–" : systemInfo.info.modelName, detail: systemInfo.info.modelIdentifier, systemImage: "desktopcomputer")
+                    InfoCard(title: "Seriennummer", value: systemInfo.info.serial.isEmpty ? "–" : systemInfo.info.serial, detail: "", systemImage: "number")
                     InfoCard(title: "Betriebssystem", value: "macOS \(systemInfo.info.osVersion)", detail: systemInfo.info.pendingUpdates.isEmpty ? "keine Updates geprüft" : "\(systemInfo.info.pendingUpdates.count) Update(s) verfügbar", systemImage: "apple.logo")
                 }
 
