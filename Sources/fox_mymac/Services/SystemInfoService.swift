@@ -115,12 +115,19 @@ final class SystemInfoService {
     }
 
     private func loadDisplayProfile(into result: inout SystemInfo) {
-        guard let json = runSystemProfiler("SPDisplaysDataType"),
-              let gpus = itemsArray(from: json),
-              let gpu = gpus.first else { return }
-        let chip = gpu["_name"] as? String ?? ""
-        let vram = gpu["sppci_vram"] as? String ?? ""
-        result.gpu = vram.isEmpty ? chip : "\(chip) (\(vram))"
+        if let json = runSystemProfiler("SPDisplaysDataType"),
+           let gpus = itemsArray(from: json),
+           let gpu = gpus.first {
+            let chip = gpu["_name"] as? String ?? ""
+            let vram = gpu["sppci_vram"] as? String ?? ""
+            result.gpu = vram.isEmpty ? chip : "\(chip) (\(vram))"
+        }
+        if result.gpu.isEmpty, let output = runSystemProfiler("SPDisplaysDataType", json: false),
+           let regex = try? NSRegularExpression(pattern: "Chipset Model:\\s*(.+)"),
+           let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
+           let range = Range(match.range(at: 1), in: output) {
+            result.gpu = String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
     }
 
     private func itemsArray(from json: String) -> [[String: Any]]? {
@@ -142,8 +149,8 @@ final class SystemInfoService {
     }
 
     private func loadVolumeInfo(into result: inout SystemInfo) {
-        let root = URL(fileURLWithPath: "/")
-        if let values = try? root.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey]) {
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey]) {
             result.volumeFree = Int64(values.volumeAvailableCapacity ?? 0)
             result.volumeTotal = Int64(values.volumeTotalCapacity ?? 0)
         }
