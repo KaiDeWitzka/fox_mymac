@@ -1,6 +1,6 @@
 import Foundation
 
-struct StorageEntry: Identifiable, Hashable {
+struct StorageEntry: Identifiable, Hashable, Sendable {
     let id = UUID()
     let name: String
     let path: String

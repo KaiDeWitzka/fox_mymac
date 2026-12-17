@@ -9,11 +9,11 @@ struct LoginItemsView: View {
             Text("Login-Items")
                 .font(.largeTitle.bold())
 
-            if !service.accessibilityTrusted {
+            if !service.automationGranted {
                 ContentUnavailableView(
-                    "Accessibility-Berechtigung nötig",
+                    "Automation-Berechtigung nötig",
                     systemImage: "lock.shield",
-                    description: Text("Systemeinstellungen → Datenschutz & Sicherheit → Accessibility → dieses Tool erlauben, dann aktualisieren.")
+                    description: Text("Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren.")
                 )
             }
 

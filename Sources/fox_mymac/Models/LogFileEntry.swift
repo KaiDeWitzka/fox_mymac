@@ -1,6 +1,6 @@
 import Foundation
 
-struct LogFileEntry: Identifiable, Hashable {
+struct LogFileEntry: Identifiable, Hashable, Sendable {
     let id = UUID()
     let path: String
     let name: String
