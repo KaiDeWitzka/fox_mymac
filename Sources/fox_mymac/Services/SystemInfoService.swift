@@ -87,6 +87,9 @@ final class SystemInfoService {
         if result.modelName.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false) {
             result.modelName = SystemOutputParsing.modelName(fromPlainHardware: output) ?? ""
         }
+        if result.chip.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false) {
+            result.chip = SystemOutputParsing.chip(fromPlainHardware: output) ?? ""
+        }
         if result.serial.isEmpty {
             result.serial = serialFromIOReg() ?? serialFromPlainProfiler() ?? ""
         }

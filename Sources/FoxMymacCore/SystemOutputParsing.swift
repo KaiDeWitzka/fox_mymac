@@ -49,6 +49,11 @@ public enum SystemOutputParsing {
         firstCapture("Model Name:\\s*(.+)", in: output)
     }
 
+    /// Chip aus Klartext-`system_profiler SPHardwareDataType` („Chip: …“).
+    public static func chip(fromPlainHardware output: String) -> String? {
+        firstCapture("Chip:\\s*(.+)", in: output)
+    }
+
     /// Chipname aus Klartext-`system_profiler SPDisplaysDataType` („Chipset Model: …“).
     public static func chipsetModel(fromPlainDisplays output: String) -> String? {
         firstCapture("Chipset Model:\\s*(.+)", in: output)

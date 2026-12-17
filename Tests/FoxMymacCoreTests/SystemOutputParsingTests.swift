@@ -53,6 +53,7 @@ final class SystemOutputParsingTests: XCTestCase {
         """
         XCTAssertEqual(SystemOutputParsing.serialNumber(fromPlainHardware: output), "Q2TY41JVWT")
         XCTAssertEqual(SystemOutputParsing.modelName(fromPlainHardware: output), "Mac mini")
+        XCTAssertEqual(SystemOutputParsing.chip(fromPlainHardware: output), "Apple M4")
     }
 
     // MARK: - Grafikname (Regression zu PR #8/#9)
