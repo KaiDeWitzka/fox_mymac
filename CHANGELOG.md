@@ -21,30 +21,22 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   Fehler in der Statuszeile gemeldet. Die Liste zeigt danach nur noch, was wirklich noch da ist (W1).
 - Log-Dateien mit 0 Byte lassen sich jetzt auch auswählen und löschen (W1).
 - Fachlogik liegt im neuen Ziel `FoxMymacCore` mit Tests (`swift test`) (W1).
+- Speicher- und Log-Scans laufen nebenläufig; die Oberfläche blockiert während des Scans nicht mehr (W2).
+- Login-Items: Accessibility-Check entfernt, stattdessen Hinweis auf Automation-Berechtigung (W2).
+- Übersicht: Prozessor-Karte mit Kernaufteilung (Leistung/Effizienz), Modell-Karte statt
+  Grafik-Karte, Seriennummer ohne OS-Angabe (W2).
+- Sidebar-Einträge sind direkt klickbar (W2).
+- `.gitignore` ergänzt (`.build/`, `.DS_Store`, `*.xcuserdata/`) (W2).
 
 ### Behoben
 
 - CI lief nie: `macos-14` wurde sofort abgebrochen. Jetzt `macos-15` mit `swift build` und
   `swift test` (W1).
 - `import Observation` in den Services ergänzt (W1).
-
-### Geändert (W2)
-
-- Speicher- und Log-Scans laufen nebenläufig; die Oberfläche blockiert während des Scans nicht mehr.
-- Login-Items: Accessibility-Check entfernt, stattdessen Hinweis auf Automation-Berechtigung
-  (Datenschutz & Sicherheit → Automation → System Events).
-- Übersicht: Prozessor-Karte zeigt Kernaufteilung (Leistung/Effizienz), Modell-Karte mit
-  Modellname und Identifikation (z. B. Mac16,10) ersetzt die Grafik-Karte, Seriennummer ohne
-  OS-Angabe, Betriebssystem-Karte mit macOS-Version und Update-Status.
-- Sidebar-Einträge sind direkt klickbar.
-- `.gitignore` ergänzt (`.build/`, `.DS_Store`, `*.xcuserdata/`).
-
-### Behoben (W2)
-
-- Seriennummer blieb leer: Fallback-Kette system_profiler JSON → ioreg → Klartext
-  („Serial Number (system)“).
+- Seriennummer blieb leer: Fallback-Kette system_profiler JSON → ioreg → Klartext (W2).
 - Freier Speicher stimmte nicht mit Finder überein: jetzt
-  `volumeAvailableCapacityForImportantUsage` (inkl. purgeable Space).
-- Grafikname blieb auf neueren macOS leer: Klartext-Fallback „Chipset Model:“.
-- Button „Nach Updates suchen“ im Dashboard prüft verfügbare macOS-Updates (`softwareupdate -l`,
-  manuell ausgelöst).
+  `volumeAvailableCapacityForImportantUsage` inkl. purgeable Space (W2).
+- Grafikname blieb auf neueren macOS leer: Klartext-Fallback „Chipset Model:“ (W2).
+- Dashboard-Button „Nach Updates suchen“ prüft verfügbare macOS-Updates (`softwareupdate -l`,
+  manuell ausgelöst) (W2).
+
