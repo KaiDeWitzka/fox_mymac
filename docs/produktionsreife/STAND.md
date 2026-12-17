@@ -9,7 +9,7 @@
 - **W4 (PR #13 offen):** A2 Downloads aufräumen.
 - **W5 (laufend, Branch `vibe/w5-dd12cc`):** Sicherheitsübersicht nur lesend – C21 (FileVault/Firewall/Gatekeeper/SIP/Auto-Updates/Bildschirmsperre als Ampel mit Einstellungs-Links), C22 (Profile/MDM), C23 (Systemerweiterungen), C24 (XProtect-Stand), B6 (Launch Agents/Daemons, nur lesend). Parser als `SecurityParsing` in FoxMymacCore mit Tests.
 - **Wellen-Reihenfolge nach App-Paket (festgelegt von Kai):** 1. Sicherheitsübersicht (C21–C24, B6 lesend) → 2. Ruhezustand & Wartungsknöpfe → 3. Speicher (A14–A18) → 4. Diagnose (D…) → 5. Admin-Aktionen & C9 zuletzt.
-- **Fortsetzungsschritte:** PR #13 und W5-PR mergen, CI watch; lokaler Nachtest Sicherheit/Sidebar; dann W6 (Ruhezustand & Wartung).
+- **Fortsetzungsschritte:** PR #13 und W5-PR mergen, CI watch (Runner teils langsam/15-Min-Timeout beobachtet); lokaler Nachtest Sicherheit/Sidebar; dann W6 (Ruhezustand & Wartung).
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
 (siehe UEBERGABE 9.8).
