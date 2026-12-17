@@ -39,4 +39,6 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 - Grafikname blieb auf neueren macOS leer: Klartext-Fallback „Chipset Model:“ (W2).
 - Dashboard-Button „Nach Updates suchen“ prüft verfügbare macOS-Updates (`softwareupdate -l`,
   manuell ausgelöst) (W2).
-
+- CI: Push-Läufe nur noch auf `main`, `vibe/**`-Branches laufen über den Pull Request; ein neuer
+  Push bricht den veralteten Lauf ab; Job-Timeout 20 Minuten. Vorher belegten doppelte Läufe die
+  wenigen macOS-Runner, und Läufe wurden ohne einen Schritt abgebrochen (PR #13).

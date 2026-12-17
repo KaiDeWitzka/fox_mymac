@@ -2,17 +2,26 @@ name: CI
 
 on:
   push:
-    branches: [main, 'vibe/**']
+    # vibe/**-Branches laufen nur ueber pull_request; ein zusaetzlicher Push-Lauf wuerde einen
+    # zweiten macOS-Runner belegen (kostenlose Konten bekommen nur wenige gleichzeitig).
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
+
+# Ein neuer Push bricht den veralteten Lauf desselben PRs bzw. Branches ab.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     name: Swift Build und Tests
     # macos-14 wurde bisher sofort abgebrochen ("configuration 'macos-14-arm64-us-xl' is not supported").
     runs-on: macos-15
+    # Schuetzt vor haengenden Tests; Wartezeit auf einen Runner zaehlt nicht mit.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Toolchain
