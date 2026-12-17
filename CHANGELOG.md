@@ -40,6 +40,6 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 - Dashboard-Button „Nach Updates suchen“ prüft verfügbare macOS-Updates (`softwareupdate -l`,
   manuell ausgelöst) (W2).
 - CI lief ab 2026-12-17 nicht mehr: `macos-15` bekam keine Runner, Jobs wurden nach 15 Minuten ohne
-  einen Schritt abgebrochen (PR #13, #14). Jetzt `macos-26` (Image hinter `macos-latest`).
+  einen Schritt abgebrochen (PR #13, #14). Jetzt `macos-latest` (derzeit `macos-26-arm64`).
 - CI: Push-Läufe nur noch auf `main`, `vibe/**`-Branches laufen über den Pull Request; ein neuer
   Push bricht den veralteten Lauf ab; Job-Timeout 20 Minuten.

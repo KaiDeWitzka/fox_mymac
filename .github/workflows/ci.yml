@@ -20,8 +20,9 @@ jobs:
     name: Swift Build und Tests
     # macos-14 wurde sofort abgebrochen ("configuration 'macos-14-arm64-us-xl' is not supported"),
     # macos-15 bekam ab 2026-12-17 keine Runner mehr (Jobs nach 15 Minuten ohne Schritt abgebrochen).
-    # macos-26 ist das Image hinter macos-latest; fest benannt, damit Wechsel bewusst passieren.
-    runs-on: macos-26
+    # macos-26 bekam ebenfalls keinen Runner, CodeQL lief zur selben Zeit auf macos-latest.
+    # Deshalb macos-latest (derzeit macos-26-arm64); das Image steht im Log unter "Runner Image".
+    runs-on: macos-latest
     # Schuetzt vor haengenden Tests; Wartezeit auf einen Runner zaehlt nicht mit.
     timeout-minutes: 20
     steps:

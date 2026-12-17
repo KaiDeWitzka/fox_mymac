@@ -42,7 +42,7 @@ Session-Brief (`AGENT-UEBERGABE.md`).
 
 - **Stack:** SwiftUI-macOS-App als Swift Package (`Package.swift`, Ziel macOS 14+), Start mit
   `swift run`. Keine externen Abhängigkeiten.
-- **Gate:** `swift build && swift test`, läuft in der CI auf `macos-26` (`.github/workflows/ci.yml`).
+- **Gate:** `swift build && swift test`, läuft in der CI auf `macos-latest` (`.github/workflows/ci.yml`).
   Hier in der Sandbox gibt es kein Swift; die CI ist das Gate.
 - **Besonderheiten:** Login-Items über `osascript`/System Events (Accessibility-Berechtigung nötig);
   Garantie-Check bei Apple nur als Browser-Link (keine Netzwerkaufrufe aus der App).
