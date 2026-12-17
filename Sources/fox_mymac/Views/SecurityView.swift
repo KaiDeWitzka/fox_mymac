@@ -1,4 +1,5 @@
 import SwiftUI
+import FoxMymacCore
 
 struct SecurityView: View {
     @Bindable var service: SecurityOverviewService

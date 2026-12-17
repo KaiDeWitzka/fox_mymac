@@ -1,4 +1,5 @@
 import Foundation
+import FoxMymacCore
 
 struct SecurityItem: Identifiable, Hashable, Sendable {
     let id = UUID()
