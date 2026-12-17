@@ -6,6 +6,7 @@ import Observation
 final class SystemInfoService {
     var info = SystemInfo()
     var isLoading = false
+    var isCheckingUpdates = false
     var statusMessage = ""
 
     func load() async {
@@ -26,6 +27,38 @@ final class SystemInfoService {
         statusMessage = "Systeminfos geladen."
     }
 
+    func checkUpdates() async {
+        guard !isCheckingUpdates else { return }
+        isCheckingUpdates = true
+        defer { isCheckingUpdates = false }
+        statusMessage = "Suche nach Updates …"
+        guard let output = runCommand("/usr/sbin/softwareupdate", ["-l"]) else {
+            info.pendingUpdates = []
+            statusMessage = "Update-Prüfung fehlgeschlagen."
+            return
+        }
+        let labels = output.split(separator: "\n").compactMap { line -> String? in
+            guard let idx = line.range(of: "Label:") else { return nil }
+            return String(line[idx.upperBound...]).trimmingCharacters(in: .whitespaces)
+        }
+        info.pendingUpdates = labels
+        statusMessage = labels.isEmpty ? "macOS ist aktuell." : "\(labels.count) Update(s) verfügbar."
+    }
+
+    private func runCommand(_ path: String, _ arguments: [String]) -> String? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = Pipe()
+        guard (try? process.run()) != nil else { return nil }
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else { return nil }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        return String(data: data, encoding: .utf8)
+    }
+
     private func sysctlString(_ name: String) -> String? {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/sysctl")
@@ -41,17 +74,26 @@ final class SystemInfoService {
     }
 
     private func loadHardwareProfile(into result: inout SystemInfo) {
-        guard let json = runSystemProfiler("SPHardwareDataType"),
-              let items = itemsArray(from: json),
-              let hw = items.first else { return }
-        result.chip = hw["chip_type"] as? String ?? result.chip
-        result.serial = hw["serial_number"] as? String ?? ""
-        if result.chip.isEmpty, let model = hw["machine_model"] as? String {
-            result.chip = model
+        if let json = runSystemProfiler("SPHardwareDataType"),
+           let items = itemsArray(from: json),
+           let hw = items.first {
+            result.chip = hw["chip_type"] as? String ?? result.chip
+            result.serial = hw["serial_number"] as? String ?? ""
+            if result.chip.isEmpty, let model = hw["machine_model"] as? String {
+                result.chip = model
+            }
         }
         if result.serial.isEmpty {
-            result.serial = serialFromIOReg() ?? ""
+            result.serial = serialFromIOReg() ?? serialFromPlainProfiler() ?? ""
         }
+    }
+
+    private func serialFromPlainProfiler() -> String? {
+        guard let output = runSystemProfiler("SPHardwareDataType", json: false),
+              let regex = try? NSRegularExpression(pattern: "Serial Number \\(system\\):\\s*(.+)"),
+              let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
+              let range = Range(match.range(at: 1), in: output) else { return nil }
+        return String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private func serialFromIOReg() -> String? {
@@ -100,19 +142,17 @@ final class SystemInfoService {
     }
 
     private func loadVolumeInfo(into result: inout SystemInfo) {
-        let home = NSHomeDirectory()
-        if let attrs = try? FileManager.default.attributesOfFileSystem(forPath: home),
-           let total = attrs[.systemSize] as? Int64,
-           let free = attrs[.systemFreeSize] as? Int64 {
-            result.volumeTotal = total
-            result.volumeFree = free
+        let root = URL(fileURLWithPath: "/")
+        if let values = try? root.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey]) {
+            result.volumeFree = Int64(values.volumeAvailableCapacity ?? 0)
+            result.volumeTotal = Int64(values.volumeTotalCapacity ?? 0)
         }
     }
 
-    private func runSystemProfiler(_ dataType: String) -> String? {
+    private func runSystemProfiler(_ dataType: String, json: Bool = true) -> String? {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/system_profiler")
-        process.arguments = [dataType, "-json"]
+        process.arguments = json ? [dataType, "-json"] : [dataType]
         let pipe = Pipe()
         process.standardOutput = pipe
         process.standardError = Pipe()
