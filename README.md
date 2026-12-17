@@ -23,11 +23,26 @@ swift test
 
 oder in Xcode öffnen (`Package.swift` als Projekt).
 
+## App-Paket
+
+```bash
+bash scripts/build-app.sh
+# -> build/fox_mymac.app
+```
+
+Das App-Paket hat eine eigene Bundle-ID (`dev.fox.foxmymac`) und `Info.plist` –
+darüber vergibt macOS die Automation-Berechtigung pro App (Login-Items):
+Datenschutz & Sicherheit → Automation → fox_mymac → System Events.
+
+**Immer das App-Paket starten** (`open build/fox_mymac.app`), nicht `swift run`:
+Ohne Bundle-ID meldet macOS im Konsolen-Log NSCocoaErrorDomain Code=4097
+(linkd/AppIntents) und „missing main bundle identifier“.
+
 ## Struktur
 
 - `Sources/fox_mymac/fox_mymacApp.swift` — App-Einstieg
 - `Sources/fox_mymac/Models/` — Datenmodelle
-- `Sources/FoxMymacCore/` — Fachlogik ohne SwiftUI, per `swift test` geprüft (osascript-Aufrufe, sicheres Löschen)
+- `Sources/FoxMymacCore/` — Fachlogik ohne SwiftUI, per `swift test` geprüft (osascript-Aufrufe, sicheres Löschen, Parser für system_profiler/ioreg/softwareupdate)
 - `Sources/fox_mymac/Services/` — Services der App (DiskScanner, LogCleaner, LoginItemsService, SystemInfoService)
 - `Tests/FoxMymacCoreTests/` — Tests für `FoxMymacCore`
 - `Sources/fox_mymac/Views/` — SwiftUI-Views inkl. ContentView-Navigation

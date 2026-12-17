@@ -21,3 +21,5 @@ jobs:
         run: swift build
       - name: Tests
         run: swift test
+      - name: App-Paket assemblieren
+        run: bash scripts/build-app.sh
