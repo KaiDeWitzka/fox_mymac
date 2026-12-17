@@ -3,16 +3,19 @@ import Foundation
 /// Reine Parser für `pmset -g assertions` und `pmset -g log` (B19, nur lesend).
 public enum SleepParsing {
 
-    /// Aktive Sleep-Blocker aus `pmset -g assertions`: Prozessnamen, die
-    /// PreventUserIdleSystemSleep / PreventUserIdleDisplaySleep halten.
+    /// Aktive Sleep-Blocker aus `pmset -g assertions`: nur Assertion-Zeilen mit Wert 1,
+    /// Prozessname ist das letzte Token der Zeile.
     public static func activeBlockers(fromAssertions output: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: "PreventUserIdle(?:System|Display)Sleep\\s+(\\d)") else { return [] }
         var blockers: [String] = []
         for line in output.split(separator: "\n") {
             let s = String(line)
-            guard s.contains("PreventUserIdleSystemSleep") || s.contains("PreventUserIdleDisplaySleep") else { continue }
-            if let owner = s.split(separator: " ").last, !owner.isEmpty {
-                blockers.append(String(owner))
-            }
+            guard let match = regex.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
+                  match.numberOfRanges > 1,
+                  let valueRange = Range(match.range(at: 1), in: s),
+                  s[valueRange] == "1",
+                  let owner = s.split(separator: " ").last, !owner.isEmpty else { continue }
+            blockers.append(String(owner))
         }
         return Array(NSOrderedSet(array: blockers).compactMap { $0 as? String })
     }
