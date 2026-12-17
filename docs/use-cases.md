@@ -43,14 +43,14 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | A17 | Lokale Time-Machine-Snapshots | lesen (löschen: Admin) | teils | niedrig | neu |
 | A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | neu |
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
-| B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | geplant |
+| B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | umgesetzt (W5, nur lesend) |
 | B19 | Ruhezustand-Blocker und Weckgründe | lesen | nein | hoch | neu |
 | B20 | Ressourcenfresser | lesen | nein | niedrig | neu |
 | C9 | Datenschutz-Berechtigungen | lesen | nein (aber voller Festplattenzugriff) | niedrig | geplant |
-| C21 | Sicherheits-Check | lesen | nein | hoch | neu |
-| C22 | Konfigurationsprofile und MDM | lesen | nein | hoch | neu |
-| C23 | Systemerweiterungen | lesen | nein | hoch | neu |
-| C24 | XProtect-Stand | lesen | nein | mittel | neu |
+| C21 | Sicherheits-Check | lesen | nein | hoch | umgesetzt (W5) |
+| C22 | Konfigurationsprofile und MDM | lesen | nein | hoch | umgesetzt (W5) |
+| C23 | Systemerweiterungen | lesen | nein | hoch | umgesetzt (W5) |
+| C24 | XProtect-Stand | lesen | nein | mittel | umgesetzt (W5) |
 | D13 | Systeminfo | lesen | nein | – | umgesetzt |
 | D25 | Festplattengesundheit | lesen | nein | mittel | neu |
 | D26 | Absturzübersicht | lesen | nein | mittel | neu |
