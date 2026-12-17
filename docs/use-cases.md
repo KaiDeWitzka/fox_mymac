@@ -35,7 +35,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | ID | Use Case | Art | Admin | Prio | Stand |
 |----|----------|-----|-------|------|-------|
 | A1 | Speicher: größte Ordner, App-Caches | lesen + Papierkorb | nein | – | umgesetzt |
-| A2 | Downloads aufräumen | lesen + Papierkorb | nein | hoch | geplant |
+| A2 | Downloads aufräumen | lesen + Papierkorb | nein | hoch | umgesetzt (W4) |
 | A3 | Alte Log-Dateien | lesen + Papierkorb | nein | – | umgesetzt |
 | A14 | Abfälle von Xcode und Simulatoren | lesen + Aufräumen | nein | hoch | neu |
 | A15 | Paketmanager- und Container-Caches | lesen + Aufräumen | nein | mittel | neu |
@@ -69,7 +69,9 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 ### A2 Downloads aufräumen
 
 - **Ziel:** Alte und große Dateien in `~/Downloads` finden.
-- **Ansicht:** Liste mit Filter nach Alter (z. B. > 90 Tage), Größe (z. B. > 1 GB) und Typ.
+- **Umgesetzt (W4):** Liste aller Dateien älter als X Tage (einstellbar), Auswahl, Papierkorb über
+  `SafeDeleter` mit `~/Downloads` als erlaubtem Ordner.
+- **Ansicht (geplant):** Liste mit Filter nach Alter (z. B. > 90 Tage), Größe (z. B. > 1 GB) und Typ.
   Hervorheben: `.dmg`/`.pkg`, deren App schon unter `/Applications` liegt; Duplikate wie
   `datei (1).pdf`.
 - **Aktion:** Papierkorb über `SafeDeleter` mit `~/Downloads` als erlaubtem Ordner.
