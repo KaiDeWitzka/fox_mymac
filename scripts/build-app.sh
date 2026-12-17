@@ -7,6 +7,9 @@ cd "$(dirname "$0")/.."
 
 swift build -c release
 
+# Plausibilitätscheck: ohne gültige Bundle-ID meldet macOS linkd/AppIntents-Fehler (Code=4097)
+plutil -lint App/Info.plist
+
 APP="build/fox_mymac.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
