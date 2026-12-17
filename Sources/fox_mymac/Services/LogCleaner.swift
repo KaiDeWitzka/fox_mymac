@@ -10,8 +10,6 @@ final class LogCleaner {
     var statusMessage = ""
     var minAgeDays: Int = 30
 
-    private let fileManager = FileManager.default
-
     private var scanRoots: [URL] {
         let home = URL(fileURLWithPath: NSHomeDirectory())
         return [
@@ -31,17 +29,21 @@ final class LogCleaner {
         statusMessage = "Suche alte Log-Dateien …"
         defer { isScanning = false }
 
+        let roots = scanRoots
         let cutoff = Calendar.current.date(byAdding: .day, value: -minAgeDays, to: Date()) ?? Date()
-        var found: [LogFileEntry] = []
-        for root in scanRoots {
-            found.append(contentsOf: collectEntries(in: root, cutoff: cutoff))
-            await Task.yield()
-        }
+        let found = await Task.detached {
+            Self.collectAll(roots: roots, cutoff: cutoff)
+        }.value
         entries = found.sorted { $0.sizeBytes > $1.sizeBytes }
         statusMessage = "\(entries.count) Dateien älter als \(minAgeDays) Tage gefunden."
     }
 
-    private func collectEntries(in root: URL, cutoff: Date) -> [LogFileEntry] {
+    nonisolated private static func collectAll(roots: [URL], cutoff: Date) -> [LogFileEntry] {
+        let fm = FileManager.default
+        return roots.flatMap { collectEntries(in: $0, cutoff: cutoff, fileManager: fm) }
+    }
+
+    nonisolated private static func collectEntries(in root: URL, cutoff: Date, fileManager: FileManager) -> [LogFileEntry] {
         guard let enumerator = fileManager.enumerator(
             at: root,
             includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey, .isDirectoryKey],

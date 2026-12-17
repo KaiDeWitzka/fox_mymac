@@ -1,30 +1,22 @@
 import Foundation
 import Observation
-import ApplicationServices
 import FoxMymacCore
 
 @MainActor
 @Observable
 final class LoginItemsService {
     var items: [LoginItemEntry] = []
-    var accessibilityTrusted = false
+    var automationGranted = false
     var statusMessage = ""
 
-    init() {
-        accessibilityTrusted = AXIsProcessTrusted()
-    }
-
     func refresh() {
-        accessibilityTrusted = AXIsProcessTrusted()
-        guard accessibilityTrusted else {
-            statusMessage = "Kein Zugriff: Bitte Accessibility-Berechtigung für dieses Tool in den Systemeinstellungen erteilen."
-            items = []
-            return
-        }
         guard let output = OsascriptRunner.run(LoginItemScripts.list()) else {
-            statusMessage = "Login-Items konnten nicht gelesen werden."
+            automationGranted = false
+            items = []
+            statusMessage = "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren."
             return
         }
+        automationGranted = true
         items = LoginItemScripts.parseList(output).map { LoginItemEntry(name: $0.name, path: $0.path) }
         statusMessage = items.isEmpty ? "Keine Login-Items aktiv." : "\(items.count) Login-Items aktiv."
     }

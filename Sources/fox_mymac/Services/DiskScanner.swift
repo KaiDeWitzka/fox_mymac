@@ -11,8 +11,6 @@ final class DiskScanner {
     var isScanning = false
     var statusMessage = ""
 
-    private let fileManager = FileManager.default
-
     private var cacheRoot: URL {
         URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Caches", isDirectory: true)
     }
@@ -20,41 +18,47 @@ final class DiskScanner {
     func scan() async {
         guard !isScanning else { return }
         isScanning = true
-        statusMessage = "Scanne Home-Verzeichnis …"
         defer { isScanning = false }
 
         let home = URL(fileURLWithPath: NSHomeDirectory())
+        statusMessage = "Scanne Home-Verzeichnis …"
+        let result = await Task.detached {
+            Self.compute(home: home, cacheRoot: Self.cacheRoot(for: home))
+        }.value
+        topLevel = result.top.sorted { $0.sizeBytes > $1.sizeBytes }
+        totalScannedBytes = result.total
+        caches = result.caches.sorted { $0.sizeBytes > $1.sizeBytes }
+        statusMessage = "Fertig."
+    }
 
+    nonisolated private static func cacheRoot(for home: URL) -> URL {
+        home.appendingPathComponent("Library/Caches", isDirectory: true)
+    }
+
+    nonisolated private static func compute(home: URL, cacheRoot: URL) -> (top: [StorageEntry], caches: [StorageEntry], total: Int64) {
+        let fm = FileManager.default
         var top: [StorageEntry] = []
         var total: Int64 = 0
-        if let items = try? fileManager.contentsOfDirectory(at: home, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]) {
+        if let items = try? fm.contentsOfDirectory(at: home, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]) {
             for item in items {
-                let name = item.lastPathComponent
-                statusMessage = "Scanne \(name) …"
-                let size = directorySize(at: item)
-                top.append(StorageEntry(name: name, path: item.path, sizeBytes: size))
+                let size = directorySize(at: item, fileManager: fm)
+                top.append(StorageEntry(name: item.lastPathComponent, path: item.path, sizeBytes: size))
                 total += size
-                await Task.yield()
             }
         }
-        topLevel = top.sorted { $0.sizeBytes > $1.sizeBytes }
-        totalScannedBytes = total
-
-        statusMessage = "Scanne App-Caches …"
         var cacheEntries: [StorageEntry] = []
-        if let cacheItems = try? fileManager.contentsOfDirectory(at: cacheRoot, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) {
+        if let cacheItems = try? fm.contentsOfDirectory(at: cacheRoot, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) {
             for item in cacheItems {
-                let size = directorySize(at: item)
+                let size = directorySize(at: item, fileManager: fm)
                 if size > 0 {
                     cacheEntries.append(StorageEntry(name: item.lastPathComponent, path: item.path, sizeBytes: size, isCache: true))
                 }
             }
         }
-        caches = cacheEntries.sorted { $0.sizeBytes > $1.sizeBytes }
-        statusMessage = "Fertig."
+        return (top, cacheEntries, total)
     }
 
-    func directorySize(at url: URL) -> Int64 {
+    nonisolated private static func directorySize(at url: URL, fileManager: FileManager) -> Int64 {
         var total: Int64 = 0
         guard let enumerator = fileManager.enumerator(
             at: url,
