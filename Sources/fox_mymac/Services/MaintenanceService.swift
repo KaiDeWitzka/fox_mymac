@@ -18,7 +18,7 @@ final class SleepService {
         let result = await Task.detached {
             (
                 ShellRunner.run("/usr/sbin/pmset", ["-g", "assertions"]).map(SleepParsing.activeBlockers(fromAssertions:)) ?? [],
-                ShellRunner.run("/usr/sbin/pmset", ["-g", "log"]).map(SleepParsing.recentEvents(fromLog:)) ?? []
+                ShellRunner.run("/usr/sbin/pmset", ["-g", "log"]).map { SleepParsing.recentEvents(fromLog: $0) } ?? []
             )
         }.value
         blockers = result.0
