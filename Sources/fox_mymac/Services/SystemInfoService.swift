@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import FoxMymacCore
 
 @MainActor
 @Observable
@@ -39,10 +40,7 @@ final class SystemInfoService {
             statusMessage = "Update-Prüfung fehlgeschlagen."
             return
         }
-        let labels = output.split(separator: "\n").compactMap { line -> String? in
-            guard let idx = line.range(of: "Label:") else { return nil }
-            return String(line[idx.upperBound...]).trimmingCharacters(in: .whitespaces)
-        }
+        let labels = SystemOutputParsing.updateLabels(fromSoftwareUpdateList: output)
         info.pendingUpdates = labels
         statusMessage = labels.isEmpty ? "macOS ist aktuell." : "\(labels.count) Update(s) verfügbar."
     }
@@ -77,20 +75,20 @@ final class SystemInfoService {
 
     private func loadHardwareProfile(into result: inout SystemInfo) {
         if let json = runSystemProfiler("SPHardwareDataType"),
-           let items = itemsArray(from: json),
+           let items = SystemOutputParsing.itemsArray(fromProfilerJSON: json),
            let hw = items.first {
             result.chip = hw["chip_type"] as? String ?? result.chip
-            result.serial = hw["serial_number"] as? String ?? ""
+            result.serial = SystemOutputParsing.serialNumber(fromHardwareItems: items) ?? ""
             if result.chip.isEmpty, let model = hw["machine_model"] as? String {
                 result.chip = model
             }
-            result.modelName = hw["model_name"] as? String ?? ""
+            result.modelName = SystemOutputParsing.modelName(fromHardwareItems: items) ?? ""
         }
-        if result.modelName.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false),
-           let regex = try? NSRegularExpression(pattern: "Model Name:\\s*(.+)"),
-           let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
-           let range = Range(match.range(at: 1), in: output) {
-            result.modelName = String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+        if result.modelName.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false) {
+            result.modelName = SystemOutputParsing.modelName(fromPlainHardware: output) ?? ""
+        }
+        if result.chip.isEmpty, let output = runSystemProfiler("SPHardwareDataType", json: false) {
+            result.chip = SystemOutputParsing.chip(fromPlainHardware: output) ?? ""
         }
         if result.serial.isEmpty {
             result.serial = serialFromIOReg() ?? serialFromPlainProfiler() ?? ""
@@ -98,63 +96,26 @@ final class SystemInfoService {
     }
 
     private func serialFromPlainProfiler() -> String? {
-        guard let output = runSystemProfiler("SPHardwareDataType", json: false),
-              let regex = try? NSRegularExpression(pattern: "Serial Number \\(system\\):\\s*(.+)"),
-              let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
-              let range = Range(match.range(at: 1), in: output) else { return nil }
-        return String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let output = runSystemProfiler("SPHardwareDataType", json: false) else { return nil }
+        return SystemOutputParsing.serialNumber(fromPlainHardware: output)
     }
 
     private func serialFromIOReg() -> String? {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/sbin/ioreg")
-        process.arguments = ["-c", "IOPlatformExpertDevice", "-d", "2"]
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = Pipe()
-        guard (try? process.run()) != nil else { return nil }
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else { return nil }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        guard let output = String(data: data, encoding: .utf8),
-              let regex = try? NSRegularExpression(pattern: "\"IOPlatformSerialNumber\" = \"([^\"]+)\""),
-              let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
-              let range = Range(match.range(at: 1), in: output) else { return nil }
-        return String(output[range])
+        guard let output = runCommand("/usr/sbin/ioreg", ["-c", "IOPlatformExpertDevice", "-d", "2"]) else { return nil }
+        return SystemOutputParsing.serialNumber(fromIOReg: output)
     }
 
     private func loadDisplayProfile(into result: inout SystemInfo) {
         if let json = runSystemProfiler("SPDisplaysDataType"),
-           let gpus = itemsArray(from: json),
+           let gpus = SystemOutputParsing.itemsArray(fromProfilerJSON: json),
            let gpu = gpus.first {
             let chip = gpu["_name"] as? String ?? ""
             let vram = gpu["sppci_vram"] as? String ?? ""
             result.gpu = vram.isEmpty ? chip : "\(chip) (\(vram))"
         }
-        if result.gpu.isEmpty, let output = runSystemProfiler("SPDisplaysDataType", json: false),
-           let regex = try? NSRegularExpression(pattern: "Chipset Model:\\s*(.+)"),
-           let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
-           let range = Range(match.range(at: 1), in: output) {
-            result.gpu = String(output[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+        if result.gpu.isEmpty, let output = runSystemProfiler("SPDisplaysDataType", json: false) {
+            result.gpu = SystemOutputParsing.chipsetModel(fromPlainDisplays: output) ?? ""
         }
-    }
-
-    private func itemsArray(from json: String) -> [[String: Any]]? {
-        guard let data = json.data(using: .utf8),
-              let obj = try? JSONSerialization.jsonObject(with: data) else { return nil }
-        if let arr = obj as? [[String: Any]] {
-            return arr.first?["_items"] as? [[String: Any]]
-        }
-        if let dict = obj as? [String: Any] {
-            if let items = dict["_items"] as? [[String: Any]] { return items }
-            for value in dict.values {
-                if let arr = value as? [[String: Any]],
-                   let items = arr.first?["_items"] as? [[String: Any]] {
-                    return items
-                }
-            }
-        }
-        return nil
     }
 
     private func loadVolumeInfo(into result: inout SystemInfo) {
