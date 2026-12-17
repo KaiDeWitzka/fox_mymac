@@ -18,8 +18,10 @@ concurrency:
 jobs:
   build:
     name: Swift Build und Tests
-    # macos-14 wurde bisher sofort abgebrochen ("configuration 'macos-14-arm64-us-xl' is not supported").
-    runs-on: macos-15
+    # macos-14 wurde sofort abgebrochen ("configuration 'macos-14-arm64-us-xl' is not supported"),
+    # macos-15 bekam ab 2026-12-17 keine Runner mehr (Jobs nach 15 Minuten ohne Schritt abgebrochen).
+    # macos-26 ist das Image hinter macos-latest; fest benannt, damit Wechsel bewusst passieren.
+    runs-on: macos-26
     # Schuetzt vor haengenden Tests; Wartezeit auf einen Runner zaehlt nicht mit.
     timeout-minutes: 20
     steps:
