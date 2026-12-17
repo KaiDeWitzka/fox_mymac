@@ -12,7 +12,7 @@ struct SystemInfoView: View {
                 Grid(alignment: .leading, horizontalSpacing: 32, verticalSpacing: 12) {
                     GridRow {
                         Text("Modell").foregroundStyle(.secondary)
-                        Text(service.info.modelIdentifier)
+                        Text("\(service.info.modelName.isEmpty ? "–" : service.info.modelName) (\(service.info.modelIdentifier))")
                     }
                     GridRow {
                         Text("Chip").foregroundStyle(.secondary)
@@ -20,7 +20,7 @@ struct SystemInfoView: View {
                     }
                     GridRow {
                         Text("Prozessor").foregroundStyle(.secondary)
-                        Text("\(service.info.cpuBrand) (\(service.info.cpuCores) Kerne)")
+                        Text("\(service.info.cpuBrand) – \(service.info.cpuCoresText)")
                     }
                     GridRow {
                         Text("Arbeitsspeicher").foregroundStyle(.secondary)
@@ -28,7 +28,7 @@ struct SystemInfoView: View {
                     }
                     GridRow {
                         Text("Grafik").foregroundStyle(.secondary)
-                        Text(service.info.gpu)
+                        Text(service.info.gpu.isEmpty ? service.info.chip : service.info.gpu)
                     }
                     GridRow {
                         Text("Seriennummer").foregroundStyle(.secondary)
