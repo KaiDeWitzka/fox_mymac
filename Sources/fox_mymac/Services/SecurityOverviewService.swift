@@ -81,7 +81,7 @@ final class SecurityOverviewService {
         let fm = FileManager.default
         var agents: [LaunchAgentEntry] = []
         for dir in dirs {
-            guard let files = try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else { continue }
+            guard let files = try? fm.contentsOfDirectory(at: dir.url, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else { continue }
             for file in files where file.pathExtension == "plist" {
                 let label = (try? Data(contentsOf: file)).flatMap(SecurityParsing.launchAgentLabel(fromPlist:)) ?? file.lastPathComponent
                 agents.append(LaunchAgentEntry(label: label, path: file.path, location: dir.location))
