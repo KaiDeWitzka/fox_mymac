@@ -3,6 +3,7 @@ import FoxMymacCore
 
 struct CleanupView: View {
     @Bindable var service: CleanupService
+    @Environment(UndoService.self) private var undo
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -73,7 +74,7 @@ struct CleanupView: View {
                 Text("Ausgewählt: \(ByteCountFormatter.string(fromByteCount: service.selectedBytes, countStyle: .file))")
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
-                    _ = service.deleteSelected()
+                    undo.record(service.deleteSelected())
                 } label: {
                     Label("In den Papierkorb", systemImage: "trash")
                 }
