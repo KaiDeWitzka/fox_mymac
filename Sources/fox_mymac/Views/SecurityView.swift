@@ -35,23 +35,26 @@ struct SecurityView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                HStack {
+                VStack(alignment: .leading, spacing: 10) {
                     Text("Sicherheitsübersicht")
                         .font(.largeTitle.bold())
-                    Spacer()
-                    Picker("Bereich", selection: $segment) {
-                        ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(width: 460)
-                    Button("Aktualisieren") {
-                        Task {
-                            await service.load()
-                            await permissions.load()
+                        .lineLimit(1)
+                    HStack {
+                        Picker("Bereich", selection: $segment) {
+                            ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                         }
+                        .pickerStyle(.segmented)
+                        .frame(maxWidth: 460)
+                        Spacer()
+                        Button("Aktualisieren") {
+                            Task {
+                                await service.load()
+                                await permissions.load()
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(service.isLoading)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(service.isLoading)
                 }
 
                 if service.isLoading && service.items.isEmpty {
@@ -98,7 +101,7 @@ struct SecurityView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Schutzfunktionen (C21)").font(.headline)
             if service.items.isEmpty {
-                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.secondary)
+                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.primary)
             }
             HStack(alignment: .top, spacing: 32) {
                 VStack(alignment: .leading, spacing: 6) {
@@ -141,7 +144,7 @@ struct SecurityView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Datenschutz-Berechtigungen (C9)").font(.headline)
             if permissions.items.isEmpty {
-                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.secondary)
+                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.primary)
             }
             ForEach(permissions.items) { item in
                 HStack(spacing: 8) {
@@ -173,7 +176,7 @@ struct SecurityView: View {
                 .background(FoxTheme.warn(scheme).opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             }
             if service.extensions.isEmpty {
-                Text("Keine Systemerweiterungen installiert.").foregroundStyle(.secondary)
+                Text("Keine Systemerweiterungen installiert.").foregroundStyle(.primary)
             } else {
                 Table(service.extensions, selection: $selectedExtensionID) {
                     TableColumn("Name") { e in
@@ -185,8 +188,8 @@ struct SecurityView: View {
                     }
                     TableColumn("Team-ID") { e in Text(e.teamID).font(.caption.monospaced()) }
                     TableColumn("Bundle-ID") { e in Text(e.bundleID).font(.caption.monospaced()) }
-                    TableColumn("Version") { e in Text(e.version) }
-                    TableColumn("Typ") { e in Text(e.category) }
+                    TableColumn("Version") { e in Text(e.version).foregroundStyle(.primary) }
+                    TableColumn("Typ") { e in Text(e.category).foregroundStyle(.primary) }
                 }
                 .frame(minHeight: 120)
             }
@@ -195,17 +198,16 @@ struct SecurityView: View {
 
     private var agentsView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            VStack(alignment: .leading, spacing: 6) {
                 Text("Start-Objekte (B6, nur lesend)").font(.headline)
-                Spacer()
                 Picker("Filter", selection: $agentFilter) {
                     ForEach(AgentFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .frame(width: 260)
+                .frame(maxWidth: 320)
             }
             if filteredAgents.isEmpty {
-                Text("Keine Start-Objekte gefunden.").foregroundStyle(.secondary)
+                Text("Keine Start-Objekte gefunden.").foregroundStyle(.primary)
             } else {
                 Table(filteredAgents, selection: $selectedAgentID) {
                     TableColumn("Name") { a in
@@ -216,15 +218,15 @@ struct SecurityView: View {
                             Text(a.label)
                         }
                     }
-                    TableColumn("Start") { a in Text(a.startKind) }
+                    TableColumn("Start") { a in Text(a.startKind).foregroundStyle(.primary) }
                     TableColumn("Zustand") { a in
                         if let running = a.running {
-                            Text(running ? "läuft (PID \(a.pid ?? 0))" : "läuft nicht")
+                            Text(running ? "läuft (PID \(a.pid ?? 0))" : "läuft nicht").foregroundStyle(.primary)
                         } else {
-                            Text("unbekannt")
+                            Text("unbekannt").foregroundStyle(.primary)
                         }
                     }
-                    TableColumn("Ort") { a in Text(a.location) }
+                    TableColumn("Ort") { a in Text(a.location).foregroundStyle(.primary) }
                 }
                 .frame(minHeight: 120)
             }
