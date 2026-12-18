@@ -1,0 +1,11 @@
+name: fox_mymac CodeQL
+
+# Swift braucht keinen Build-Schritt; Default-Setup findet ohne diese Datei
+# keine Konfiguration ("configuration not found") und analysiert nichts.
+paths:
+  - Sources
+
+paths-ignore:
+  - Tests
+  - .build
+  - build
