@@ -1,36 +1,10 @@
 import SwiftUI
-
-enum Section: String, CaseIterable, Identifiable {
-    case dashboard = "Übersicht"
-    case storage = "Speicher"
-    case cleanup = "Abfälle"
-    case downloads = "Downloads"
-    case logs = "Log-Dateien"
-    case loginItems = "Login-Items"
-    case security = "Sicherheit"
-    case maintenance = "Ruhezustand & Wartung"
-    case system = "Systeminfo"
-
-    var id: String { rawValue }
-
-    var systemImage: String {
-        switch self {
-        case .dashboard: "square.grid.2x2"
-        case .storage: "externaldrive"
-        case .cleanup: "trash.slash"
-        case .downloads: "square.and.arrow.down"
-        case .logs: "doc.text"
-        case .loginItems: "person.badge.key"
-        case .security: "checkmark.shield"
-        case .maintenance: "moon.zzz"
-        case .system: "cpu"
-        }
-    }
-}
+import FoxMymacCore
 
 struct ContentView: View {
     @Environment(UndoService.self) private var undo
-    @State private var selection: Section = .dashboard
+    @Environment(\.colorScheme) private var scheme
+    @State private var selection: SidebarItem = SidebarModel.overview
     @State private var scanner = DiskScanner()
     @State private var cleanup = CleanupService()
     @State private var downloadsCleaner = DownloadsCleaner()
@@ -43,45 +17,50 @@ struct ContentView: View {
 
     var body: some View {
         NavigationSplitView {
-            List {
-                ForEach(Section.allCases) { section in
-                    Button {
-                        selection = section
-                    } label: {
-                        Label(section.rawValue, systemImage: section.systemImage)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 4)
-                            .padding(.horizontal, 6)
-                            .background(selection == section ? Color.accentColor.opacity(0.25) : Color.clear)
-                            .cornerRadius(6)
+            List(selection: $selection) {
+                Label(SidebarModel.overview.title, systemImage: SidebarModel.overview.systemImage)
+                    .tag(SidebarModel.overview)
+
+                ForEach(SidebarGroup.allCases, id: \.self) { group in
+                    Section(group.rawValue) {
+                        ForEach(SidebarModel.items(in: group)) { item in
+                            Label(item.title, systemImage: item.systemImage)
+                                .tag(item)
+                        }
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+            .navigationSplitViewColumnWidth(min: 200, ideal: 220)
+            .safeAreaInset(edge: .bottom) {
+                Label("fox_mymac · nur lokal", systemImage: "lock.shield")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 8)
+            }
         } detail: {
-            switch selection {
-            case .dashboard:
+            switch selection.id {
+            case "dashboard":
                 DashboardView(systemInfo: systemInfo)
-            case .storage:
+            case "storage":
                 StorageView(scanner: scanner)
-            case .cleanup:
+            case "cleanup":
                 CleanupView(service: cleanup)
-            case .downloads:
+            case "downloads":
                 DownloadsView(cleaner: downloadsCleaner)
-            case .logs:
+            case "logs":
                 LogsView(cleaner: logCleaner)
-            case .loginItems:
+            case "loginItems":
                 LoginItemsView(service: loginItems)
-            case .security:
+            case "security":
                 SecurityView(service: security)
-            case .maintenance:
+            case "maintenance":
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
-            case .system:
+            default:
                 SystemInfoView(service: systemInfo)
             }
         }
+        .tint(FoxTheme.accentFill(scheme))
         .overlay(alignment: .bottom) {
             if let banner = undo.banner {
                 HStack(spacing: 12) {
