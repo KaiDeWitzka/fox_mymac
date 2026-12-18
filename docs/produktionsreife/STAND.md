@@ -20,5 +20,7 @@
 - **W7 (laufend, Branch `vibe/w7-dd12cc`):** Speicher/Abfälle – A14 Xcode/Simulator, A15 Paketmanager/Container-Caches, A16 iPhone-Backups; Kategorien als `CleanupCatalog` in FoxMymacCore (Pfad-Validierung + Tests), Papierkorb via SafeDeleter; neuer Sidebar-Eintrag "Abfälle".
 - **Fortsetzungsschritte:** PR #13 und W5-PR mergen, CI watch (Runner teils langsam/15-Min-Timeout beobachtet); lokaler Nachtest Sicherheit/Sidebar; dann W6 (Ruhezustand & Wartung).
 
+- **W7-Funde (PR #19):** Docker-Datenordner und `~/.cache` als Ganzes aus dem Aufräum-Katalog entfernt, Xcode-Archive als eigene Kategorie mit Warnung und Einzelauswahl.
+
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
 (siehe UEBERGABE 9.8).
