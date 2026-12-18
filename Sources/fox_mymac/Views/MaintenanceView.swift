@@ -6,7 +6,7 @@ struct MaintenanceView: View {
     @State private var pendingAction: PendingAction?
 
     private enum PendingAction: Identifiable {
-        case launchServices, quickLook, finderDock
+        case launchServices, quickLook, finderDock, flushDNS, reindexSpotlight
         var id: Self { self }
     }
 
@@ -41,6 +41,8 @@ struct MaintenanceView: View {
                         maintenanceButton("LaunchServices neu aufbauen (E30)") { pendingAction = .launchServices }
                         maintenanceButton("QuickLook-Cache zurücksetzen (E31)") { pendingAction = .quickLook }
                         maintenanceButton("Finder, Dock, Menüleiste neu starten (E32)") { pendingAction = .finderDock }
+                        maintenanceButton("DNS-Cache leeren – Admin (E33)") { pendingAction = .flushDNS }
+                        maintenanceButton("Spotlight neu indizieren – Admin, dauert (E34)") { pendingAction = .reindexSpotlight }
                     }
                     Text(maintenance.statusMessage).font(.caption).foregroundStyle(.secondary)
                 }
@@ -73,6 +75,8 @@ struct MaintenanceView: View {
         case .launchServices: maintenance.runRebuildLaunchServices()
         case .quickLook: maintenance.runResetQuickLook()
         case .finderDock: maintenance.runRestartFinderDock()
+        case .flushDNS: maintenance.runFlushDNSCache()
+        case .reindexSpotlight: maintenance.runReindexSpotlight()
         case .none: break
         }
         pendingAction = nil

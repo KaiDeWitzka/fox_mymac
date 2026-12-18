@@ -10,6 +10,7 @@
   - **Danach laut Kai-Reihenfolge:** 4. Diagnose (D25–D29) → 5. Admin-Aktionen & C9 zuletzt.
 - **Getroffene Entscheidungen:** Repo public, ein Repo; SwiftUI via Swift Package, macOS 14+, @Observable; Login-Items via osascript (nur argv); Löschen in den Papierkorb, seit W8 mit Rückgängig statt Rückfrage; Apple-Garantie nur als Link; Update-Check manuell; App immer als Paket starten (nicht `swift run`); Gate = CI auf macos-latest.
 - **W11 (laufend, Branch `vibe/w11-diagnose-dd12cc`) – Diagnose:** D25 SMART/verifyVolume (nur lesend, Reparatur-Hinweis), D26 Absturzberichte gruppiert, D27 tmutil, D29 Akku (nur mit Batterie); Parser in FoxMymacCore mit Tests; neuer Sidebar-Eintrag "Diagnose". D28 (Systembericht-Export) folgt separat.
+- **W12 (laufend, Branch `vibe/w12-admin-c9-dd12cc`) – Admin & C9 (letzte Welle):** E33 DNS-Cache + E34 Spotlight als feste Admin-Kommandos (osascript with administrator privileges, mit Rueckfrage); C9 Berechtigungsuebersicht (FDA/Downloads/Automation) in Sicherheit > Berechtigungen mit Einstellungs-Links; ShellRunner.runWithStatus; Parser/Commands in FoxMymacCore mit Tests.
 - **Fortsetzungsschritte:** W10-PR mergen, CI watch; lokaler Nachtest je Welle durch Kai; danach Diagnose (D25–D29), dann Admin & C9.
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
