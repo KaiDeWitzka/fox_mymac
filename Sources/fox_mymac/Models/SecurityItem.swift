@@ -14,4 +14,15 @@ struct LaunchAgentEntry: Identifiable, Hashable, Sendable {
     let label: String
     let path: String
     let location: String
+    let startKind: String
+    let program: String?
+    let programExists: Bool?
+    let signedBy: String?
+    let running: Bool?
+    let pid: Int?
+    let lastExitStatus: Int?
+
+    var isOrphaned: Bool {
+        programExists == false
+    }
 }
