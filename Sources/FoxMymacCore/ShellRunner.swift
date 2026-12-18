@@ -17,4 +17,18 @@ public enum ShellRunner {
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
         return String(data: data, encoding: .utf8)
     }
+
+    /// Wie `run`, gibt aber zusätzlich den Exit-Code zurück (für Berechtigungs-Tests).
+    public static func runWithStatus(_ path: String, _ arguments: [String]) -> (output: String?, exitStatus: Int32) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = pipe
+        guard (try? process.run()) != nil else { return (nil, -1) }
+        process.waitUntilExit()
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        return (String(data: data, encoding: .utf8), process.terminationStatus)
+    }
 }

@@ -46,7 +46,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | umgesetzt (W5, nur lesend) |
 | B19 | Ruhezustand-Blocker und Weckgründe | lesen | nein | hoch | umgesetzt (W6) |
 | B20 | Ressourcenfresser | lesen | nein | niedrig | neu |
-| C9 | Datenschutz-Berechtigungen | lesen | nein (aber voller Festplattenzugriff) | niedrig | geplant |
+| C9 | Datenschutz-Berechtigungen | lesen | nein (aber voller Festplattenzugriff) | niedrig | umgesetzt (W12) |
 | C21 | Sicherheits-Check | lesen | nein | hoch | umgesetzt (W5) |
 | C22 | Konfigurationsprofile und MDM | lesen | nein | hoch | umgesetzt (W5) |
 | C23 | Systemerweiterungen | lesen | nein | hoch | umgesetzt (W5) |
@@ -60,8 +60,8 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | E30 | LaunchServices neu aufbauen | Aktion | nein | mittel | umgesetzt (W6) |
 | E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | umgesetzt (W6) |
 | E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | umgesetzt (W6) |
-| E33 | DNS-Cache leeren | Aktion | ja | niedrig | neu |
-| E34 | Spotlight neu indizieren | Aktion | ja | niedrig | neu |
+| E33 | DNS-Cache leeren | Aktion | ja | niedrig | umgesetzt (W12) |
+| E34 | Spotlight neu indizieren | Aktion | ja | niedrig | umgesetzt (W12) |
 | F35 | Versteckte Einstellungen mit Zurücksetzen | Aktion | nein | niedrig | neu |
 
 ## A – Speicher und Aufräumen

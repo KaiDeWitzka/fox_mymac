@@ -3,6 +3,7 @@ import FoxMymacCore
 
 struct SecurityView: View {
     @Bindable var service: SecurityOverviewService
+    @Bindable var permissions: PermissionService
     @Environment(\.colorScheme) private var scheme
     @State private var segment: Segment = .all
     @State private var selectedExtensionID: String?
@@ -14,6 +15,7 @@ struct SecurityView: View {
         case protection = "Schutz"
         case extensions = "Erweiterungen"
         case agents = "Start-Objekte"
+        case permissions = "Berechtigungen"
     }
 
     enum AgentFilter: String, CaseIterable {
@@ -41,9 +43,12 @@ struct SecurityView: View {
                         ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    .frame(width: 380)
+                    .frame(width: 460)
                     Button("Aktualisieren") {
-                        Task { await service.load() }
+                        Task {
+                            await service.load()
+                            await permissions.load()
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(service.isLoading)
@@ -67,6 +72,10 @@ struct SecurityView: View {
                     agentsView
                 }
 
+                if segment == .all || segment == .permissions {
+                    permissionsView
+                }
+
                 HStack {
                     if service.isLoading { ProgressView() }
                     Text(service.statusMessage).foregroundStyle(.secondary)
@@ -77,7 +86,10 @@ struct SecurityView: View {
         }
         .onAppear {
             if service.items.isEmpty && !service.isLoading {
-                Task { await service.load() }
+                Task {
+                    await service.load()
+                    await permissions.load()
+                }
             }
         }
     }
@@ -123,6 +135,28 @@ struct SecurityView: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    private var permissionsView: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Datenschutz-Berechtigungen (C9)").font(.headline)
+            if permissions.items.isEmpty {
+                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.secondary)
+            }
+            ForEach(permissions.items) { item in
+                HStack(spacing: 8) {
+                    Image(systemName: item.granted ? "checkmark.circle" : "exclamationmark.triangle")
+                        .foregroundStyle(item.granted ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.title).font(.body.bold())
+                        Text(item.detail).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Link("Einstellungen", destination: URL(string: item.settingsURL)!).font(.caption)
+                }
+                .padding(.vertical, 2)
+            }
+        }
     }
 
     private var extensionsView: some View {

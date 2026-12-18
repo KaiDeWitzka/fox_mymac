@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var logCleaner = LogCleaner()
     @State private var loginItems = LoginItemsService()
     @State private var security = SecurityOverviewService()
+    @State private var permissions = PermissionService()
     @State private var sleep = SleepService()
     @State private var maintenance = MaintenanceService()
     @State private var diagnostics = DiagnosticsService()
@@ -54,7 +55,7 @@ struct ContentView: View {
             case "loginItems":
                 LoginItemsView(service: loginItems)
             case "security":
-                SecurityView(service: security)
+                SecurityView(service: security, permissions: permissions)
             case "maintenance":
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
             case "diagnostics":
