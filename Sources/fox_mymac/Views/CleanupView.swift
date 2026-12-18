@@ -1,0 +1,72 @@
+import SwiftUI
+import FoxMymacCore
+
+struct CleanupView: View {
+    @Bindable var service: CleanupService
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Abfälle aufräumen")
+                    .font(.largeTitle.bold())
+                Spacer()
+                Picker("Kategorie", selection: Binding(
+                    get: { service.selectedCategory },
+                    set: { if let c = $0 { service.select(c) } }
+                )) {
+                    ForEach(service.categories, id: \.id) { category in
+                        Text(category.title).tag(Optional(category))
+                    }
+                }
+                .frame(width: 280)
+                Button(service.isScanning ? "Scanne …" : "Erneut scannen") {
+                    Task { await service.scan() }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(service.isScanning)
+            }
+
+            if service.isScanning {
+                ProgressView(service.statusMessage)
+            }
+
+            List {
+                ForEach($service.entries) { $entry in
+                    HStack {
+                        Toggle("", isOn: $entry.isSelected)
+                            .labelsHidden()
+                        VStack(alignment: .leading) {
+                            Text(entry.name).font(.headline)
+                            Text(entry.path).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        Spacer()
+                        Text(entry.modified == .distantPast ? "" : entry.modified.formatted(date: .abbreviated, time: .omitted))
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(entry.sizeText).font(.body.monospacedDigit())
+                    }
+                    .padding(.vertical, 2)
+                }
+            }
+
+            HStack {
+                Text(service.statusMessage).foregroundStyle(.secondary)
+                Spacer()
+                Text("Ausgewählt: \(ByteCountFormatter.string(fromByteCount: service.selectedBytes, countStyle: .file))")
+                    .foregroundStyle(.secondary)
+                Button(role: .destructive) {
+                    _ = service.deleteSelected()
+                } label: {
+                    Label("In den Papierkorb", systemImage: "trash")
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(service.entries.filter(\.isSelected).isEmpty)
+            }
+        }
+        .padding(24)
+        .onAppear {
+            if service.entries.isEmpty && !service.isScanning {
+                Task { await service.scan() }
+            }
+        }
+    }
+}

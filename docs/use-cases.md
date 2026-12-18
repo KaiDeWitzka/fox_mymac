@@ -37,9 +37,9 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | A1 | Speicher: größte Ordner, App-Caches | lesen + Papierkorb | nein | – | umgesetzt |
 | A2 | Downloads aufräumen | lesen + Papierkorb | nein | hoch | umgesetzt (W4) |
 | A3 | Alte Log-Dateien | lesen + Papierkorb | nein | – | umgesetzt |
-| A14 | Abfälle von Xcode und Simulatoren | lesen + Aufräumen | nein | hoch | neu |
-| A15 | Paketmanager- und Container-Caches | lesen + Aufräumen | nein | mittel | neu |
-| A16 | iPhone- und iPad-Backups | lesen + Papierkorb | nein | mittel | neu |
+| A14 | Abfälle von Xcode und Simulatoren | lesen + Aufräumen | nein | hoch | umgesetzt (W7) |
+| A15 | Paketmanager- und Container-Caches | lesen + Aufräumen | nein | mittel | umgesetzt (W7) |
+| A16 | iPhone- und iPad-Backups | lesen + Papierkorb | nein | mittel | umgesetzt (W7) |
 | A17 | Lokale Time-Machine-Snapshots | lesen (löschen: Admin) | teils | niedrig | neu |
 | A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | neu |
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
