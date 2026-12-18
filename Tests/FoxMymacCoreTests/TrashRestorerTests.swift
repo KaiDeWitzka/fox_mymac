@@ -43,7 +43,10 @@ final class TrashRestorerTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
 
         let result = TrashRestorer.restore(item)
-        XCTAssertEqual(try XCTUnwrap(result.successValue), file.path)
+        guard case .success(let path) = result else {
+            return XCTFail("erwartet success, got \(result)")
+        }
+        XCTAssertEqual(path, file.path)
         XCTAssertTrue(FileManager.default.fileExists(atPath: file.path))
         XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "inhalt")
     }
@@ -55,7 +58,10 @@ final class TrashRestorerTests: XCTestCase {
         try Data("neu".utf8).write(to: file)
 
         let result = TrashRestorer.restore(item)
-        XCTAssertEqual(result.failureValue, .destinationOccupied)
+        guard case .failure(let error) = result else {
+            return XCTFail("erwartet failure, got \(result)")
+        }
+        XCTAssertEqual(error, .destinationOccupied)
         // Originaldatei bleibt unberührt.
         XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "neu")
     }
@@ -67,6 +73,10 @@ final class TrashRestorerTests: XCTestCase {
             try? FileManager.default.removeItem(atPath: trashPath)
             trashedPaths.removeAll { $0 == trashPath }
         }
-        XCTAssertEqual(TrashRestorer.restore(item).failureValue, .notInTrash)
+        let result = TrashRestorer.restore(item)
+        guard case .failure(let error) = result else {
+            return XCTFail("erwartet failure, got \(result)")
+        }
+        XCTAssertEqual(error, .notInTrash)
     }
 }
