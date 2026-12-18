@@ -3,6 +3,7 @@ import SwiftUI
 enum Section: String, CaseIterable, Identifiable {
     case dashboard = "Übersicht"
     case storage = "Speicher"
+    case cleanup = "Abfälle"
     case downloads = "Downloads"
     case logs = "Log-Dateien"
     case loginItems = "Login-Items"
@@ -16,6 +17,7 @@ enum Section: String, CaseIterable, Identifiable {
         switch self {
         case .dashboard: "square.grid.2x2"
         case .storage: "externaldrive"
+        case .cleanup: "trash.slash"
         case .downloads: "square.and.arrow.down"
         case .logs: "doc.text"
         case .loginItems: "person.badge.key"
@@ -29,6 +31,7 @@ enum Section: String, CaseIterable, Identifiable {
 struct ContentView: View {
     @State private var selection: Section = .dashboard
     @State private var scanner = DiskScanner()
+    @State private var cleanup = CleanupService()
     @State private var downloadsCleaner = DownloadsCleaner()
     @State private var logCleaner = LogCleaner()
     @State private var loginItems = LoginItemsService()
@@ -62,6 +65,8 @@ struct ContentView: View {
                 DashboardView(systemInfo: systemInfo)
             case .storage:
                 StorageView(scanner: scanner)
+            case .cleanup:
+                CleanupView(service: cleanup)
             case .downloads:
                 DownloadsView(cleaner: downloadsCleaner)
             case .logs:
