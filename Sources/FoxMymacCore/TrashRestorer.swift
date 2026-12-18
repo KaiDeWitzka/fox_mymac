@@ -1,6 +1,6 @@
 import Foundation
 
-public enum RestoreError: Equatable, Sendable {
+public enum RestoreError: Error, Equatable, Sendable {
     /// Objekt liegt nicht (mehr) im Papierkorb – z. B. Papierkorb wurde geleert.
     case notInTrash
     /// Am Ursprungsort existiert inzwischen wieder etwas; wird nie überschrieben.
