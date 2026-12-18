@@ -30,15 +30,30 @@ struct CleanupView: View {
                 .disabled(service.isScanning)
             }
 
+            if let note = service.selectedCategory?.note {
+                Label {
+                    Text(note)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+            }
+
             if service.isScanning {
                 ProgressView(service.statusMessage)
             }
 
             List {
-                ForEach($service.entries) { $entry in
+                ForEach(service.entries) { entry in
                     HStack {
-                        Toggle("", isOn: $entry.isSelected)
+                        Toggle("", isOn: Binding(
+                            get: { entry.isSelected },
+                            set: { service.setSelected(entry.id, $0) }
+                        ))
                             .labelsHidden()
+                            .accessibilityLabel("\(entry.name) auswählen")
                         VStack(alignment: .leading) {
                             Text(entry.name).font(.headline)
                             Text(entry.path).font(.caption).foregroundStyle(.secondary).lineLimit(1)

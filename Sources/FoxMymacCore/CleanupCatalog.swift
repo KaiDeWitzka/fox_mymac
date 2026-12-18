@@ -4,33 +4,66 @@ public struct CleanupCategory: Equatable, Sendable {
     public let id: String
     public let title: String
     public let roots: [String]
+    /// Warnhinweis, der über der Liste steht (z. B. bei Xcode-Archiven).
+    public let note: String?
+    /// Nur ein Eintrag gleichzeitig auswählbar.
+    public let singleSelection: Bool
 
-    public init(id: String, title: String, roots: [String]) {
+    public init(id: String, title: String, roots: [String], note: String? = nil, singleSelection: Bool = false) {
         self.id = id
         self.title = title
         self.roots = roots
+        self.note = note
+        self.singleSelection = singleSelection
+    }
+}
+
+/// Auswahl-Logik der Aufräum-Liste, ohne UI testbar.
+public enum CleanupSelection {
+    /// Neue Auswahl nach dem Umschalten von `index`. Bei `singleSelection` wird beim Auswählen
+    /// alles andere abgewählt, sodass höchstens ein Eintrag gewählt bleibt.
+    public static func toggled(_ selected: [Bool], at index: Int, to value: Bool, singleSelection: Bool) -> [Bool] {
+        guard selected.indices.contains(index) else { return selected }
+        var result = selected
+        if singleSelection && value {
+            result = Array(repeating: false, count: selected.count)
+        }
+        result[index] = value
+        return result
     }
 }
 
 /// Fest verdrahtete Aufräum-Kategorien (A14–A16). Nur absolute Pfade unter Home
-/// oder /Library; fehlende Ordner (z. B. Docker ohne Installation) werden zur Laufzeit übersprungen.
+/// oder /Library; fehlende Ordner werden zur Laufzeit übersprungen.
+///
+/// Bewusst NICHT enthalten (siehe docs/design/ui-v2.md, Abschnitt 7):
+/// - Dockers Datenordner (`~/Library/Containers/com.docker.docker/Data`): enthält die virtuelle
+///   Platte mit allen Images, Containern und Volumes. Aufräumen nur über `docker system prune`.
+/// - `~/.cache` als Ganzes und Modell-Caches (`~/.cache/huggingface`): zu breit bzw. teuer.
+/// - Simulator-Geräte (`CoreSimulator/Devices`): nur über `xcrun simctl delete unavailable`.
 public enum CleanupCatalog {
 
     public static func categories(home: String) -> [CleanupCategory] {
         [
             CleanupCategory(id: "a14-xcode", title: "Xcode & Simulator (A14)", roots: [
                 home + "/Library/Developer/Xcode/DerivedData",
-                home + "/Library/Developer/Xcode/Archives",
                 home + "/Library/Developer/Xcode/iOS DeviceSupport",
                 home + "/Library/Developer/CoreSimulator/Caches"
             ]),
-            CleanupCategory(id: "a15-caches", title: "Paketmanager & Container (A15)", roots: [
+            CleanupCategory(
+                id: "a14-archives",
+                title: "Xcode-Archive (A14)",
+                roots: [home + "/Library/Developer/Xcode/Archives"],
+                note: "Archive enthalten Release-Builds und die Symboldateien für Absturzberichte. Nur einzeln löschen, was du sicher nicht mehr brauchst.",
+                singleSelection: true
+            ),
+            CleanupCategory(id: "a15-caches", title: "Paketmanager-Caches (A15)", roots: [
                 home + "/Library/Caches/Homebrew",
                 home + "/Library/Caches/pip",
                 home + "/Library/Caches/org.swift.swiftpm",
                 home + "/.npm",
-                home + "/.cache",
-                home + "/Library/Containers/com.docker.docker/Data"
+                home + "/.cache/uv",
+                home + "/.cache/pre-commit"
             ]),
             CleanupCategory(id: "a16-backups", title: "iPhone-/iPad-Backups (A16)", roots: [
                 home + "/Library/Application Support/MobileSync/Backup"

@@ -7,6 +7,12 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Sicherheit
 
+- Aufräumen (W7) bietet Dockers Datenordner nicht mehr an. Darin liegt die virtuelle Platte mit
+  allen Images, Containern und Volumes; verschoben wäre Docker leer oder beschädigt.
+- Aufräumen bietet `~/.cache` nicht mehr als Ganzes an, nur noch bekannte Werkzeug-Caches
+  (`uv`, `pre-commit`); Modell-Caches bleiben ausgeschlossen.
+- Xcode-Archive stehen in einer eigenen Kategorie mit Warnhinweis und lassen sich nur einzeln
+  auswählen, weil sie Release-Builds und Symboldateien enthalten.
 - Login-Items: Namen und App-Pfade werden osascript nur noch als Argumente übergeben und nicht mehr
   in den AppleScript-Text eingesetzt. Ein präparierter Name konnte vorher beliebige Shell-Befehle
   ausführen (W1).

@@ -20,6 +20,16 @@ final class CleanupService {
         selectedCategory = categories.first
     }
 
+    /// Setzt die Auswahl eines Eintrags; bei Kategorien mit Einzelauswahl bleibt höchstens einer gewählt.
+    func setSelected(_ id: LogFileEntry.ID, _ value: Bool) {
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
+        let flags = CleanupSelection.toggled(
+            entries.map(\.isSelected), at: index, to: value,
+            singleSelection: selectedCategory?.singleSelection ?? false
+        )
+        for i in entries.indices { entries[i].isSelected = flags[i] }
+    }
+
     func select(_ category: CleanupCategory) {
         selectedCategory = category
         Task { await scan() }
