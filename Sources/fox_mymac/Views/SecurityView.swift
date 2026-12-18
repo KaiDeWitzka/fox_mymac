@@ -5,8 +5,8 @@ struct SecurityView: View {
     @Bindable var service: SecurityOverviewService
     @Environment(\.colorScheme) private var scheme
     @State private var segment: Segment = .all
-    @State private var selectedExtension: SystemExtensionEntry?
-    @State private var selectedAgent: LaunchAgentEntry?
+    @State private var selectedExtensionID: String?
+    @State private var selectedAgentID: UUID?
     @State private var agentFilter: AgentFilter = .all
 
     enum Segment: String, CaseIterable {
@@ -141,7 +141,7 @@ struct SecurityView: View {
             if service.extensions.isEmpty {
                 Text("Keine Systemerweiterungen installiert.").foregroundStyle(.secondary)
             } else {
-                Table(service.extensions, selection: $selectedExtension) {
+                Table(service.extensions, selection: $selectedExtensionID) {
                     TableColumn("Name") { e in
                         Text(e.name).font(.body.bold())
                     }
@@ -173,7 +173,7 @@ struct SecurityView: View {
             if filteredAgents.isEmpty {
                 Text("Keine Start-Objekte gefunden.").foregroundStyle(.secondary)
             } else {
-                Table(filteredAgents, selection: $selectedAgent) {
+                Table(filteredAgents, selection: $selectedAgentID) {
                     TableColumn("Name") { a in
                         HStack(spacing: 6) {
                             if a.isOrphaned || a.signedBy == nil {
@@ -195,8 +195,8 @@ struct SecurityView: View {
                 .frame(minHeight: 120)
             }
         }
-        .inspector(isPresented: Binding(get: { selectedAgent != nil }, set: { if !$0 { selectedAgent = nil } })) {
-            if let agent = selectedAgent {
+        .inspector(isPresented: Binding(get: { selectedAgentID != nil }, set: { if !$0 { selectedAgentID = nil } })) {
+            if let agent = filteredAgents.first(where: { $0.id == selectedAgentID }) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(agent.label).font(.headline)
