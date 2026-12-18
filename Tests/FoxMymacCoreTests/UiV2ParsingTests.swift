@@ -26,7 +26,9 @@ final class UiV2ParsingTests: XCTestCase {
 
     func testSystemExtensionsParseAllFields() {
         let entries = SystemExtensionParsing.parse(sampleExtensions)
-        XCTAssertEqual(entries.count, 3)
+        guard entries.count == 3 else {
+            return XCTFail("erwartet 3 Eintraege, erhielt \(entries.count): \(entries)")
+        }
 
         let es = entries[0]
         XCTAssertEqual(es.name, "Example Endpoint Security")

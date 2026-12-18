@@ -71,7 +71,7 @@ public enum SystemExtensionParsing {
     public static func parse(_ output: String) -> [SystemExtensionEntry] {
         var category = ""
         var entries: [SystemExtensionEntry] = []
-        let entryRegex = try? NSRegularExpression(pattern: "^(\\w+)\\s+\\(([^)]+)\\)\\s+([0-9][^\\s]*(?:\\([^)]*\\))?)\\s+\\[([^]]+)\\]\\s*(.*)$")
+        let entryRegex = try? NSRegularExpression(pattern: "^(\\w+)\\s+\\(([^)]+)\\)\\s+([0-9][^\\s]*(?:\\s*\\([^)]*\\))?)\\s+\\[([^]]+)\\]\\s*(.*)$")
         for line in output.split(separator: "\n") {
             let s = String(line)
             let trimmed = s.trimmingCharacters(in: .whitespaces)
