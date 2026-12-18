@@ -8,7 +8,7 @@ final class SecurityOverviewService {
     var items: [SecurityItem] = []
     var profiles: [String] = []
     var enrollmentStatus = ""
-    var extensions: [String] = []
+    var extensions: [SystemExtensionEntry] = []
     var xprotectUpdate = ""
     var launchAgents: [LaunchAgentEntry] = []
     var isLoading = false
@@ -65,7 +65,7 @@ final class SecurityOverviewService {
 
         let profiles = ShellRunner.run("/usr/bin/profiles", ["list"]).map(SecurityParsing.profileNames(from:)) ?? []
         let enrollment = ShellRunner.run("/usr/bin/profiles", ["status", "-type", "enrollment"]).map(SecurityParsing.enrollmentStatus(from:)) ?? ""
-        let extensions = ShellRunner.run("/usr/bin/systemextensionsctl", ["list"]).map(SecurityParsing.systemExtensions(from:)) ?? []
+        let extensions = ShellRunner.run("/usr/bin/systemextensionsctl", ["list"]).map(SystemExtensionParsing.parse) ?? []
         let xprotect = ShellRunner.run("/usr/sbin/system_profiler", ["SPInstallHistoryDataType", "-json"]).flatMap(SecurityParsing.xprotectLastUpdate(from:)) ?? ""
 
         return (items, profiles, enrollment, extensions, xprotect)
@@ -83,8 +83,32 @@ final class SecurityOverviewService {
         for dir in dirs {
             guard let files = try? fm.contentsOfDirectory(at: dir.url, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else { continue }
             for file in files where file.pathExtension == "plist" {
-                let label = (try? Data(contentsOf: file)).flatMap(SecurityParsing.launchAgentLabel(fromPlist:)) ?? file.lastPathComponent
-                agents.append(LaunchAgentEntry(label: label, path: file.path, location: dir.location))
+                let data = (try? Data(contentsOf: file)) ?? Data()
+                let spec = LaunchAgentParsing.spec(fromPlist: data)
+                let label = spec?.label ?? file.lastPathComponent
+                let program = spec?.program
+                let programExists = program.map { fm.fileExists(atPath: $0) }
+                let signedBy: String? = program.flatMap { path in
+                    guard programExists == true,
+                          let out = ShellRunner.run("/usr/bin/codesign", ["-dv", "--verbose=2", path]) else { return nil }
+                    return LaunchAgentParsing.codeSignInfo(from: out).authority
+                }
+                let uid = ProcessInfo.processInfo.environment["UID"] ?? "\(getuid())"
+                let domain = dir.location == "System-Daemon" ? "system" : "gui/\(uid)"
+                let launchctl = ShellRunner.run("/bin/launchctl", ["print", "\(domain)/\(label)"])
+                let status = launchctl.map(LaunchAgentParsing.status(fromLaunchctl:)) ?? (false, nil, nil)
+                agents.append(LaunchAgentEntry(
+                    label: label,
+                    path: file.path,
+                    location: dir.location,
+                    startKind: spec?.startKind.rawValue ?? "bei Bedarf",
+                    program: program,
+                    programExists: programExists,
+                    signedBy: signedBy,
+                    running: status.running,
+                    pid: status.pid,
+                    lastExitStatus: status.lastExitStatus
+                ))
             }
         }
         return agents.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
