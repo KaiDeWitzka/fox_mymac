@@ -11,11 +11,15 @@ struct CleanupView: View {
                     .font(.largeTitle.bold())
                 Spacer()
                 Picker("Kategorie", selection: Binding(
-                    get: { service.selectedCategory },
-                    set: { if let c = $0 { service.select(c) } }
+                    get: { service.selectedCategory?.id ?? "" },
+                    set: { id in
+                        if let category = service.categories.first(where: { $0.id == id }) {
+                            service.select(category)
+                        }
+                    }
                 )) {
                     ForEach(service.categories, id: \.id) { category in
-                        Text(category.title).tag(Optional(category))
+                        Text(category.title).tag(category.id)
                     }
                 }
                 .frame(width: 280)
