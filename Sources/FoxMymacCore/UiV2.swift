@@ -167,6 +167,12 @@ public enum LaunchAgentParsing {
         public let running: Bool
         public let pid: Int?
         public let lastExitStatus: Int?
+
+        public init(running: Bool, pid: Int?, lastExitStatus: Int?) {
+            self.running = running
+            self.pid = pid
+            self.lastExitStatus = lastExitStatus
+        }
     }
 
     /// `launchctl print gui/<uid>/<label>` bzw. `system/<label>`: PID und LastExitStatus.
