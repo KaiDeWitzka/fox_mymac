@@ -54,7 +54,8 @@ public enum ExtensionStatus: String, Sendable {
     case unknown = "Unbekannt"
 }
 
-public struct SystemExtensionEntry: Equatable, Sendable {
+public struct SystemExtensionEntry: Equatable, Identifiable, Sendable {
+    public var id: String { "\(bundleID):\(version)" }
     public let name: String
     public let teamID: String
     public let bundleID: String
