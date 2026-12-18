@@ -1,22 +1,71 @@
 import SwiftUI
+import FoxMymacCore
 
 struct DashboardView: View {
     @Bindable var systemInfo: SystemInfoService
+    @Bindable var security: SecurityOverviewService
+    @Bindable var cleanup: CleanupService
+    @Bindable var downloads: DownloadsCleaner
+    @Bindable var logs: LogCleaner
+    @Bindable var sleep: SleepService
+    @Binding var selection: SidebarItem
+    @Environment(\.colorScheme) private var scheme
+
+    @State private var lastChecked: Date?
+
+    private var findings: [Finding] {
+        Findings.build(
+            securityLevels: security.items.map { ($0.title, $0.level.rawValue, $0.settingsURL) },
+            volumeFree: systemInfo.info.volumeTotal > 0 ? systemInfo.info.volumeFree : nil,
+            volumeTotal: systemInfo.info.volumeTotal,
+            cleanupBytes: cleanup.entries.reduce(0) { $0 + $1.sizeBytes },
+            downloadsBytes: downloads.entries.reduce(0) { $0 + $1.sizeBytes },
+            logsBytes: logs.entries.reduce(0) { $0 + $1.sizeBytes }
+        )
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text("Übersicht")
-                    .font(.largeTitle.bold())
-
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 16)], spacing: 16) {
-                    InfoCard(title: "Freier Speicher", value: systemInfo.info.volumeFreeText, detail: "von \(systemInfo.info.volumeTotalText) gesamt", systemImage: "externaldrive")
-                    InfoCard(title: "Arbeitsspeicher", value: systemInfo.info.ramText, detail: "", systemImage: "memorychip")
-                    InfoCard(title: "Prozessor", value: systemInfo.info.cpuBrand, detail: systemInfo.info.cpuCoresText, systemImage: "cpu")
-                    InfoCard(title: "Modell", value: systemInfo.info.modelName.isEmpty ? "–" : systemInfo.info.modelName, detail: systemInfo.info.modelIdentifier, systemImage: "desktopcomputer")
-                    InfoCard(title: "Seriennummer", value: systemInfo.info.serial.isEmpty ? "–" : systemInfo.info.serial, detail: "", systemImage: "number")
-                    InfoCard(title: "Betriebssystem", value: "macOS \(systemInfo.info.osVersion)", detail: systemInfo.info.pendingUpdates.isEmpty ? "keine Updates geprüft" : "\(systemInfo.info.pendingUpdates.count) Update(s) verfügbar", systemImage: "apple.logo")
+            VStack(alignment: .leading, spacing: 24) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Übersicht")
+                            .font(.largeTitle.bold())
+                        Text(lastChecked.map { "Zuletzt geprüft: \($0.formatted(date: .abbreviated, time: .shortened))" } ?? "Noch nicht geprüft")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("Alles prüfen") {
+                        Task {
+                            await systemInfo.load()
+                            await security.load()
+                            await cleanup.scan()
+                            await downloads.scan()
+                            await logs.scan()
+                            await sleep.load()
+                            lastChecked = Date()
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
                 }
+
+                let groups = Findings.grouped(findings)
+                if findings.isEmpty {
+                    Text("Noch keine Befunde – „Alles prüfen“ klicken.").foregroundStyle(.secondary)
+                }
+
+                findingGroup("Braucht dich", groups.needsYou, symbol: "exclamationmark.triangle", color: FoxTheme.warn(scheme))
+                findingGroup("Kann weg", groups.canGo, symbol: "trash", color: .secondary)
+                if !groups.ok.isEmpty {
+                    DisclosureGroup("In Ordnung (\(groups.ok.count))") {
+                        ForEach(groups.ok) { finding in
+                            findingRow(finding, color: FoxTheme.ok(scheme))
+                        }
+                    }
+                }
+
+                stateTable
 
                 HStack {
                     Button("Systeminfos aktualisieren") {
@@ -27,50 +76,96 @@ struct DashboardView: View {
                     }
                     .disabled(systemInfo.isCheckingUpdates)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.bordered)
 
                 if !systemInfo.info.pendingUpdates.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Verfügbare Updates:").font(.headline)
-                        ForEach(systemInfo.info.pendingUpdates, id: \.self) { update in
-                            Text("• \(update)").font(.caption)
-                        }
+                        ForEach(systemInfo.info.pendingUpdates, id: \.self) { Text("• \($0)").font(.caption) }
                     }
                 }
 
-                Text(systemInfo.statusMessage)
-                    .foregroundStyle(.secondary)
+                Text(systemInfo.statusMessage).foregroundStyle(.secondary)
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .onAppear {
-            Task { await systemInfo.load() }
+            Task {
+                await systemInfo.load()
+                await security.load()
+                lastChecked = Date()
+            }
         }
     }
-}
 
-private struct InfoCard: View {
-    let title: String
-    let value: String
-    let detail: String
-    let systemImage: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(title, systemImage: systemImage)
-                .font(.headline)
-                .foregroundStyle(.secondary)
-            Text(value.isEmpty ? "–" : value)
-                .font(.title2.bold())
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
-            Text(detail)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+    private func findingGroup(_ title: String, _ items: [Finding], symbol: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if !items.isEmpty {
+                Label(title, systemImage: symbol)
+                    .font(.headline)
+                    .foregroundStyle(color)
+                ForEach(items) { finding in
+                    findingRow(finding, color: color)
+                }
+            }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func findingRow(_ finding: Finding, color: Color) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(finding.title).font(.body.bold())
+                Text("\(finding.detail) · \(finding.source)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(finding.actionTitle) {
+                if let section = finding.targetSection,
+                   let item = SidebarModel.all.first(where: { $0.id == section }) {
+                    selection = item
+                } else if let url = finding.settingsURL, let link = URL(string: url) {
+                    NSWorkspace.shared.open(link)
+                }
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var stateTable: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Zustand").font(.headline)
+            Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 8) {
+                stateRow("Speicher", systemInfo.info.volumeTotal > 0 ? "\(systemInfo.info.volumeFreeText) frei von \(systemInfo.info.volumeTotalText)" : "noch nicht geprüft", section: "storage", ok: true)
+                stateRow("Sicherheit", "\(security.items.filter { $0.level != .ok }.count) Warnung(en)", section: "security", ok: security.items.allSatisfy { $0.level == .ok })
+                stateRow("Ruhezustand", sleep.blockers.isEmpty ? "keine Blocker" : "\(sleep.blockers.count) Blocker", section: "maintenance", ok: sleep.blockers.isEmpty)
+                stateRow("Backup", "noch nicht geprüft (D27)", section: nil, ok: false)
+                stateRow("Akku", "noch nicht geprüft (D29)", section: nil, ok: false)
+            }
+        }
+    }
+
+    private func stateRow(_ title: String, _ detail: String, section: String?, ok: Bool) -> some View {
+        GridRow {
+            HStack(spacing: 6) {
+                Image(systemName: ok ? "checkmark.circle" : "clock")
+                    .foregroundStyle(ok ? FoxTheme.ok(scheme) : .secondary)
+                Text(title).font(.body.bold())
+            }
+            Text(detail).foregroundStyle(.secondary)
+            if let section {
+                Button("Anzeigen") {
+                    if let item = SidebarModel.all.first(where: { $0.id == section }) {
+                        selection = item
+                    }
+                }
+                .buttonStyle(.bordered)
+                .font(.caption)
+            } else {
+                Text("")
+            }
+        }
     }
 }
