@@ -11,6 +11,8 @@ Wellennummer wird erst beim Start vergeben (`W-NEU`). Start nur nach Go von Kai.
 
 ## Vorschlag: zwei Wellen
 
+0. **Vorab: Rückgängig und Funde aus W7** (Abschnitte 6 und 7), klein und eigenständig, weil sie
+   Verhalten beim Löschen ändern.
 1. **UI-a: Grundlagen, Seitenleiste, Sicherheit** (Abschnitte 1, 2, 4, 5 unten).
 2. **UI-b: Übersicht mit Befunden** (Abschnitt 3), baut auf UI-a auf.
 
@@ -137,12 +139,48 @@ Kopfzeilen. Neu: `struct SystemExtensionEntry` mit Parser für `systemextensions
 - **Leer:** erklärender Satz statt „nichts gefunden“.
 - **Fehler:** Problem und Ausweg nennen, z. B. „Kein Zugriff auf … Berechtigung unter … erteilen.“
 
-## Offene Entscheidung (Kai)
+## 6. Rückgängig statt Rückfrage
 
-- **D-NEU – Rückfrage oder Rückgängig beim Löschen:** Seit W1 fragt die App vor dem Verschieben in
-  den Papierkorb nach. Nach Apples Grundsätzen reicht bei umkehrbaren Aktionen ein Hinweis
-  „… in den Papierkorb gelegt · Rückgängig“ (im Entwurf unten in der Übersicht). Bis zur Entscheidung
-  bleibt die Rückfrage.
+**Entscheidung (Kai, 2026-12-18, D-NEU):** Aktionen, die nur in den Papierkorb verschieben, laufen
+ohne Rückfrage und lassen sich danach rückgängig machen. Löst die Rückfrage aus W1 ab.
+
+Heute uneinheitlich: Log-Dateien und Speicher (Caches) fragen nach, Downloads (W4) und Aufräumen
+(W7) verschieben ohne Rückfrage und ohne Rückgängig.
+
+- **Gilt für:** Speicher (Caches), Downloads, Log-Dateien, Aufräumen (A14–A16) und alles Spätere,
+  das über `SafeDeleter` in den Papierkorb geht.
+- **Bleibt mit Rückfrage:** alles, was nicht umkehrbar ist oder stört: E32 (Finder/Dock neu
+  starten), `xcrun simctl delete`, `brew cleanup`, `docker … prune`, spätere Admin-Aktionen,
+  Deaktivieren von Start-Objekten.
+- **Kern (`FoxMymacCore`):** `SafeDeleter.restore(_ outcome: DeletionOutcome) -> RestoreOutcome`
+  verschiebt jedes `trashPath` zurück an `originalPath` (`FileManager.moveItem`). Nie
+  überschreiben: liegt am Ursprungsort inzwischen wieder etwas, bleibt das Objekt im Papierkorb und
+  wird gemeldet; ist es nicht mehr im Papierkorb (geleert), ebenfalls melden. Regressionstests für
+  alle drei Fälle plus Teilerfolg.
+- **Oberfläche:**
+  - Nach dem Verschieben erscheint unten im Fenster ein Hinweis „3 Log-Dateien (1,2 GB) in den
+    Papierkorb gelegt“ mit Button **Rückgängig** (siehe Entwurf V2 · Übersicht). Er bleibt etwa
+    10 Sekunden bzw. bis zur nächsten Aktion, die ihn ersetzt. Bei Teilfehlern: „… 2 nicht
+    verschoben“ mit Link zu den Details.
+  - Zusätzlich über `UndoManager`: Bearbeiten › „Widerrufen: In den Papierkorb legen“ und ⌘Z,
+    auch nachdem der Hinweis verschwunden ist.
+  - VoiceOver kündigt das Ergebnis an (`AccessibilityNotification.Announcement`).
+  - Die `confirmationDialog`s in `LogsView` und `StorageView` entfallen.
+- Nach dem Wiederherstellen werden die Listen neu eingelesen, damit die Einträge wieder erscheinen.
+
+## 7. Funde aus W7 (vorab beheben)
+
+- **Docker:** `CleanupCatalog` A15 bietet `~/Library/Containers/com.docker.docker/Data` zum
+  Verschieben an. Darin liegt die virtuelle Platte mit allen Images, Containern und Volumes;
+  verschiebt man sie, ist Docker leer oder beschädigt, besonders wenn Docker läuft. Laut Katalog
+  nur `docker system df` anzeigen und Aufräumen über `docker system prune` (mit Rückfrage). Bis
+  dahin den Ordner aus A15 entfernen. Regressionstest: Katalog enthält keinen Docker-Datenordner.
+- **`~/.cache` als Ganzes** ist sehr breit (Modelle, Werkzeug-Caches verschiedener Programme).
+  Nur bekannte Unterordner anbieten (z. B. `~/.cache/pip`) oder jeden Eintrag mit Herkunft zeigen.
+- **Xcode-Archives** enthalten Release-Builds. Laut Katalog nur einzeln und mit Warnhinweis,
+  nicht zusammen mit DerivedData auswählbar.
+- **Simulatoren:** `CoreSimulator/Caches` ist in Ordnung; Simulatoren selbst nur über
+  `xcrun simctl delete unavailable`, nie per Ordner.
 
 ## Nicht in diesen Wellen
 
@@ -156,4 +194,8 @@ Kopfzeilen. Neu: `struct SystemExtensionEntry` mit Parser für `systemextensions
 - [ ] Hell und dunkel per Screenshot im PR, jeweils Übersicht bzw. Sicherheit.
 - [ ] Kein Status nur über Farbe; VoiceOver liest Status, Tabellenzeilen und Buttons sinnvoll vor.
 - [ ] Keine der unter „Nicht verwenden“ genannten Muster.
-- [ ] `CHANGELOG.md [Unreleased]`, `STAND.md`, `docs/use-cases.md` (Stand-Spalte) aktualisiert.
+- [ ] Löschen: kein Bestätigungsdialog mehr bei Papierkorb-Aktionen, Rückgängig per Hinweis und ⌘Z
+      funktioniert in allen vier Bereichen; Wiederherstellen überschreibt nie etwas.
+- [ ] `CHANGELOG.md [Unreleased]`, `STAND.md`, `docs/use-cases.md` (Stand-Spalte) aktualisiert;
+      in `STAND.md` die Entscheidung „Rückgängig statt Rückfrage“ eintragen und die W1-Zeile
+      „Rückfrage vor dem Löschen“ als abgelöst markieren.
