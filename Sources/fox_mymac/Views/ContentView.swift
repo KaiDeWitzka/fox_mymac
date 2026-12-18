@@ -29,6 +29,7 @@ enum Section: String, CaseIterable, Identifiable {
 }
 
 struct ContentView: View {
+    @Environment(UndoService.self) private var undo
     @State private var selection: Section = .dashboard
     @State private var scanner = DiskScanner()
     @State private var cleanup = CleanupService()
@@ -79,6 +80,29 @@ struct ContentView: View {
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
             case .system:
                 SystemInfoView(service: systemInfo)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if let banner = undo.banner {
+                HStack(spacing: 12) {
+                    Text(banner).lineLimit(2)
+                    if undo.canUndo {
+                        Button("Rückgängig") {
+                            undo.undoLast()
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                    Button {
+                        undo.dismissBanner()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Hinweis schließen")
+                }
+                .padding(12)
+                .background(.thickMaterial, in: RoundedRectangle(cornerRadius: 10))
+                .padding(.bottom, 16)
             }
         }
     }

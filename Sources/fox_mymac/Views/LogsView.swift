@@ -2,7 +2,7 @@ import SwiftUI
 
 struct LogsView: View {
     @Bindable var cleaner: LogCleaner
-    @State private var confirmDeletion = false
+    @Environment(UndoService.self) private var undo
 
     private var selectedCount: Int {
         cleaner.entries.filter(\.isSelected).count
@@ -60,7 +60,7 @@ struct LogsView: View {
                 Text("Ausgewählt: \(selectedSizeText)")
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
-                    confirmDeletion = true
+                    undo.record(cleaner.deleteSelected())
                 } label: {
                     Label("In den Papierkorb legen", systemImage: "trash")
                 }
@@ -69,17 +69,6 @@ struct LogsView: View {
             }
         }
         .padding(24)
-        .confirmationDialog(
-            "\(selectedCount) Dateien in den Papierkorb legen?",
-            isPresented: $confirmDeletion
-        ) {
-            Button("In den Papierkorb legen (\(selectedSizeText))", role: .destructive) {
-                cleaner.deleteSelected()
-            }
-            Button("Abbrechen", role: .cancel) {}
-        } message: {
-            Text("Die Dateien lassen sich aus dem Papierkorb wiederherstellen.")
-        }
         .onAppear {
             if cleaner.entries.isEmpty && !cleaner.isScanning {
                 Task { await cleaner.scan() }
