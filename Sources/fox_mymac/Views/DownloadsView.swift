@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DownloadsView: View {
     @Bindable var cleaner: DownloadsCleaner
+    @Environment(UndoService.self) private var undo
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -50,7 +51,7 @@ struct DownloadsView: View {
                 Text("Ausgewählt: \(ByteCountFormatter.string(fromByteCount: cleaner.selectedBytes, countStyle: .file))")
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
-                    _ = cleaner.deleteSelected()
+                    undo.record(cleaner.deleteSelected())
                 } label: {
                     Label("In den Papierkorb", systemImage: "trash")
                 }
