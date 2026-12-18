@@ -32,7 +32,7 @@ final class SecurityOverviewService {
         statusMessage = "Sicherheitsübersicht geladen."
     }
 
-    nonisolated private static func collectChecks() -> (items: [SecurityItem], profiles: [String], enrollmentStatus: String, extensions: [String], xprotectUpdate: String) {
+    nonisolated private static func collectChecks() -> (items: [SecurityItem], profiles: [String], enrollmentStatus: String, extensions: [SystemExtensionEntry], xprotectUpdate: String) {
         var items: [SecurityItem] = []
 
         if let out = ShellRunner.run("/usr/bin/fdesetup", ["status"]) {
@@ -96,7 +96,7 @@ final class SecurityOverviewService {
                 let uid = ProcessInfo.processInfo.environment["UID"] ?? "\(getuid())"
                 let domain = dir.location == "System-Daemon" ? "system" : "gui/\(uid)"
                 let launchctl = ShellRunner.run("/bin/launchctl", ["print", "\(domain)/\(label)"])
-                let status = launchctl.map(LaunchAgentParsing.status(fromLaunchctl:)) ?? (false, nil, nil)
+                let status = launchctl.map(LaunchAgentParsing.status(fromLaunchctl:)) ?? LaunchAgentParsing.LaunchStatus(running: false, pid: nil, lastExitStatus: nil)
                 agents.append(LaunchAgentEntry(
                     label: label,
                     path: file.path,

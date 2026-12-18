@@ -163,8 +163,14 @@ public enum LaunchAgentParsing {
         return LaunchAgentSpec(label: label, program: effectiveProgram, arguments: arguments, startKind: startKind)
     }
 
+    public struct LaunchStatus: Equatable, Sendable {
+        public let running: Bool
+        public let pid: Int?
+        public let lastExitStatus: Int?
+    }
+
     /// `launchctl print gui/<uid>/<label>` bzw. `system/<label>`: PID und LastExitStatus.
-    public static func status(fromLaunchctl output: String) -> (running: Bool, pid: Int?, lastExitStatus: Int?) {
+    public static func status(fromLaunchctl output: String) -> LaunchStatus {
         func intValue(_ key: String) -> Int? {
             guard let regex = try? NSRegularExpression(pattern: "\"\(key)\"\\s*:\\s*(-?\\d+)"),
                   let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
@@ -172,7 +178,7 @@ public enum LaunchAgentParsing {
             return Int(output[range])
         }
         let pid = intValue("PID")
-        return (pid != nil, pid, intValue("LastExitStatus"))
+        return LaunchStatus(running: pid != nil, pid: pid, lastExitStatus: intValue("LastExitStatus"))
     }
 
     /// `codesign -dv --verbose=2 <programm>`: Team-ID und Authority.
