@@ -44,7 +44,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | neu |
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
 | B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | umgesetzt (W5, nur lesend) |
-| B19 | Ruhezustand-Blocker und Weckgründe | lesen | nein | hoch | neu |
+| B19 | Ruhezustand-Blocker und Weckgründe | lesen | nein | hoch | umgesetzt (W6) |
 | B20 | Ressourcenfresser | lesen | nein | niedrig | neu |
 | C9 | Datenschutz-Berechtigungen | lesen | nein (aber voller Festplattenzugriff) | niedrig | geplant |
 | C21 | Sicherheits-Check | lesen | nein | hoch | umgesetzt (W5) |
@@ -57,9 +57,9 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | neu |
 | D28 | Systembericht exportieren | lesen + Export | nein | niedrig | neu |
 | D29 | Akku-Zustand | lesen | nein | mittel | neu |
-| E30 | LaunchServices neu aufbauen | Aktion | nein | mittel | neu |
-| E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | neu |
-| E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | neu |
+| E30 | LaunchServices neu aufbauen | Aktion | nein | mittel | umgesetzt (W6) |
+| E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | umgesetzt (W6) |
+| E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | umgesetzt (W6) |
 | E33 | DNS-Cache leeren | Aktion | ja | niedrig | neu |
 | E34 | Spotlight neu indizieren | Aktion | ja | niedrig | neu |
 | F35 | Versteckte Einstellungen mit Zurücksetzen | Aktion | nein | niedrig | neu |

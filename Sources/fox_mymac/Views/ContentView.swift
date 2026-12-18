@@ -7,6 +7,7 @@ enum Section: String, CaseIterable, Identifiable {
     case logs = "Log-Dateien"
     case loginItems = "Login-Items"
     case security = "Sicherheit"
+    case maintenance = "Ruhezustand & Wartung"
     case system = "Systeminfo"
 
     var id: String { rawValue }
@@ -19,6 +20,7 @@ enum Section: String, CaseIterable, Identifiable {
         case .logs: "doc.text"
         case .loginItems: "person.badge.key"
         case .security: "checkmark.shield"
+        case .maintenance: "moon.zzz"
         case .system: "cpu"
         }
     }
@@ -31,6 +33,8 @@ struct ContentView: View {
     @State private var logCleaner = LogCleaner()
     @State private var loginItems = LoginItemsService()
     @State private var security = SecurityOverviewService()
+    @State private var sleep = SleepService()
+    @State private var maintenance = MaintenanceService()
     @State private var systemInfo = SystemInfoService()
 
     var body: some View {
@@ -66,6 +70,8 @@ struct ContentView: View {
                 LoginItemsView(service: loginItems)
             case .security:
                 SecurityView(service: security)
+            case .maintenance:
+                MaintenanceView(sleep: sleep, maintenance: maintenance)
             case .system:
                 SystemInfoView(service: systemInfo)
             }
