@@ -52,11 +52,11 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | C23 | Systemerweiterungen | lesen | nein | hoch | umgesetzt (W5) |
 | C24 | XProtect-Stand | lesen | nein | mittel | umgesetzt (W5) |
 | D13 | Systeminfo | lesen | nein | – | umgesetzt |
-| D25 | Festplattengesundheit | lesen | nein | mittel | neu |
-| D26 | Absturzübersicht | lesen | nein | mittel | neu |
-| D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | neu |
+| D25 | Festplattengesundheit | lesen | nein | mittel | umgesetzt (W11) |
+| D26 | Absturzübersicht | lesen | nein | mittel | umgesetzt (W11) |
+| D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | umgesetzt (W11) |
 | D28 | Systembericht exportieren | lesen + Export | nein | niedrig | neu |
-| D29 | Akku-Zustand | lesen | nein | mittel | neu |
+| D29 | Akku-Zustand | lesen | nein | mittel | umgesetzt (W11) |
 | E30 | LaunchServices neu aufbauen | Aktion | nein | mittel | umgesetzt (W6) |
 | E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | umgesetzt (W6) |
 | E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | umgesetzt (W6) |

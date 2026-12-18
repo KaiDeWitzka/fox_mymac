@@ -9,8 +9,8 @@ final class UiV2ParsingTests: XCTestCase {
         XCTAssertNil(SidebarModel.overview.group)
         XCTAssertEqual(SidebarModel.items(in: .cleanup).map(\.id), ["storage", "cleanup", "downloads", "logs"])
         XCTAssertEqual(SidebarModel.items(in: .startSecurity).map(\.id), ["loginItems", "security"])
-        XCTAssertEqual(SidebarModel.items(in: .system).map(\.id), ["maintenance", "system"])
-        XCTAssertEqual(SidebarModel.all.count, 9)
+        XCTAssertEqual(SidebarModel.items(in: .system).map(\.id), ["maintenance", "diagnostics", "system"])
+        XCTAssertEqual(SidebarModel.all.count, 10)
     }
 
     // MARK: systemextensionsctl

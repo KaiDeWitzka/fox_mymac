@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var security = SecurityOverviewService()
     @State private var sleep = SleepService()
     @State private var maintenance = MaintenanceService()
+    @State private var diagnostics = DiagnosticsService()
     @State private var systemInfo = SystemInfoService()
 
     var body: some View {
@@ -56,6 +57,8 @@ struct ContentView: View {
                 SecurityView(service: security)
             case "maintenance":
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
+            case "diagnostics":
+                DiagnosticsView(service: diagnostics)
             default:
                 SystemInfoView(service: systemInfo)
             }

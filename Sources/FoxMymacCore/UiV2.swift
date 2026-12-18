@@ -36,6 +36,7 @@ public enum SidebarModel {
             SidebarItem(id: "loginItems", title: "Login-Items", systemImage: "person.badge.key", group: .startSecurity),
             SidebarItem(id: "security", title: "Sicherheit", systemImage: "checkmark.shield", group: .startSecurity),
             SidebarItem(id: "maintenance", title: "Ruhezustand & Wartung", systemImage: "moon.zzz", group: .system),
+            SidebarItem(id: "diagnostics", title: "Diagnose", systemImage: "waveform.path.ecg", group: .system),
             SidebarItem(id: "system", title: "Systeminfo", systemImage: "cpu", group: .system)
         ]
     }
