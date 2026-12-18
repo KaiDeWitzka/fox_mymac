@@ -9,6 +9,7 @@
   - **W10 – UI-v2 UI-b:** Übersicht mit Befunden nach Dringlichkeit als eigenes Modell in `FoxMymacCore` (Sortierung testbar), Zustandstabelle, Lade-/Leer-/Fehler-Zustände in allen Ansichten. Abnahme: CI grün, Screenshots hell+dunkel pro PR, VoiceOver-Prüfung, Doku aktuell.
   - **Danach laut Kai-Reihenfolge:** 4. Diagnose (D25–D29) → 5. Admin-Aktionen & C9 zuletzt.
 - **Getroffene Entscheidungen:** Repo public, ein Repo; SwiftUI via Swift Package, macOS 14+, @Observable; Login-Items via osascript (nur argv); Löschen in den Papierkorb, seit W8 mit Rückgängig statt Rückfrage; Apple-Garantie nur als Link; Update-Check manuell; App immer als Paket starten (nicht `swift run`); Gate = CI auf macos-latest.
+- **W11 (laufend, Branch `vibe/w11-diagnose-dd12cc`) – Diagnose:** D25 SMART/verifyVolume (nur lesend, Reparatur-Hinweis), D26 Absturzberichte gruppiert, D27 tmutil, D29 Akku (nur mit Batterie); Parser in FoxMymacCore mit Tests; neuer Sidebar-Eintrag "Diagnose". D28 (Systembericht-Export) folgt separat.
 - **Fortsetzungsschritte:** W10-PR mergen, CI watch; lokaler Nachtest je Welle durch Kai; danach Diagnose (D25–D29), dann Admin & C9.
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
