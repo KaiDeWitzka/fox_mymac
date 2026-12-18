@@ -9,15 +9,15 @@ struct FoxMymacApp: App {
             ContentView()
                 .frame(minWidth: 900, minHeight: 600)
                 .environment(undo)
-                .commands {
-                    CommandMenu("Bearbeiten") {
-                        Button("Widerrufen: Papierkorb") {
-                            undo.undoLast()
-                        }
-                        .keyboardShortcut("z")
-                        .disabled(!undo.canUndo)
-                    }
+        }
+        .commands {
+            CommandMenu("Bearbeiten") {
+                Button("Widerrufen: Papierkorb") {
+                    undo.undoLast()
                 }
+                .keyboardShortcut("z")
+                .disabled(!undo.canUndo)
+            }
         }
     }
 }
