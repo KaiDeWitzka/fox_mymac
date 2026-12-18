@@ -4,11 +4,28 @@ public struct CleanupCategory: Equatable, Sendable {
     public let id: String
     public let title: String
     public let roots: [String]
+    /// Warnhinweis, der über der Liste steht (z. B. bei Xcode-Archiven).
+    public let note: String?
+    /// Nur ein Eintrag gleichzeitig auswählbar.
+    public let singleSelection: Bool
 
-    public init(id: String, title: String, roots: [String]) {
+    public init(id: String, title: String, roots: [String], note: String? = nil, singleSelection: Bool = false) {
         self.id = id
         self.title = title
         self.roots = roots
+        self.note = note
+        self.singleSelection = singleSelection
+    }
+}
+
+/// Auswahl-Logik der Aufräum-Liste, ohne UI testbar.
+public enum CleanupSelection {
+    // Stand vor dem Fix: setzt nur den einen Eintrag, ohne Rücksicht auf `singleSelection`.
+    public static func toggled(_ selected: [Bool], at index: Int, to value: Bool, singleSelection: Bool) -> [Bool] {
+        guard selected.indices.contains(index) else { return selected }
+        var result = selected
+        result[index] = value
+        return result
     }
 }
 
