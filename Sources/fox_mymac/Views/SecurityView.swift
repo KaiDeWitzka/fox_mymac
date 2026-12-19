@@ -198,8 +198,10 @@ struct SecurityView: View {
 
     private var agentsView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Start-Objekte (B6, nur lesend)").font(.headline)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Start-Objekte (B6, nur lesend)")
+                    .font(.headline)
+                    .lineLimit(1)
                 Picker("Filter", selection: $agentFilter) {
                     ForEach(AgentFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
