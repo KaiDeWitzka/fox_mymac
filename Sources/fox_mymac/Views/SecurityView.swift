@@ -32,60 +32,72 @@ struct SecurityView: View {
         }
     }
 
+    private var selectedAgent: LaunchAgentEntry? {
+        guard let id = selectedAgentID else { return nil }
+        return filteredAgents.first(where: { $0.id == id })
+    }
+
+    private var inspectorShown: Binding<Bool> {
+        Binding(get: { selectedAgentID != nil }, set: { if !$0 { selectedAgentID = nil } })
+    }
+
+    // Aufbau: Kopf fest oben, darunter entweder eine scrollende Seite (Alle, Schutz,
+    // Berechtigungen) oder eine Tabelle über die ganze Fläche (Erweiterungen, Start-Objekte).
+    // Der Inspector hängt an der obersten Ebene; innerhalb der scrollenden Seite verschob er
+    // den Abschnitt „Start-Objekte“ über die Schutzfunktionen.
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Sicherheitsübersicht")
-                        .font(.largeTitle.bold())
-                        .lineLimit(1)
-                    HStack {
-                        Picker("Bereich", selection: $segment) {
-                            ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(maxWidth: 460)
-                        Spacer()
-                        Button("Aktualisieren") {
-                            Task {
-                                await service.load()
-                                await permissions.load()
+        VStack(alignment: .leading, spacing: 0) {
+            header
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+                .padding(.bottom, 16)
+
+            Group {
+                switch segment {
+                case .extensions:
+                    extensionsView(fill: true)
+                        .padding(.horizontal, 24)
+                case .agents:
+                    agentsView(fill: true)
+                        .padding(.horizontal, 24)
+                default:
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 28) {
+                            if segment == .all || segment == .protection {
+                                protectionView
+                            }
+                            if segment == .all {
+                                extensionsView(fill: false)
+                                agentsView(fill: false)
+                            }
+                            if segment == .all || segment == .permissions {
+                                permissionsView
                             }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(service.isLoading)
+                        .padding(.horizontal, 24)
+                        .padding(.bottom, 16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                }
-
-                if service.isLoading && service.items.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        ForEach(0..<4, id: \.self) { _ in
-                            Text("Placeholder Zeile").redacted(reason: .placeholder)
-                        }
-                    }
-                } else if segment == .all || segment == .protection {
-                    protectionView
-                }
-
-                if segment == .all || segment == .extensions {
-                    extensionsView
-                }
-
-                if segment == .all || segment == .agents {
-                    agentsView
-                }
-
-                if segment == .all || segment == .permissions {
-                    permissionsView
-                }
-
-                HStack {
-                    if service.isLoading { ProgressView() }
-                    Text(service.statusMessage).foregroundStyle(.secondary)
                 }
             }
-            .padding(24)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+            HStack {
+                if service.isLoading { ProgressView().controlSize(.small) }
+                Text(service.statusMessage).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 10)
+        }
+        .inspector(isPresented: inspectorShown) {
+            agentInspector
+                .inspectorColumnWidth(min: 260, ideal: 320)
+        }
+        .onChange(of: segment) { _, newValue in
+            if newValue != .all && newValue != .agents { selectedAgentID = nil }
+        }
+        .onChange(of: agentFilter) { _, _ in
+            if selectedAgentID != nil && selectedAgent == nil { selectedAgentID = nil }
         }
         .onAppear {
             if service.items.isEmpty && !service.isLoading {
@@ -97,21 +109,54 @@ struct SecurityView: View {
         }
     }
 
-    private var protectionView: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Schutzfunktionen (C21)").font(.headline)
-            if service.items.isEmpty {
-                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.primary)
-            }
-            HStack(alignment: .top, spacing: 32) {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(service.items.prefix(3)) { item in
-                        protectionRow(item)
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Sicherheitsübersicht")
+                .font(.largeTitle.bold())
+                .lineLimit(1)
+            HStack {
+                Picker("Bereich", selection: $segment) {
+                    ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: 460)
+                Spacer()
+                Button("Aktualisieren") {
+                    Task {
+                        await service.load()
+                        await permissions.load()
                     }
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(service.items.dropFirst(3)) { item in
-                        protectionRow(item)
+                .buttonStyle(.borderedProminent)
+                .disabled(service.isLoading)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var protectionView: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Schutzfunktionen (C21)").font(.headline)
+            if service.isLoading && service.items.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(0..<4, id: \.self) { _ in
+                        Text("Placeholder Zeile").redacted(reason: .placeholder)
+                    }
+                }
+            } else if service.items.isEmpty {
+                Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.primary)
+            } else {
+                HStack(alignment: .top, spacing: 32) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(service.items.prefix(3)) { item in
+                            protectionRow(item)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(service.items.dropFirst(3)) { item in
+                            protectionRow(item)
+                        }
                     }
                 }
             }
@@ -128,6 +173,7 @@ struct SecurityView: View {
         HStack(spacing: 8) {
             Image(systemName: StatusSymbol.symbol(for: item.level))
                 .foregroundStyle(item.level == .ok ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title).font(.body.bold())
                 Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -150,6 +196,7 @@ struct SecurityView: View {
                 HStack(spacing: 8) {
                     Image(systemName: item.granted ? "checkmark.circle" : "exclamationmark.triangle")
                         .foregroundStyle(item.granted ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.title).font(.body.bold())
                         Text(item.detail).font(.caption).foregroundStyle(.secondary)
@@ -162,12 +209,16 @@ struct SecurityView: View {
         }
     }
 
-    private var extensionsView: some View {
+    /// `fill`: Tabelle nutzt die ganze Fläche (eigener Bereich). Sonst feste Höhe nach Zeilenzahl,
+    /// weil eine Tabelle in einer scrollenden Seite sonst nur ihre Mindesthöhe bekommt.
+    private func extensionsView(fill: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Systemerweiterungen (C23)").font(.headline)
             if service.extensions.contains(where: { $0.status == .waitingForUser }) {
                 HStack {
-                    Image(systemName: "exclamationmark.triangle").foregroundStyle(FoxTheme.warn(scheme))
+                    Image(systemName: "exclamationmark.triangle")
+                        .foregroundStyle(FoxTheme.warn(scheme))
+                        .accessibilityHidden(true)
                     Text("Eine Erweiterung wartet auf Freigabe.")
                     Link("Einstellungen öffnen", destination: URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.Extensions")!)
                         .font(.caption)
@@ -180,33 +231,47 @@ struct SecurityView: View {
             } else {
                 Table(service.extensions, selection: $selectedExtensionID) {
                     TableColumn("Name") { e in
-                        Text(e.name).font(.body.bold())
+                        Text(e.name).font(.body.bold()).lineLimit(1).help(e.name)
                     }
+                    .width(min: 160, ideal: 220)
                     TableColumn("Status") { e in
                         Label(e.status.rawValue, systemImage: e.status == .active ? "checkmark.circle" : "clock")
                             .foregroundStyle(e.status == .active ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
                     }
+                    .width(min: 110, ideal: 140)
                     TableColumn("Team-ID") { e in Text(e.teamID).font(.caption.monospaced()) }
-                    TableColumn("Bundle-ID") { e in Text(e.bundleID).font(.caption.monospaced()) }
+                        .width(min: 80, ideal: 100)
+                    TableColumn("Bundle-ID") { e in
+                        Text(e.bundleID).font(.caption.monospaced())
+                            .lineLimit(1).truncationMode(.middle).help(e.bundleID)
+                    }
+                    .width(min: 180, ideal: 260)
                     TableColumn("Version") { e in Text(e.version).foregroundStyle(.primary) }
+                        .width(min: 60, ideal: 80)
                     TableColumn("Typ") { e in Text(e.category).foregroundStyle(.primary) }
+                        .width(min: 80, ideal: 120)
                 }
-                .frame(minHeight: 120)
+                .frame(height: fill ? nil : CGFloat(TableSizing.height(rowCount: service.extensions.count)))
+                .frame(maxHeight: fill ? .infinity : nil)
             }
         }
+        .padding(.bottom, fill ? 8 : 0)
     }
 
-    private var agentsView: some View {
+    private func agentsView(fill: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 16) {
                 Text("Start-Objekte (B6, nur lesend)")
                     .font(.headline)
                     .lineLimit(1)
+                Spacer()
                 Picker("Filter", selection: $agentFilter) {
                     ForEach(AgentFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .frame(maxWidth: 320)
+                .labelsHidden()
+                .fixedSize()
+                .accessibilityLabel("Start-Objekte filtern")
             }
             if filteredAgents.isEmpty {
                 Text("Keine Start-Objekte gefunden.").foregroundStyle(.primary)
@@ -215,12 +280,20 @@ struct SecurityView: View {
                     TableColumn("Name") { a in
                         HStack(spacing: 6) {
                             if a.isOrphaned || a.signedBy == nil {
-                                Image(systemName: "exclamationmark.triangle").foregroundStyle(FoxTheme.warn(scheme))
+                                Image(systemName: "exclamationmark.triangle")
+                                    .foregroundStyle(FoxTheme.warn(scheme))
+                                    .accessibilityLabel("Hinweis")
                             }
+                            // In der Mitte kürzen: Labels gleicher Herkunft unterscheiden sich hinten.
                             Text(a.label)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .help(a.label)
                         }
                     }
+                    .width(min: 220, ideal: 340)
                     TableColumn("Start") { a in Text(a.startKind).foregroundStyle(.primary) }
+                        .width(min: 90, ideal: 110)
                     TableColumn("Zustand") { a in
                         if let running = a.running {
                             Text(running ? "läuft (PID \(a.pid ?? 0))" : "läuft nicht").foregroundStyle(.primary)
@@ -228,38 +301,49 @@ struct SecurityView: View {
                             Text("unbekannt").foregroundStyle(.primary)
                         }
                     }
+                    .width(min: 90, ideal: 120)
                     TableColumn("Ort") { a in Text(a.location).foregroundStyle(.primary) }
+                        .width(min: 90, ideal: 120)
                 }
-                .frame(minHeight: 120)
+                .frame(height: fill ? nil : CGFloat(TableSizing.height(rowCount: filteredAgents.count)))
+                .frame(maxHeight: fill ? .infinity : nil)
             }
         }
-        .inspector(isPresented: Binding(get: { selectedAgentID != nil }, set: { if !$0 { selectedAgentID = nil } })) {
-            if let agent = filteredAgents.first(where: { $0.id == selectedAgentID }) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(agent.label).font(.headline)
-                        if agent.isOrphaned {
-                            Label("Verwaist: Programm fehlt", systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(FoxTheme.warn(scheme))
-                        }
-                        if agent.programExists == true && agent.signedBy == nil {
-                            Label("Nicht signiert", systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(FoxTheme.warn(scheme))
-                        }
-                        LabeledContent("Programm", value: agent.program ?? "–")
-                        LabeledContent("Start", value: agent.startKind)
-                        LabeledContent("Signiert von", value: agent.signedBy ?? "–")
-                        LabeledContent("Letzter Exit-Code", value: agent.lastExitStatus.map(String.init) ?? "–")
-                        LabeledContent("Pfad", value: agent.path)
-                            .font(.caption.monospaced())
-                        Button("Im Finder zeigen") {
-                            NSWorkspace.shared.selectFile(agent.path, inFileViewerRootedAtPath: "")
-                        }
+        .padding(.bottom, fill ? 8 : 0)
+    }
+
+    @ViewBuilder
+    private var agentInspector: some View {
+        if let agent = selectedAgent {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(agent.label).font(.headline).textSelection(.enabled)
+                    if agent.isOrphaned {
+                        Label("Verwaist: Programm fehlt", systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(FoxTheme.warn(scheme))
                     }
-                    .padding(16)
+                    if agent.programExists == true && agent.signedBy == nil {
+                        Label("Nicht signiert", systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(FoxTheme.warn(scheme))
+                    }
+                    LabeledContent("Programm", value: agent.program ?? "–")
+                    LabeledContent("Start", value: agent.startKind)
+                    LabeledContent("Signiert von", value: agent.signedBy ?? "–")
+                    LabeledContent("Letzter Exit-Code", value: agent.lastExitStatus.map(String.init) ?? "–")
+                    LabeledContent("Pfad", value: agent.path)
+                        .font(.caption.monospaced())
+                    Button("Im Finder zeigen") {
+                        NSWorkspace.shared.selectFile(agent.path, inFileViewerRootedAtPath: "")
+                    }
                 }
-                .inspectorColumnWidth(min: 260, ideal: 320)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
+        } else {
+            Text("Kein Start-Objekt ausgewählt.")
+                .foregroundStyle(.secondary)
+                .padding(16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 }
