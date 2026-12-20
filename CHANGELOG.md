@@ -36,6 +36,11 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Sicherheit: Der Abschnitt „Start-Objekte“ lag über den Schutzfunktionen und verdeckte die
+  Systemerweiterungen. Ursache war der Inspector mitten in der scrollenden Seite; er hängt jetzt an
+  der obersten Ebene. Die Tabellen zeigen bis zu 12 Zeilen statt drei und füllen in den Bereichen
+  „Erweiterungen“ und „Start-Objekte“ die ganze Fläche. Lange Namen werden in der Mitte gekürzt,
+  der volle Name steht im Tooltip (D-NEU).
 - CI lief nie: `macos-14` wurde sofort abgebrochen. Jetzt `macos-15` mit `swift build` und
   `swift test` (W1).
 - `import Observation` in den Services ergänzt (W1).
