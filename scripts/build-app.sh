@@ -15,4 +15,10 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp ".build/release/fox_mymac" "$APP/Contents/MacOS/fox_mymac"
 cp "App/Info.plist" "$APP/Contents/Info.plist"
+
+# Ad-hoc-Signatur fuer das ganze Paket. Ohne sie ist Info.plist nicht versiegelt, und macOS meldet
+# eine heruntergeladene Kopie als "beschaedigt" (nicht freigebbar). Mit ihr laesst sich die App
+# ueber Datenschutz & Sicherheit -> "Dennoch oeffnen" starten. Keine Apple-Notarisierung.
+codesign --force --sign - --identifier dev.fox.foxmymac "$APP"
+codesign --verify --strict --verbose=2 "$APP"
 echo "App-Paket gebaut: $APP"
