@@ -22,6 +22,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Geändert
 
+- CI legt das App-Paket bei jedem Lauf als ZIP zum Herunterladen ab (Artefakt
+  `fox_mymac-app-<commit>`, 14 Tage). Das Paket ist jetzt ad-hoc signiert, damit macOS eine
+  heruntergeladene Kopie nicht als beschädigt meldet; Anleitung im README.
+
 - Löschen von Caches und Log-Dateien fragt vorher nach (mit Größe) (W1).
 - Ein Fehler beim Löschen bricht nicht mehr ab; alle ausgewählten Dateien werden versucht und
   Fehler in der Statuszeile gemeldet. Die Liste zeigt danach nur noch, was wirklich noch da ist (W1).

@@ -35,3 +35,13 @@ jobs:
         run: swift test
       - name: App-Paket assemblieren
         run: bash scripts/build-app.sh
+      # ZIP zum Ausprobieren: ditto behaelt Signatur und Bundle-Struktur bei.
+      - name: App-Paket packen
+        run: ditto -c -k --keepParent build/fox_mymac.app build/fox_mymac.zip
+      - name: App-Paket hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: fox_mymac-app-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/fox_mymac.zip
+          if-no-files-found: error
+          retention-days: 14
