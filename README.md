@@ -38,6 +38,22 @@ Datenschutz & Sicherheit → Automation → fox_mymac → System Events.
 Ohne Bundle-ID meldet macOS im Konsolen-Log NSCocoaErrorDomain Code=4097
 (linkd/AppIntents) und „missing main bundle identifier“.
 
+## Zum Ausprobieren herunterladen
+
+Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es als ZIP ab
+(14 Tage aufbewahrt):
+
+1. Unter **Actions** den letzten grünen Lauf „CI“ öffnen (für `main` oder den gewünschten PR).
+2. Unten bei **Artifacts** `fox_mymac-app-<commit>` herunterladen (GitHub-Anmeldung nötig) und
+   entpacken; darin liegt `fox_mymac.zip`, ebenfalls entpacken.
+3. `fox_mymac.app` z. B. nach „Programme“ ziehen und einmal öffnen. macOS blockiert den Start,
+   weil die App nicht von Apple notarisiert ist.
+4. **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“** klicken und bestätigen.
+   Danach startet die App normal.
+
+Einschränkungen: nur für Apple Silicon (arm64), macOS 14 oder neuer; ad-hoc signiert, nicht
+notarisiert. Berechtigungen (Automation, Festplattenvollzugriff) fragt macOS für diese Kopie neu ab.
+
 ## Struktur
 
 - `Sources/fox_mymac/fox_mymacApp.swift` — App-Einstieg
