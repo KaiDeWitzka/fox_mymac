@@ -52,7 +52,7 @@ final class FullScanService {
             for volume in selectedVolumes where FullScanParsing.isAllowedVolume(volume, mountedVolumes: mounted) {
                 statusMessage = "Scanne \(volume) …"
                 let call = AdminCommands.osascriptDu(volumePath: volume)
-                if let out = await Task.detached({ Self.runScan(command: call, volumePath: volume) }).value {
+                if let out = await Task.detached { Self.runScan(command: call, volumePath: volume) }.value {
                     volumeResults.append((URL(fileURLWithPath: volume).lastPathComponent,
                                            FullScanParsing.tree(from: FullScanParsing.parseDu(out), root: volume, maxDepth: 3)))
                 }
