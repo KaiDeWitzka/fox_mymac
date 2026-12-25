@@ -117,6 +117,22 @@ außerhalb des eigenen Benutzerordners.
   Benutzer-Temp-Verzeichnis mit Rechten 0600, danach als Benutzer lesen und löschen).
 - `-x`: nur dieses Volume; das versiegelte Systemvolume und eingehängte Laufwerke bleiben außen vor.
 - Abbrechen beendet den Prozess; Teilergebnisse werden verworfen.
+
+### Option: externe Laufwerke (Entscheidung Kai, ab Werk aus)
+
+- Im Dialog vor dem Scan eine Checkbox „Auch externe Laufwerke scannen“, standardmäßig **aus**.
+  Erst wenn sie aktiv ist, listet die App die eingehängten Laufwerke zur Auswahl.
+- Die Auswahl kommt **nur** aus `FileManager.mountedVolumeURLs(includingResourceValuesForKeys:options:)`
+  (lokale Laufwerke unter `/Volumes`, keine Netzlaufwerke, nicht das Startvolume). Freie
+  Pfadeingabe gibt es nicht.
+- Unmittelbar vor dem Start prüft eine Funktion in FoxMymacCore, dass jeder gewählte Pfad noch ein
+  eingehängtes Volume aus dieser Liste ist (`FullScanParsing.isAllowedVolume`), sonst Abbruch.
+- Der Pfad wird osascript als Argument übergeben und im Skript nur über `quoted form of item 1 of
+  argv` verwendet, **nie in den Skripttext eingesetzt** (gleiches Muster wie die Login-Items seit W1).
+  Je Laufwerk ein eigener Lauf mit `du -x`.
+- Ergebnisse je Laufwerk getrennt anzeigen; auch hier keine Lösch-Aktion.
+- Zusätzliche Tests: `isAllowedVolume` (Startvolume, Netzlaufwerk, nicht mehr eingehängt,
+  Pfad mit `..`, Symlink), Aufbau des osascript-Aufrufs (Pfad nur in `argv`).
 - Parser `FullScanParsing.parseDu(_:)` in FoxMymacCore (Zeilen „KB<TAB>Pfad“, Pfade mit Leerzeichen
   und Umlauten, kaputte Zeilen überspringen).
 
@@ -181,8 +197,9 @@ Die KI **erklärt und fasst zusammen, sie entscheidet nichts**.
 - Manuelle Prüfung durch Kai auf macOS 26 mit Apple Intelligence an und aus.
 - CI baut auf `macos-latest` (macOS 26-SDK); der Build für macOS 14 als Ziel bleibt grün.
 
-## 4. Offene Fragen an Kai
+## 4. Entscheidungen von Kai (2026-12-25)
 
-- Schwellen in der Regeltabelle (90 Tage, 1 GB, 365 Tage) so übernehmen?
-- Soll A37 auch externe Laufwerke anbieten (bewusst ausgeschlossen, `-x`)?
-- Doppelte Dateien finden: später als eigener Schritt (rechenintensiv), einverstanden?
+1. **Schwellen** der Regeltabelle in A36 (90 Tage, 1 GB, 365 Tage usw.) werden so übernommen.
+2. **Externe Laufwerke** scannt A37 nur, wenn der Nutzer es ausdrücklich wählt (Option, ab Werk
+   aus). Umsetzung siehe Abschnitt 2, „Option: externe Laufwerke“.
+3. **Doppelte Dateien** kommen später als eigener Schritt (rechenintensiv), nicht in A36–G38.
