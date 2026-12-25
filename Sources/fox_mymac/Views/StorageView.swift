@@ -58,7 +58,7 @@ struct StorageView: View {
                 .padding(.vertical, 2)
             }
 
-            SpaceSuggestionsSection(analysis: spaceAnalysis, selection: $selection)
+            SpaceSuggestionsSection(analysis: spaceAnalysis, ai: ai, selection: $selection)
 
             FullScanSection(service: fullScan)
 
