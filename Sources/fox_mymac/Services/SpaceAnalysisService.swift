@@ -89,7 +89,7 @@ final class SpaceAnalysisService {
                 }
                 let ext = item.pathExtension.lowercased()
                 if ext == "dmg" || ext == "pkg" {
-                    let appName = item.deletingPathExtension.lastPathComponent + ".app"
+                    let appName = item.deletingPathExtension().lastPathComponent + ".app"
                     if installed.contains(appName) { installerBytes += size }
                 }
             }
