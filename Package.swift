@@ -22,6 +22,12 @@ let package = Package(
             name: "FoxMymacCoreTests",
             dependencies: ["FoxMymacCore"],
             path: "Tests/FoxMymacCoreTests"
+        ),
+        // Vermisst Ansichten der App (Layout-Regressionen), ohne ein Fenster zu öffnen.
+        .testTarget(
+            name: "FoxMymacViewTests",
+            dependencies: ["fox_mymac", "FoxMymacCore"],
+            path: "Tests/FoxMymacViewTests"
         )
     ]
 )
