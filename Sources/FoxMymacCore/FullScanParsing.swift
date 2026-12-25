@@ -12,16 +12,37 @@ public struct DuEntry: Equatable, Sendable {
     }
 }
 
-public final class DuTreeNode: Sendable {
+/// Knoten im Scan-Baum. Werttyp, damit er ohne veränderliche Eigenschaften `Sendable` ist
+/// (eine Klasse mit `var children` ist im Swift-6-Sprachmodus ein Fehler).
+public struct DuTreeNode: Equatable, Sendable {
     public let name: String
     public let path: String
     public let kb: Int64
-    public var children: [DuTreeNode] = []
+    public let children: [DuTreeNode]
 
-    public init(name: String, path: String, kb: Int64) {
+    public init(name: String, path: String, kb: Int64, children: [DuTreeNode] = []) {
         self.name = name
         self.path = path
         self.kb = kb
+        self.children = children
+    }
+}
+
+/// Nur beim Aufbau verwendet, verlässt `FullScanParsing.tree` nie.
+private final class DuTreeBuilder {
+    let name: String
+    let path: String
+    var kb: Int64
+    var children: [DuTreeBuilder] = []
+
+    init(name: String, path: String, kb: Int64) {
+        self.name = name
+        self.path = path
+        self.kb = kb
+    }
+
+    func freeze() -> DuTreeNode {
+        DuTreeNode(name: name, path: path, kb: kb, children: children.map { $0.freeze() })
     }
 }
 
@@ -39,45 +60,70 @@ public enum FullScanParsing {
     }
 
     /// Baut einen Baum (max. Tiefe 3 relativ zum Scan-Root) aus flachen du-Einträgen.
+    /// du gibt Unterordner vor dem Elternordner aus; jeder Knoten bekommt deshalb die Größe aus
+    /// seinem eigenen Eintrag, nicht aus der ersten Zeile.
     public static func tree(from entries: [DuEntry], root: String, maxDepth: Int = 3) -> DuTreeNode? {
         guard !entries.isEmpty else { return nil }
-        let rootNode = DuTreeNode(name: URL(fileURLWithPath: root).lastPathComponent, path: root, kb: entries[0].kb)
-        var nodes: [String: DuTreeNode] = [root: rootNode]
-        let sorted = entries.sorted { $0.path < $1.path }
-        for entry in sorted {
-            let rel = entry.path.hasPrefix(root + "/") ? String(entry.path.dropFirst(root.count + 1)) : entry.path
-            let components = rel.split(separator: "/").map(String.init)
-            guard !components.isEmpty else { continue }
+        let sizes = Dictionary(entries.map { ($0.path, $0.kb) }, uniquingKeysWith: { first, _ in first })
+        let rootNode = DuTreeBuilder(name: URL(fileURLWithPath: root).lastPathComponent, path: root, kb: sizes[root] ?? 0)
+        var nodes: [String: DuTreeBuilder] = [root: rootNode]
+        for entry in entries.sorted(by: { $0.path < $1.path }) where entry.path != root {
+            guard entry.path.hasPrefix(root + "/") else { continue }
+            let components = entry.path.dropFirst(root.count + 1).split(separator: "/").map(String.init)
             var currentPath = root
             var parent = rootNode
             for (index, component) in components.enumerated() {
+                if index + 1 > maxDepth { break }
                 currentPath += "/" + component
-                let depth = index + 1
-                if depth > maxDepth { break }
-                if nodes[currentPath] == nil {
-                    let node = DuTreeNode(name: component, path: currentPath, kb: entry.kb)
+                if let existing = nodes[currentPath] {
+                    parent = existing
+                } else {
+                    let node = DuTreeBuilder(name: component, path: currentPath, kb: sizes[currentPath] ?? entry.kb)
                     nodes[currentPath] = node
                     parent.children.append(node)
+                    parent = node
                 }
-                parent = nodes[currentPath]!
             }
         }
-        return rootNode
+        if sizes[root] == nil {
+            rootNode.kb = rootNode.children.reduce(0) { $0 + $1.kb }
+        }
+        return rootNode.freeze()
     }
 
-    /// Andere Benutzerkonten (/Users/<name>) werden zu je einer Summe aggregiert – keine Unterordner/Dateinamen.
+    /// Andere Benutzerkonten werden zu je einer Summe aggregiert – keine Unterordner/Dateinamen.
+    /// Erkennt `/Users/<name>` und `/System/Volumes/Data/Users/<name>`. Summe = Eintrag des
+    /// Benutzerordners selbst; fehlt er, die obersten vorhandenen Einträge darunter (nie Eltern und
+    /// Kinder zusammen, sonst doppelt gezählt).
     public static func aggregateOtherUsers(_ entries: [DuEntry], ownHome: String) -> [DuEntry] {
-        var sums: [String: Int64] = [:]
+        var foreign: [String: [DuEntry]] = [:]
         var rest: [DuEntry] = []
         for entry in entries {
-            if entry.path.hasPrefix("/Users/"), !entry.path.hasPrefix(ownHome + "/"), entry.path != ownHome {
-                let name = entry.path.split(separator: "/").count > 2 ? String(entry.path.split(separator: "/")[2]) : "?"
-                sums["/Users/\(name)"] = (sums["/Users/\(name)"] ?? 0) + entry.kb
+            if let home = userHome(of: entry.path), home != ownHome {
+                foreign[home, default: []].append(entry)
             } else {
                 rest.append(entry)
             }
         }
-        return rest + sums.sorted { $0.key < $1.key }.map { DuEntry(kb: $0.value, path: $0.key + " (Summe, andere Benutzerkonten)") }
+        let sums = foreign.map { home, list -> DuEntry in
+            if let own = list.first(where: { $0.path == home }) {
+                return DuEntry(kb: own.kb, path: home + " (Summe, anderes Benutzerkonto)")
+            }
+            let topmost = list.filter { candidate in
+                !list.contains { other in other.path != candidate.path && candidate.path.hasPrefix(other.path + "/") }
+            }
+            return DuEntry(kb: topmost.reduce(0) { $0 + $1.kb }, path: home + " (Summe, anderes Benutzerkonto)")
+        }
+        return rest + sums.sorted { $0.path < $1.path }
+    }
+
+    /// `/…/Users/<name>` für einen Pfad in einem Benutzerordner, sonst `nil`.
+    static func userHome(of path: String) -> String? {
+        for prefix in ["/System/Volumes/Data/Users/", "/Users/"] where path.hasPrefix(prefix) {
+            guard let name = path.dropFirst(prefix.count).split(separator: "/").first, !name.isEmpty else { return nil }
+            return prefix + name
+        }
+        return nil
     }
 
     /// Prüft unmittelbar vor dem Scan: jeder gewählte Pfad muss noch ein eingehängtes lokales Volume

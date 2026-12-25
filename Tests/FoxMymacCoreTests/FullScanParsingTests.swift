@@ -101,8 +101,7 @@ final class FullScanParsingTests: XCTestCase {
     /// Der Baum ist ein reiner Werttyp (Sendable ohne veränderliche Eigenschaften).
     func testTreeNodeIsValueType() {
         let node = DuTreeNode(name: "a", path: "/a", kb: 1, children: [])
-        var copy = node
-        copy = DuTreeNode(name: "b", path: "/b", kb: 2, children: [node])
+        let copy = DuTreeNode(name: "b", path: "/b", kb: 2, children: [node])
         XCTAssertEqual(node.children.count, 0)
         XCTAssertEqual(copy.children.first, node)
     }
