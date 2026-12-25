@@ -17,6 +17,7 @@ struct ContentView: View {
     @State private var diagnostics = DiagnosticsService()
     @State private var spaceAnalysis = SpaceAnalysisService()
     @State private var fullScan = FullScanService()
+    @State private var ai = AIService()
     @State private var systemInfo = SystemInfoService()
 
     var body: some View {
@@ -45,9 +46,9 @@ struct ContentView: View {
         } detail: {
             switch selection.id {
             case "dashboard":
-                DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, spaceAnalysis: spaceAnalysis, selection: $selection)
+                DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, spaceAnalysis: spaceAnalysis, ai: ai, selection: $selection)
             case "storage":
-                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan)
+                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan, ai: ai)
             case "cleanup":
                 CleanupView(service: cleanup)
             case "downloads":

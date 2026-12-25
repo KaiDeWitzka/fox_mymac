@@ -25,17 +25,17 @@ public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
 }
 
 public struct SpaceAnalysisInput: Equatable, Sendable {
-    public let xcodeBytes: Int64
-    public let archiveBytes: Int64
-    public let cacheBytes: Int64
-    public let backupBytes: Int64
-    public let oldestBackupAgeDays: Int
-    public let oldDownloadsBytes: Int64
-    public let installerBytes: Int64
-    public let bigOldFilesBytes: Int64
-    public let trashBytes: Int64
-    public let logsBytes: Int64
-    public let localSnapshotsCount: Int
+    public var xcodeBytes: Int64
+    public var archiveBytes: Int64
+    public var cacheBytes: Int64
+    public var backupBytes: Int64
+    public var oldestBackupAgeDays: Int
+    public var oldDownloadsBytes: Int64
+    public var installerBytes: Int64
+    public var bigOldFilesBytes: Int64
+    public var trashBytes: Int64
+    public var logsBytes: Int64
+    public var localSnapshotsCount: Int
 
     public init(xcodeBytes: Int64 = 0, archiveBytes: Int64 = 0, cacheBytes: Int64 = 0, backupBytes: Int64 = 0, oldestBackupAgeDays: Int = 0, oldDownloadsBytes: Int64 = 0, installerBytes: Int64 = 0, bigOldFilesBytes: Int64 = 0, trashBytes: Int64 = 0, logsBytes: Int64 = 0, localSnapshotsCount: Int = 0) {
         self.xcodeBytes = xcodeBytes
