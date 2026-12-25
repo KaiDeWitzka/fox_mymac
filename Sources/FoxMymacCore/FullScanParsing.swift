@@ -128,14 +128,19 @@ public enum FullScanParsing {
 
     /// Prüft unmittelbar vor dem Scan: jeder gewählte Pfad muss noch ein eingehängtes lokales Volume
     /// aus der FileManager-Liste sein (unter /Volumes, kein „..“, kein Symlink, nicht das Startvolume).
-    public static func isAllowedVolume(_ path: String, mountedVolumes: [String]) -> Bool {
+    /// `isSymlink` ist austauschbar, damit der Test ohne echte Laufwerke läuft.
+    public static func isAllowedVolume(_ path: String, mountedVolumes: [String],
+                                       isSymlink: (String) -> Bool = FullScanParsing.isSymbolicLink) -> Bool {
+        guard !path.contains("..") else { return false }
         let standardized = URL(fileURLWithPath: path).standardizedFileURL.path
         guard standardized.hasPrefix("/Volumes/"),
-              !standardized.contains(".."),
-              mountedVolumes.contains(standardized) else { return false }
-        var isSymlink: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: standardized, isDirectory: nil),
-              !FileManager.default.fileExists(atPath: standardized, isDirectory: &isSymlink) || !isSymlink.boolValue else { return false }
+              mountedVolumes.contains(standardized),
+              !isSymlink(standardized) else { return false }
         return true
+    }
+
+    /// `true`, wenn der Pfad selbst ein symbolischer Link ist (folgt dem Link nicht).
+    public static func isSymbolicLink(_ path: String) -> Bool {
+        (try? URL(fileURLWithPath: path).resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == true
     }
 }
