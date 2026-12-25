@@ -40,11 +40,19 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Speicher: Nach dem Klick auf „Speicher“ blieb das Fenster leer, auch die Seitenleiste
+  verschwand. Die Ansicht verlangte mehr Höhe als das Fenster; jetzt scrollt sie. Die Knöpfe der
+  Vorschläge („Aufräumen öffnen“ usw.) wechseln aus diesem Bereich jetzt wirklich die Ansicht.
+  Neues Testziel `FoxMymacViewTests` vermisst die Ansicht (D-NEU).
 - Komplett-Scan (A37): Andere Benutzerkonten wurden nicht zusammengefasst, weil die Pfade mit
   `/System/Volumes/Data/Users/` beginnen; ihre Unterordner waren sichtbar. Jetzt je Konto genau
   eine Summe ohne Doppelzählung. Die Gesamtgröße kam aus der ersten du-Zeile statt aus dem
   Eintrag der Wurzel. „Abbrechen“ beendet jetzt den laufenden Vorgang. `DuTreeNode` ist ein
   Werttyp (Swift-6-Fehler zu `Sendable`), zwei Compiler-Warnungen behoben (D-NEU).
+- Speicher-Analyse (A36): Dateien in VM-Paketen und Mediatheken (z. B. `VM.vmwarevm/disk.vmdk`,
+  `Photos Library.photoslibrary`) wurden nicht ausgeschlossen, weil nur die letzte Pfadkomponente
+  geprüft wurde. Komplett-Scan: die Laufwerksprüfung erkennt Symlinks jetzt zuverlässig; drei seit
+  W13/W14 rote Tests sind wieder grün (D-NEU).
 - Sicherheit: Der Abschnitt „Start-Objekte“ lag über den Schutzfunktionen und verdeckte die
   Systemerweiterungen. Ursache war der Inspector mitten in der scrollenden Seite; er hängt jetzt an
   der obersten Ebene. Die Tabellen zeigen bis zu 12 Zeilen statt drei und füllen in den Bereichen

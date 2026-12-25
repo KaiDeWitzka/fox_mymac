@@ -62,9 +62,17 @@ public enum SpaceAnalysis {
         if isCloudOnly { return true }
         if path.contains("/Library/") { return true } // inkl. Fotos-/Musik-Mediathek, Docker, Caches
         if path.contains("/.Trash") { return true }
-        let excludedExtensions = ["vmwarevm", "utm", "pvm"]
-        if excludedExtensions.contains(URL(fileURLWithPath: path).pathExtension.lowercased()) { return true }
-        return false
+        // Jede Pfadkomponente prüfen, nicht nur die letzte: Die großen Dateien liegen *in* den
+        // Paketen (z. B. VM.vmwarevm/disk.vmdk). Ohne installierte App erkennt macOS den Ordner
+        // nicht als Paket, dann greift .skipsPackageDescendants beim Durchsuchen nicht.
+        let excludedPackages: Set<String> = [
+            "vmwarevm", "utm", "pvm", "pvmp",                  // virtuelle Maschinen
+            "photoslibrary", "musiclibrary", "tvlibrary",      // Mediatheken
+            "imovielibrary", "fcpbundle"                        // Videoschnitt
+        ]
+        return URL(fileURLWithPath: path).pathComponents.contains { component in
+            excludedPackages.contains((component as NSString).pathExtension.lowercased())
+        }
     }
 
     /// Wendet die Regeltabelle auf gemessene Werte an.
