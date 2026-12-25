@@ -79,7 +79,7 @@ final class SpaceAnalysisService {
         var installerBytes: Int64 = 0
         let cutoff90 = Calendar.current.date(byAdding: .day, value: -90, to: Date()) ?? Date()
         let downloadsDir = home + "/Downloads"
-        if let items = try? fm.contentsOfDirectory(atPath: downloadsDir, includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey]) {
+        if let items = try? fm.contentsOfDirectory(at: URL(fileURLWithPath: downloadsDir), includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey]) {
             let installed = (try? fm.contentsOfDirectory(atPath: "/Applications")) ?? []
             for item in items {
                 let values = try? item.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
