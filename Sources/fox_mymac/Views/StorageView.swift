@@ -5,6 +5,7 @@ struct StorageView: View {
     @Bindable var scanner: DiskScanner
     @Bindable var spaceAnalysis: SpaceAnalysisService
     @Bindable var fullScan: FullScanService
+    @Bindable var ai: AIService
     @State private var selection: SidebarItem = SidebarModel.all[1]
     @Environment(UndoService.self) private var undo
     @State private var showCaches = false

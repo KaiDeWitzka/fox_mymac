@@ -65,7 +65,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | E33 | DNS-Cache leeren | Aktion | ja | niedrig | umgesetzt (W12) |
 | E34 | Spotlight neu indizieren | Aktion | ja | niedrig | umgesetzt (W12) |
 | F35 | Versteckte Einstellungen mit Zurücksetzen | Aktion | nein | niedrig | neu |
-| G38 | Lokale KI erklärt Befunde (Apple Foundation Models) | lesen | nein | mittel | geplant |
+| G38 | Lokale KI erklärt Befunde (Apple Foundation Models) | lesen | nein | mittel | umgesetzt (W15) |
 
 ## A – Speicher und Aufräumen
 
