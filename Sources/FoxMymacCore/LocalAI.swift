@@ -39,7 +39,7 @@ public enum LocalAI {
     /// niemals Dateiinhalte, niemals Pfade anderer Benutzerkonten.
     public static func explainContext(title: String, detail: String, sizeBytes: Int64?, date: Date?, label: String? = nil, bundleID: String? = nil, signature: String? = nil) -> String {
         var lines = ["Eintrag: \(title)"]
-        if let detail { lines.append("Detail: \(detail)") }
+        if !detail.isEmpty { lines.append("Detail: \(detail)") }
         if let size = sizeBytes { lines.append("Größe: \(size) Byte") }
         if let date { lines.append("Datum: \(date.formatted(date: .abbreviated, time: .omitted))") }
         if let label { lines.append("Label: \(label)") }
