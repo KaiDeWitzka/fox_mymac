@@ -19,7 +19,8 @@ final class StorageViewLayoutTests: XCTestCase {
             scanner: DiskScanner(),
             spaceAnalysis: SpaceAnalysisService(),
             fullScan: FullScanService(),
-            ai: AIService()
+            ai: AIService(),
+            selection: .constant(SidebarModel.overview)
         )
         .environment(UndoService())
         return NSHostingController(rootView: view)

@@ -40,6 +40,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Speicher: Nach dem Klick auf „Speicher“ blieb das Fenster leer, auch die Seitenleiste
+  verschwand. Die Ansicht verlangte mehr Höhe als das Fenster; jetzt scrollt sie. Die Knöpfe der
+  Vorschläge („Aufräumen öffnen“ usw.) wechseln aus diesem Bereich jetzt wirklich die Ansicht.
+  Neues Testziel `FoxMymacViewTests` vermisst die Ansicht (D-NEU).
 - Komplett-Scan (A37): Andere Benutzerkonten wurden nicht zusammengefasst, weil die Pfade mit
   `/System/Volumes/Data/Users/` beginnen; ihre Unterordner waren sichtbar. Jetzt je Konto genau
   eine Summe ohne Doppelzählung. Die Gesamtgröße kam aus der ersten du-Zeile statt aus dem
