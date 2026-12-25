@@ -8,13 +8,14 @@ struct DashboardView: View {
     @Bindable var downloads: DownloadsCleaner
     @Bindable var logs: LogCleaner
     @Bindable var sleep: SleepService
+    @Bindable var spaceAnalysis: SpaceAnalysisService
     @Binding var selection: SidebarItem
     @Environment(\.colorScheme) private var scheme
 
     @State private var lastChecked: Date?
 
     private var findings: [Finding] {
-        Findings.build(
+        var built = Findings.build(
             securityLevels: security.items.map { ($0.title, $0.level.rawValue, $0.settingsURL) },
             volumeFree: systemInfo.info.volumeTotal > 0 ? systemInfo.info.volumeFree : nil,
             volumeTotal: systemInfo.info.volumeTotal,
@@ -22,6 +23,12 @@ struct DashboardView: View {
             downloadsBytes: downloads.entries.reduce(0) { $0 + $1.sizeBytes },
             logsBytes: logs.entries.reduce(0) { $0 + $1.sizeBytes }
         )
+        built += spaceAnalysis.suggestions.map {
+            Finding(id: "a36-\($0.id)", severity: .canGo, title: $0.title,
+                    detail: "\(ByteCountFormatter.string(fromByteCount: $0.estimatedBytes, countStyle: .file)) – \($0.reason)",
+                    targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: "A36 Analyse")
+        }
+        return built
     }
 
     var body: some View {
@@ -64,6 +71,8 @@ struct DashboardView: View {
                         }
                     }
                 }
+
+                SpaceSuggestionsSection(analysis: spaceAnalysis, selection: $selection)
 
                 stateTable
 

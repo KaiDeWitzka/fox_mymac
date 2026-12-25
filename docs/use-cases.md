@@ -42,7 +42,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | A16 | iPhone- und iPad-Backups | lesen + Papierkorb | nein | mittel | umgesetzt (W7) |
 | A17 | Lokale Time-Machine-Snapshots | lesen (löschen: Admin) | teils | niedrig | neu |
 | A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | neu |
-| A36 | Speicher-Analyse mit Vorschlägen | lesen | nein | hoch | geplant |
+| A36 | Speicher-Analyse mit Vorschlägen | lesen | nein | hoch | umgesetzt (W13) |
 | A37 | Komplett-Scan des Macs (externe Laufwerke nur als Option) | lesen | ja | mittel | geplant |
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
 | B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | umgesetzt (W5, nur lesend) |

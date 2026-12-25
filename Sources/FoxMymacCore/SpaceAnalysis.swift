@@ -1,0 +1,142 @@
+import Foundation
+
+// MARK: - A36: Speicher-Analyse mit Vorschlägen (reine Regeln, keine Dateisystemzugriffe)
+
+public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let title: String
+    public let reason: String
+    public let estimatedBytes: Int64
+    /// Sidebar-ID des Zielbereichs, z. B. "cleanup"; `nil` = nur Hinweis/Im Finder zeigen.
+    public let targetSection: String?
+    public let actionTitle: String
+    /// Pfad für „Im Finder zeigen“.
+    public let finderPath: String?
+
+    public init(id: String, title: String, reason: String, estimatedBytes: Int64, targetSection: String?, actionTitle: String, finderPath: String? = nil) {
+        self.id = id
+        self.title = title
+        self.reason = reason
+        self.estimatedBytes = estimatedBytes
+        self.targetSection = targetSection
+        self.actionTitle = actionTitle
+        self.finderPath = finderPath
+    }
+}
+
+public struct SpaceAnalysisInput: Equatable, Sendable {
+    public let xcodeBytes: Int64
+    public let archiveBytes: Int64
+    public let cacheBytes: Int64
+    public let backupBytes: Int64
+    public let oldestBackupAgeDays: Int
+    public let oldDownloadsBytes: Int64
+    public let installerBytes: Int64
+    public let bigOldFilesBytes: Int64
+    public let trashBytes: Int64
+    public let logsBytes: Int64
+    public let localSnapshotsCount: Int
+
+    public init(xcodeBytes: Int64 = 0, archiveBytes: Int64 = 0, cacheBytes: Int64 = 0, backupBytes: Int64 = 0, oldestBackupAgeDays: Int = 0, oldDownloadsBytes: Int64 = 0, installerBytes: Int64 = 0, bigOldFilesBytes: Int64 = 0, trashBytes: Int64 = 0, logsBytes: Int64 = 0, localSnapshotsCount: Int = 0) {
+        self.xcodeBytes = xcodeBytes
+        self.archiveBytes = archiveBytes
+        self.cacheBytes = cacheBytes
+        self.backupBytes = backupBytes
+        self.oldestBackupAgeDays = oldestBackupAgeDays
+        self.oldDownloadsBytes = oldDownloadsBytes
+        self.installerBytes = installerBytes
+        self.bigOldFilesBytes = bigOldFilesBytes
+        self.trashBytes = trashBytes
+        self.logsBytes = logsBytes
+        self.localSnapshotsCount = localSnapshotsCount
+    }
+}
+
+public enum SpaceAnalysis {
+    public static let gb: Int64 = 1_000_000_000
+    public static let mb: Int64 = 1_000_000
+
+    /// Fest geregelte Ausschlüsse für „große, lange nicht geöffnete Dateien“.
+    /// Diese Liste entscheidet in FoxMymacCore, nie die KI oder die UI.
+    public static func isExcludedFromLargeFiles(path: String, isCloudOnly: Bool) -> Bool {
+        if isCloudOnly { return true }
+        if path.contains("/Library/") { return true } // inkl. Fotos-/Musik-Mediathek, Docker, Caches
+        if path.contains("/.Trash") { return true }
+        let excludedExtensions = ["vmwarevm", "utm", "pvm"]
+        if excludedExtensions.contains(URL(fileURLWithPath: path).pathExtension.lowercased()) { return true }
+        return false
+    }
+
+    /// Wendet die Regeltabelle auf gemessene Werte an.
+    public static func suggestions(from input: SpaceAnalysisInput) -> [SpaceSuggestion] {
+        var result: [SpaceSuggestion] = []
+
+        if input.xcodeBytes > gb {
+            result.append(SpaceSuggestion(id: "a36-xcode", title: "Xcode-Abfälle (DerivedData, DeviceSupport)",
+                reason: "Alte Build-Daten, gefahrlos weg", estimatedBytes: input.xcodeBytes,
+                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+        }
+        if input.archiveBytes > gb {
+            result.append(SpaceSuggestion(id: "a36-archives", title: "Xcode-Archives",
+                reason: "können Release-Builds enthalten – einzeln prüfen", estimatedBytes: input.archiveBytes,
+                targetSection: "cleanup", actionTitle: "Aufräumen öffnen (mit Warnung)"))
+        }
+        if input.cacheBytes > 500 * mb {
+            result.append(SpaceSuggestion(id: "a36-caches", title: "Paketmanager- und Programm-Caches",
+                reason: "werden bei Bedarf neu aufgebaut", estimatedBytes: input.cacheBytes,
+                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+        }
+        if input.oldestBackupAgeDays > 180 {
+            result.append(SpaceSuggestion(id: "a36-backups", title: "iPhone-/iPad-Backups (älter als 180 Tage)",
+                reason: "ältestes Backup: \(input.oldestBackupAgeDays) Tage", estimatedBytes: input.backupBytes,
+                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+        }
+        if input.oldDownloadsBytes > 500 * mb {
+            result.append(SpaceSuggestion(id: "a36-downloads", title: "Alte Downloads (älter als 90 Tage)",
+                reason: "Downloads-Ordner entrümpeln", estimatedBytes: input.oldDownloadsBytes,
+                targetSection: "downloads", actionTitle: "Downloads öffnen"))
+        }
+        if input.installerBytes > 0 {
+            result.append(SpaceSuggestion(id: "a36-installer", title: "Installer bereits installierter Apps",
+                reason: ".dmg/.pkg in Downloads, App liegt in /Applications", estimatedBytes: input.installerBytes,
+                targetSection: "downloads", actionTitle: "Downloads öffnen"))
+        }
+        if input.bigOldFilesBytes > gb {
+            result.append(SpaceSuggestion(id: "a36-bigold", title: "Große, lange nicht geöffnete Dateien",
+                reason: "> 1 GB und letzter Zugriff vor über 365 Tagen", estimatedBytes: input.bigOldFilesBytes,
+                targetSection: nil, actionTitle: "Im Finder zeigen", finderPath: NSHomeDirectory()))
+        }
+        if input.trashBytes > gb {
+            result.append(SpaceSuggestion(id: "a36-trash", title: "Papierkorb",
+                reason: "wird nie von fox_mymac geleert – im Finder leeren", estimatedBytes: input.trashBytes,
+                targetSection: nil, actionTitle: "Im Finder zeigen", finderPath: NSHomeDirectory() + "/.Trash"))
+        }
+        if input.logsBytes > 200 * mb {
+            result.append(SpaceSuggestion(id: "a36-logs", title: "Alte Log-Dateien",
+                reason: "> 200 MB alte Logs", estimatedBytes: input.logsBytes,
+                targetSection: "logs", actionTitle: "Log-Dateien öffnen"))
+        }
+        if input.localSnapshotsCount >= 1 {
+            result.append(SpaceSuggestion(id: "a36-tm", title: "Lokale Time-Machine-Schnappschüsse",
+                reason: "\(input.localSnapshotsCount) lokale Snapshots – nur Hinweis, kein Löschen in dieser Welle",
+                estimatedBytes: 0, targetSection: nil, actionTitle: "Nur Hinweis"))
+        }
+        return result.sorted { $0.estimatedBytes > $1.estimatedBytes }
+    }
+
+    /// Mit Ziel: kleinste Anzahl Schritte (größte Ersparnis zuerst), die das Ziel erreicht.
+    /// Ohne Ziel: alle, nach Ersparnis sortiert.
+    public static func plan(_ suggestions: [SpaceSuggestion], targetBytes: Int64?) -> (selected: [SpaceSuggestion], rest: [SpaceSuggestion]) {
+        let sorted = suggestions.sorted { $0.estimatedBytes > $1.estimatedBytes }
+        guard let target = targetBytes, target > 0 else { return (sorted, []) }
+        var selected: [SpaceSuggestion] = []
+        var sum: Int64 = 0
+        for s in sorted {
+            guard sum < target else { break }
+            selected.append(s)
+            sum += s.estimatedBytes
+        }
+        let selectedIDs = Set(selected.map(\.id))
+        return (selected, sorted.filter { !selectedIDs.contains($0.id) })
+    }
+}
