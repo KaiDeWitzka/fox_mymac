@@ -40,6 +40,11 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Komplett-Scan (A37): Andere Benutzerkonten wurden nicht zusammengefasst, weil die Pfade mit
+  `/System/Volumes/Data/Users/` beginnen; ihre Unterordner waren sichtbar. Jetzt je Konto genau
+  eine Summe ohne Doppelzählung. Die Gesamtgröße kam aus der ersten du-Zeile statt aus dem
+  Eintrag der Wurzel. „Abbrechen“ beendet jetzt den laufenden Vorgang. `DuTreeNode` ist ein
+  Werttyp (Swift-6-Fehler zu `Sendable`), zwei Compiler-Warnungen behoben (D-NEU).
 - Sicherheit: Der Abschnitt „Start-Objekte“ lag über den Schutzfunktionen und verdeckte die
   Systemerweiterungen. Ursache war der Inspector mitten in der scrollenden Seite; er hängt jetzt an
   der obersten Ebene. Die Tabellen zeigen bis zu 12 Zeilen statt drei und füllen in den Bereichen
