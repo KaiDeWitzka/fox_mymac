@@ -45,6 +45,67 @@ final class FullScanParsingTests: XCTestCase {
         XCTAssertTrue(result.contains { $0.path.contains("Users/kai/x") })
     }
 
+    // MARK: Regressionen (Fix nach W14)
+
+    /// du gibt Unterordner vor dem Elternordner aus; die Wurzel steht zuletzt.
+    func testTreeRootSizeComesFromRootEntryNotFirstLine() {
+        let entries = FullScanParsing.parseDu("""
+        300\t/Volumes/Data/Users/kai
+        1000\t/Volumes/Data/Users
+        200\t/Volumes/Data/Applications
+        5000\t/Volumes/Data
+        """)
+        let tree = FullScanParsing.tree(from: entries, root: "/Volumes/Data", maxDepth: 3)
+        XCTAssertEqual(tree?.kb, 5000)
+        XCTAssertEqual(tree?.children.first { $0.name == "Users" }?.kb, 1000)
+    }
+
+    /// Ein Zwischenknoten bekommt seine eigene Größe, auch wenn ein tieferer Eintrag ihn zuerst anlegt.
+    func testTreeIntermediateNodeUsesOwnEntry() {
+        let entries = [
+            DuEntry(kb: 100, path: "/Volumes/Data/Users/kai/Musik"),
+            DuEntry(kb: 900, path: "/Volumes/Data/Users/kai"),
+            DuEntry(kb: 900, path: "/Volumes/Data")
+        ]
+        let tree = FullScanParsing.tree(from: entries, root: "/Volumes/Data", maxDepth: 3)
+        let kai = tree?.children.first { $0.name == "Users" }?.children.first { $0.name == "kai" }
+        XCTAssertEqual(kai?.kb, 900)
+    }
+
+    /// Echte du-Ausgabe enthält den Benutzerordner selbst und seine Unterordner.
+    /// Summe = Größe des Benutzerordners, nicht die Summe aller Zeilen (doppelt gezählt).
+    func testAggregateOtherUsersNoDoubleCountingAndNoNames() {
+        let entries = FullScanParsing.parseDu("""
+        300\t/System/Volumes/Data/Users/anna/Documents/Geheim
+        500\t/System/Volumes/Data/Users/anna/Documents
+        700\t/System/Volumes/Data/Users/anna/Pictures
+        1200\t/System/Volumes/Data/Users/anna
+        400\t/System/Volumes/Data/Users/kai/Musik
+        """)
+        let result = FullScanParsing.aggregateOtherUsers(entries, ownHome: "/System/Volumes/Data/Users/kai")
+        let anna = result.filter { $0.path.contains("anna") }
+        XCTAssertEqual(anna.count, 1)
+        XCTAssertEqual(anna.first?.kb, 1200)
+        XCTAssertFalse(result.contains { $0.path.contains("Documents") || $0.path.contains("Pictures") || $0.path.contains("Geheim") })
+        XCTAssertTrue(result.contains { $0.path == "/System/Volumes/Data/Users/kai/Musik" })
+    }
+
+    /// Ein Konto, dessen Name mit dem eigenen beginnt, ist trotzdem ein anderes Konto.
+    func testAggregateOtherUsersPrefixNameIsForeign() {
+        let entries = [DuEntry(kb: 50, path: "/System/Volumes/Data/Users/kaiadmin/Desktop")]
+        let result = FullScanParsing.aggregateOtherUsers(entries, ownHome: "/System/Volumes/Data/Users/kai")
+        XCTAssertFalse(result.contains { $0.path.contains("Desktop") })
+        XCTAssertEqual(result.first?.kb, 50)
+    }
+
+    /// Der Baum ist ein reiner Werttyp (Sendable ohne veränderliche Eigenschaften).
+    func testTreeNodeIsValueType() {
+        let node = DuTreeNode(name: "a", path: "/a", kb: 1, children: [])
+        let copy = DuTreeNode(name: "b", path: "/b", kb: 2, children: [node])
+        XCTAssertEqual(node.children.count, 0)
+        XCTAssertEqual(copy.children.first, node)
+    }
+
     func testIsAllowedVolume() {
         let mounted = ["/Volumes/Backup", "/Volumes/USB Disk"]
         XCTAssertTrue(FullScanParsing.isAllowedVolume("/Volumes/Backup", mountedVolumes: mounted))
