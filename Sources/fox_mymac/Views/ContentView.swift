@@ -48,7 +48,7 @@ struct ContentView: View {
             case "dashboard":
                 DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, spaceAnalysis: spaceAnalysis, ai: ai, selection: $selection)
             case "storage":
-                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan, ai: ai)
+                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan, ai: ai, selection: $selection)
             case "cleanup":
                 CleanupView(service: cleanup)
             case "downloads":

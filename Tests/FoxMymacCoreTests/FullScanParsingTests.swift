@@ -28,8 +28,11 @@ final class FullScanParsingTests: XCTestCase {
         let tree = FullScanParsing.tree(from: entries, root: "/Volumes/Data", maxDepth: 3)
         XCTAssertEqual(tree?.name, "Data")
         let users = tree?.children.first { $0.name == "Users" }
-        XCTAssertEqual(users?.children.first?.name, "kai")
-        XCTAssertTrue(users?.children.first?.children.isEmpty ?? false) // Tiefe 4 abgeschnitten
+        let kai = users?.children.first
+        XCTAssertEqual(kai?.name, "kai")
+        // Ebene 3 (Dokumente) bleibt, Ebene 4 (tief) wird abgeschnitten.
+        XCTAssertEqual(kai?.children.first?.name, "Dokumente")
+        XCTAssertTrue(kai?.children.first?.children.isEmpty ?? false)
     }
 
     func testAggregateOtherUsersSumsOnly() {
@@ -107,8 +110,13 @@ final class FullScanParsingTests: XCTestCase {
     }
 
     func testIsAllowedVolume() {
-        let mounted = ["/Volumes/Backup", "/Volumes/USB Disk"]
-        XCTAssertTrue(FullScanParsing.isAllowedVolume("/Volumes/Backup", mountedVolumes: mounted))
+        let mounted = ["/Volumes/Backup", "/Volumes/USB Disk", "/Volumes/Link"]
+        // Vorher prüfte die Funktion das echte Dateisystem; auf dem CI-Runner gibt es /Volumes/Backup nicht.
+        let noLinks: (String) -> Bool = { $0 == "/Volumes/Link" }
+        XCTAssertTrue(FullScanParsing.isAllowedVolume("/Volumes/Backup", mountedVolumes: mounted, isSymlink: noLinks))
+        XCTAssertTrue(FullScanParsing.isAllowedVolume("/Volumes/USB Disk", mountedVolumes: mounted, isSymlink: noLinks))
+        XCTAssertFalse(FullScanParsing.isAllowedVolume("/Volumes/Link", mountedVolumes: mounted, isSymlink: noLinks)) // Symlink
+        XCTAssertFalse(FullScanParsing.isAllowedVolume("/Volumes/Backup/../USB Disk", mountedVolumes: mounted, isSymlink: noLinks))
         XCTAssertFalse(FullScanParsing.isAllowedVolume("/", mountedVolumes: mounted))                       // Startvolume
         XCTAssertFalse(FullScanParsing.isAllowedVolume("/Volumes/../../etc", mountedVolumes: mounted))     // ..
         XCTAssertFalse(FullScanParsing.isAllowedVolume("/Volumes/Netz", mountedVolumes: mounted))        // nicht eingehängt

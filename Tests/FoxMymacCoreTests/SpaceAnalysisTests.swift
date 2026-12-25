@@ -59,6 +59,10 @@ final class SpaceAnalysisTests: XCTestCase {
         XCTAssertTrue(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/Documents/file.icloud", isCloudOnly: true))
         XCTAssertTrue(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/.Trash/alt.zip", isCloudOnly: false))
         XCTAssertFalse(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/Documents/big.zip", isCloudOnly: false))
+        // Regression: Mediatheken liegen meist außerhalb von ~/Library, die Dateien stecken im Paket.
+        XCTAssertTrue(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/Pictures/Photos Library.photoslibrary/originals/a.heic", isCloudOnly: false))
+        XCTAssertTrue(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/Parallels/Win.pvm/disk.hdd", isCloudOnly: false))
+        XCTAssertFalse(SpaceAnalysis.isExcludedFromLargeFiles(path: "/Users/x/Movies/urlaub.mov", isCloudOnly: false))
     }
 
     // MARK: plan
