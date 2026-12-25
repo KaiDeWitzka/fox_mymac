@@ -9,6 +9,7 @@ struct DashboardView: View {
     @Bindable var logs: LogCleaner
     @Bindable var sleep: SleepService
     @Bindable var spaceAnalysis: SpaceAnalysisService
+    @Bindable var ai: AIService
     @Binding var selection: SidebarItem
     @Environment(\.colorScheme) private var scheme
 
@@ -72,7 +73,22 @@ struct DashboardView: View {
                     }
                 }
 
-                SpaceSuggestionsSection(analysis: spaceAnalysis, selection: $selection)
+                SpaceSuggestionsSection(analysis: spaceAnalysis, ai: ai, selection: $selection)
+
+                if ai.available, !spaceAnalysis.suggestions.isEmpty {
+                    Button("Vorschläge zusammenfassen (lokale KI)") {
+                        Task { await ai.summarize(spaceAnalysis.suggestions) }
+                    }
+                    .buttonStyle(.bordered)
+                }
+                if ai.isBusy { ProgressView().padding(.top, 4) }
+                if !ai.lastAnswer.isEmpty {
+                    Text(ai.lastAnswer)
+                        .font(.callout)
+                        .padding(10)
+                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
+                        .padding(.top, 4)
+                }
 
                 stateTable
 
@@ -121,6 +137,17 @@ struct DashboardView: View {
         }
     }
 
+    @ViewBuilder
+    private func aiButton(title: String, detail: String, size: Int64? = nil) -> some View {
+        if ai.available {
+            Button("Erklären") {
+                Task { await ai.explain(title: title, detail: detail, sizeBytes: size) }
+            }
+            .buttonStyle(.bordered)
+            .font(.caption)
+        }
+    }
+
     private func findingRow(_ finding: Finding, color: Color) -> some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
@@ -130,6 +157,7 @@ struct DashboardView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            aiButton(title: finding.title, detail: finding.detail)
             Button(finding.actionTitle) {
                 if let section = finding.targetSection,
                    let item = SidebarModel.all.first(where: { $0.id == section }) {

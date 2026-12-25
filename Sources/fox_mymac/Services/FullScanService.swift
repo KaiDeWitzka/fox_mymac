@@ -83,6 +83,7 @@ final class FullScanService {
         process.waitUntilExit()
         guard process.terminationStatus == 0 else { return nil }
         try? data.write(to: temp)
-        return String(data: try? Data(contentsOf: temp) ?? Data(), encoding: .utf8)
+        guard let fileData = try? Data(contentsOf: temp) else { return nil }
+        return String(data: fileData, encoding: .utf8)
     }
 }

@@ -4,6 +4,7 @@ import FoxMymacCore
 /// A36: Vorschlagsliste mit optionalem GB-Ziel; jeder Vorschlag hat genau eine Aktion.
 struct SpaceSuggestionsSection: View {
     @Bindable var analysis: SpaceAnalysisService
+    @Bindable var ai: AIService
     @Binding var selection: SidebarItem
 
     var body: some View {
