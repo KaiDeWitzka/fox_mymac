@@ -1,4 +1,5 @@
 import SwiftUI
+import FoxMymacCore
 
 struct StorageView: View {
     @Bindable var scanner: DiskScanner
