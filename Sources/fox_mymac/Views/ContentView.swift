@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var maintenance = MaintenanceService()
     @State private var diagnostics = DiagnosticsService()
     @State private var spaceAnalysis = SpaceAnalysisService()
+    @State private var fullScan = FullScanService()
     @State private var systemInfo = SystemInfoService()
 
     var body: some View {
@@ -46,7 +47,7 @@ struct ContentView: View {
             case "dashboard":
                 DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, spaceAnalysis: spaceAnalysis, selection: $selection)
             case "storage":
-                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis)
+                StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan)
             case "cleanup":
                 CleanupView(service: cleanup)
             case "downloads":

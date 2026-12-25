@@ -3,6 +3,7 @@ import SwiftUI
 struct StorageView: View {
     @Bindable var scanner: DiskScanner
     @Bindable var spaceAnalysis: SpaceAnalysisService
+    @Bindable var fullScan: FullScanService
     @State private var selection: SidebarItem = SidebarModel.all[1]
     @Environment(UndoService.self) private var undo
     @State private var showCaches = false
@@ -56,6 +57,8 @@ struct StorageView: View {
             }
 
             SpaceSuggestionsSection(analysis: spaceAnalysis, selection: $selection)
+
+            FullScanSection(service: fullScan)
 
             Text(scanner.statusMessage)
                 .foregroundStyle(.secondary)
