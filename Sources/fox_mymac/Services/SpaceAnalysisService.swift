@@ -45,12 +45,12 @@ final class SpaceAnalysisService {
             return DirectorySizer.size(at: URL(fileURLWithPath: path))
         }
 
-        var items: [String: [SpaceItem]] = [:]
+        var hits: [String: [SpaceItem]] = [:]
 
         /// Misst Ordner, merkt sie als Fundstellen und gibt die Summe zurück.
         func measureRoots(_ id: String, _ paths: [String]) -> Int64 {
             let found = paths.map { SpaceItem(path: $0, bytes: rootSize($0)) }.filter { $0.bytes > 0 }
-            items[id, default: []] += found
+            hits[id, default: []] += found
             return found.reduce(0) { $0 + $1.bytes }
         }
 
@@ -62,7 +62,7 @@ final class SpaceAnalysisService {
                 let bytes = values?.isDirectory == true ? DirectorySizer.size(at: child) : Int64(values?.fileSize ?? 0)
                 return SpaceItem(path: child.path, bytes: bytes)
             }.filter { $0.bytes > 0 }
-            items[id, default: []] += found
+            hits[id, default: []] += found
             return found.reduce(0) { $0 + $1.bytes }
         }
 
@@ -106,14 +106,14 @@ final class SpaceAnalysisService {
                 let size = Int64(values?.fileSize ?? 0)
                 if let date = values?.contentModificationDate, date < cutoff90 {
                     oldDownloads += size
-                    if size > 0 { items["a36-downloads", default: []].append(SpaceItem(path: item.path, bytes: size)) }
+                    if size > 0 { hits["a36-downloads", default: []].append(SpaceItem(path: item.path, bytes: size)) }
                 }
                 let ext = item.pathExtension.lowercased()
                 if ext == "dmg" || ext == "pkg" {
                     let appName = item.deletingPathExtension().lastPathComponent + ".app"
                     if installed.contains(appName) {
                         installerBytes += size
-                        items["a36-installer", default: []].append(SpaceItem(path: item.path, bytes: size))
+                        hits["a36-installer", default: []].append(SpaceItem(path: item.path, bytes: size))
                     }
                 }
             }
@@ -132,7 +132,7 @@ final class SpaceAnalysisService {
                       let accessed = values?.contentAccessDate, accessed < cutoff365,
                       !SpaceAnalysis.isExcludedFromLargeFiles(path: file.path, isCloudOnly: false) else { continue }
                 bigOld += Int64(size)
-                items["a36-bigold", default: []].append(SpaceItem(path: file.path, bytes: Int64(size)))
+                hits["a36-bigold", default: []].append(SpaceItem(path: file.path, bytes: Int64(size)))
             }
         }
 
@@ -149,7 +149,7 @@ final class SpaceAnalysisService {
             bigOldFilesBytes: bigOld, trashBytes: trash, logsBytes: logs,
             localSnapshotsCount: snapshots
         )
-        input.items = items
+        input.items = hits
         return input
     }
 }
