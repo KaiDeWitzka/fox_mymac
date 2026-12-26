@@ -41,4 +41,14 @@ final class FindingTests: XCTestCase {
         let canGo = Findings.grouped(findings).canGo
         XCTAssertEqual(canGo.map(\.targetSection), ["cleanup", "downloads"])
     }
+
+    /// Regression: Befunde zeigten rohe Byte-Zahlen („5000000000 Byte“).
+    func testSizesAreReadable() {
+        let findings = Findings.build(securityLevels: [], volumeFree: 5_000_000_000, volumeTotal: 1_000_000_000_000, cleanupBytes: 5_000_000_000, downloadsBytes: 20_000_000, logsBytes: 0)
+        let details = Dictionary(uniqueKeysWithValues: findings.map { ($0.id, $0.detail) })
+        XCTAssertTrue(details["clean-cleanup"]?.contains("GB") ?? false, "\(details)")
+        XCTAssertTrue(details["clean-downloads"]?.contains("MB") ?? false, "\(details)")
+        XCTAssertTrue(details["volume"]?.contains("GB") ?? false, "\(details)")
+        XCTAssertFalse(details.values.contains { $0.contains("000000") }, "\(details)")
+    }
 }
