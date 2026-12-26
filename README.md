@@ -40,6 +40,11 @@ Ohne Bundle-ID meldet macOS im Konsolen-Log NSCocoaErrorDomain Code=4097
 
 ## Zum Ausprobieren herunterladen
 
+fox_mymac ist **kostenlos und Open Source** (MIT-Lizenz, siehe `LICENSE`). Der komplette
+**Quellcode ist öffentlich einsehbar** auf
+[GitHub](https://github.com/KaiDeWitzka/fox_mymac) – jede Zeile, die auf deinem Mac läuft,
+kannst du dort nachlesen und mit `swift build` selbst bauen.
+
 Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es als ZIP ab
 (14 Tage aufbewahrt):
 
@@ -48,11 +53,30 @@ Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es al
    entpacken; darin liegt `fox_mymac.zip`, ebenfalls entpacken.
 3. `fox_mymac.app` z. B. nach „Programme“ ziehen und einmal öffnen. macOS blockiert den Start,
    weil die App nicht von Apple notarisiert ist.
-4. **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“** klicken und bestätigen.
+4. **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“** klicken und bestätigen
+   – oder alternativ im Finder **Rechtsklick auf die App → „Öffnen“** und bestätigen.
    Danach startet die App normal.
 
+### Warum die Warnung? (und was ein Developer-Account ändern würde)
+
+Die Download-Version ist **ad-hoc signiert, nicht notarisiert** – dafür braucht es keinen
+Apple-Developer-Account, deshalb ist die App kostenlos verteilbar. Die Gatekeeper-Warnung ist
+bei dieser Variante normal. Wer die Warnung ganz vermeiden will, braucht eine Mitgliedschaft
+im Apple Developer Program (99 $/Jahr) für eine Developer-ID-Signatur + Notarisierung –
+dann zeigt macOS „Von Apple überprüft“ an.
+
+### Selbst bauen
+
+```bash
+git clone https://github.com/KaiDeWitzka/fox_mymac.git
+cd fox_mymac
+swift build
+swift test   # Tests für die Fachlogik (FoxMymacCore)
+```
+
 Einschränkungen: nur für Apple Silicon (arm64), macOS 14 oder neuer; ad-hoc signiert, nicht
-notarisiert. Berechtigungen (Automation, Festplattenvollzugriff) fragt macOS für diese Kopie neu ab.
+notarisiert. Berechtigungen (Automation, Festplattenvollzugriff) fragt macOS für diese Kopie neu ab –
+bei der ad-hoc-signierten Download-Version gilt eine erteilte Berechtigung nur für genau diesen Build.
 
 ## Struktur
 
