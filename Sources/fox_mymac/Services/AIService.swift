@@ -55,7 +55,7 @@ final class AIService {
         isBusy = true
         defer { isBusy = false }
         let session = LanguageModelSession(instructions: AIPrompt.summaryInstruction)
-        let data = suggestions.map { "\($0.title): \($0.estimatedBytes) Byte – \($0.reason)" }.joined(separator: "\n")
+        let data = suggestions.map { "\($0.title): \(ByteSize.text($0.estimatedBytes)) – \($0.reason)" }.joined(separator: "\n")
         lastAnswer = (try? await session.respond(to: data))?.content ?? "Keine Antwort möglich."
         #endif
     }

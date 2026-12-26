@@ -41,13 +41,13 @@ final class PermissionService {
 
         return [
             PermissionItem(title: "Vollzugriff Festplatte", granted: fda,
-                           detail: fda ? "erteilt" : "nicht erteilt – z. B. für Backups (A16) nötig",
+                           detail: fda ? "erteilt" : "nicht erteilt – z. B. für Backups nötig",
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles"),
             PermissionItem(title: "Downloads-Ordner", granted: downloads,
-                           detail: downloads ? "lesbar" : "nicht lesbar (A2)",
+                           detail: downloads ? "lesbar" : "nicht lesbar",
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_DownloadsFolder"),
             PermissionItem(title: "Automation (System Events)", granted: automationOK,
-                           detail: automationOK ? "erteilt – nötig für Login-Items (B5)" : "nicht erteilt – Login-Items (B5) funktionieren sonst nicht",
+                           detail: automationOK ? "erteilt – nötig für Login-Items" : "nicht erteilt – Login-Items funktionieren sonst nicht",
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Automation")
         ]
     }

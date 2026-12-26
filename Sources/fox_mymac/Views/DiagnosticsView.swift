@@ -28,7 +28,7 @@ struct DiagnosticsView: View {
                 }
 
                 Group {
-                    Text("Festplattengesundheit (D25)").font(.headline)
+                    Text("Festplattengesundheit").font(.headline)
                     LabeledContent("SMART-Status", value: service.smartStatus.isEmpty ? "unbekannt" : service.smartStatus)
                     if let ok = service.volumeCheckOK {
                         Label(ok ? "Startvolume geprüft: OK" : "Startvolume: Auffälligkeiten – Reparieren nur aus der Wiederherstellung",
@@ -38,7 +38,7 @@ struct DiagnosticsView: View {
                 }
 
                 Group {
-                    Text("Abstürze (D26)").font(.headline)
+                    Text("Abstürze").font(.headline)
                     if service.crashSummary.isEmpty {
                         Text("Keine Absturzberichte gefunden.").foregroundStyle(.secondary)
                     } else {
@@ -49,13 +49,13 @@ struct DiagnosticsView: View {
                 }
 
                 Group {
-                    Text("Backup (D27)").font(.headline)
+                    Text("Backup").font(.headline)
                     LabeledContent("Letztes Backup", value: service.latestBackup)
                 }
 
                 if service.hasBattery {
                     Group {
-                        Text("Akku (D29)").font(.headline)
+                        Text("Akku").font(.headline)
                         if let battery = service.battery {
                             LabeledContent("Ladezyklen", value: "\(battery.cycles)")
                             LabeledContent("Zustand", value: battery.health)

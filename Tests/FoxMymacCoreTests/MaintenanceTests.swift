@@ -53,4 +53,11 @@ final class MaintenanceCommandsTests: XCTestCase {
         XCTAssertEqual(cmds.map(\.arguments), [["Finder"], ["Dock"], ["SystemUIServer"]])
         XCTAssertTrue(cmds.allSatisfy { $0.path == "/usr/bin/killall" })
     }
+
+    /// Die Ansicht zeigt die Aktionen in dieser Reihenfolge: erst ohne, dann mit Admin-Passwort.
+    func testActionsListAdminLast() {
+        XCTAssertEqual(MaintenanceAction.allCases.map(\.needsAdmin), [false, false, false, true, true])
+        XCTAssertTrue(MaintenanceAction.allCases.allSatisfy { !$0.title.isEmpty && !$0.detail.isEmpty })
+        XCTAssertEqual(Set(MaintenanceAction.allCases.map(\.title)).count, 5)
+    }
 }

@@ -27,7 +27,7 @@ struct DashboardView: View {
         built += spaceAnalysis.suggestions.map {
             Finding(id: "a36-\($0.id)", severity: .canGo, title: $0.title,
                     detail: "\(ByteCountFormatter.string(fromByteCount: $0.estimatedBytes, countStyle: .file)) – \($0.reason)",
-                    targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: "A36 Analyse")
+                    targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: "Speicher-Analyse")
         }
         return built
     }
@@ -178,8 +178,8 @@ struct DashboardView: View {
                 stateRow("Speicher", systemInfo.info.volumeTotal > 0 ? "\(systemInfo.info.volumeFreeText) frei von \(systemInfo.info.volumeTotalText)" : "noch nicht geprüft", section: "storage", ok: true)
                 stateRow("Sicherheit", "\(security.items.filter { $0.level != .ok }.count) Warnung(en)", section: "security", ok: security.items.allSatisfy { $0.level == .ok })
                 stateRow("Ruhezustand", sleep.blockers.isEmpty ? "keine Blocker" : "\(sleep.blockers.count) Blocker", section: "maintenance", ok: sleep.blockers.isEmpty)
-                stateRow("Backup", "noch nicht geprüft (D27)", section: nil, ok: false)
-                stateRow("Akku", "noch nicht geprüft (D29)", section: nil, ok: false)
+                stateRow("Backup", "noch nicht geprüft", section: nil, ok: false)
+                stateRow("Akku", "noch nicht geprüft", section: nil, ok: false)
             }
         }
     }

@@ -10,7 +10,7 @@ struct SpaceSuggestionsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                Text("Speicher analysieren (A36)").font(.headline)
+                Text("Speicher analysieren").font(.headline)
                 TextField("Ziel in GB (optional)", text: $analysis.targetGB)
                     .frame(width: 140)
                     .textFieldStyle(.roundedBorder)
