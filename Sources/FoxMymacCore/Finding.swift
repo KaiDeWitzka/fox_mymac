@@ -65,7 +65,7 @@ public enum Findings {
 
         if let free = volumeFree, volumeTotal > 0, free < volumeTotal / 10 {
             findings.append(Finding(id: "volume", severity: .needsYou, title: "Wenig Speicherplatz frei",
-                                    detail: "\(free) von \(volumeTotal) verfügbar", targetSection: "storage", actionTitle: "Anzeigen", source: "Speicher"))
+                                    detail: "\(ByteSize.text(free)) von \(ByteSize.text(volumeTotal)) verfügbar", targetSection: "storage", actionTitle: "Anzeigen", source: "Speicher"))
         }
 
         let categories: [(bytes: Int64, title: String, section: String)] = [
@@ -75,7 +75,7 @@ public enum Findings {
         ]
         for c in categories where c.bytes > 0 {
             findings.append(Finding(id: "clean-\(c.section)", severity: .canGo, title: c.title,
-                                    detail: "\(c.bytes) Byte im Papierkorb-Format", targetSection: c.section, actionTitle: "Anzeigen", source: "Aufräumen"))
+                                    detail: "\(ByteSize.text(c.bytes)) können in den Papierkorb", targetSection: c.section, actionTitle: "Anzeigen", source: "Aufräumen"))
         }
 
         return findings
