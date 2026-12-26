@@ -31,4 +31,11 @@ final class LocalAITests: XCTestCase {
         XCTAssertTrue(AIPrompt.explainInstruction.contains("Automatisch erzeugt"))
         XCTAssertTrue(AIPrompt.summaryInstruction.contains("2–3 Sätze"))
     }
+
+    /// Regression: Die KI bekam rohe Byte-Zahlen und gab sie so wieder.
+    func testContextUsesReadableSize() {
+        let ctx = LocalAI.explainContext(title: "Caches", detail: "", sizeBytes: 5_000_000_000, date: nil)
+        XCTAssertTrue(ctx.contains("GB"), ctx)
+        XCTAssertFalse(ctx.contains("5000000000"), ctx)
+    }
 }
