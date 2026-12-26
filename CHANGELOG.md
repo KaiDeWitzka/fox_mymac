@@ -40,6 +40,7 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Katalognummern wie „(A36)“ oder „(C21)“ stehen nicht mehr in der Oberfläche (D-NEU).
 - Übersicht: Größen in den Befunden erscheinen als MB oder GB statt als Byte-Zahl, ebenso in den
   Texten für die lokale KI (D-NEU).
 - Ruhezustand & Wartung: gruppierte Liste im Stil der Systemeinstellungen, jede Aktion mit kurzer
