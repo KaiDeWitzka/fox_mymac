@@ -36,28 +36,72 @@ struct SpaceSuggestionsSection: View {
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 ForEach(list) { s in
-                    HStack(spacing: 10) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(s.title).font(.body.bold())
-                            Text(s.reason).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                        }
-                        Spacer()
-                        Text(ByteCountFormatter.string(fromByteCount: s.estimatedBytes, countStyle: .file))
-                            .font(.body.monospacedDigit())
-                        Button(s.actionTitle) {
-                            if let path = s.finderPath {
-                                NSWorkspace.shared.selectFile(path, inFileViewerRootedAtPath: "")
-                            } else if let section = s.targetSection,
-                                      let item = SidebarModel.all.first(where: { $0.id == section }) {
-                                selection = item
-                            }
-                        }
-                        .buttonStyle(.bordered)
+                    VStack(alignment: .leading, spacing: 4) {
+                        row(s)
+                        if !s.items.isEmpty { details(s) }
                     }
                     .padding(.vertical, 3)
                 }
             }
             Text(analysis.statusMessage).foregroundStyle(.secondary)
         }
+    }
+
+    private func row(_ s: SpaceSuggestion) -> some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(s.title).font(.body.bold())
+                Text(s.reason).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if s.estimatedBytes > 0 {
+                Text(size(s.estimatedBytes)).font(.body.monospacedDigit())
+            }
+            // Ein reiner Hinweis (Schnappschüsse) hat nichts zu öffnen und bekommt keinen Knopf.
+            if s.finderPath != nil || s.targetSection != nil {
+                Button(s.actionTitle) { open(s) }.buttonStyle(.bordered)
+            }
+        }
+    }
+
+    /// Fundstellen zum Aufklappen, höchstens 20; nur ansehen, hier wird nichts gelöscht.
+    private func details(_ s: SpaceSuggestion) -> some View {
+        DisclosureGroup("Fundstellen anzeigen (\(s.items.count))") {
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(s.items.prefix(20)) { item in
+                    HStack(spacing: 8) {
+                        Text(item.name).lineLimit(1).truncationMode(.middle).help(item.path)
+                        Spacer()
+                        Text(size(item.bytes)).monospacedDigit()
+                        Button {
+                            NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: item.path)])
+                        } label: {
+                            Image(systemName: "magnifyingglass")
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Im Finder zeigen")
+                        .accessibilityLabel("\(item.name) im Finder zeigen")
+                    }
+                }
+                if s.items.count > 20 {
+                    Text("… und \(s.items.count - 20) weitere").foregroundStyle(.secondary)
+                }
+            }
+            .padding(.top, 4)
+        }
+        .font(.callout)
+    }
+
+    private func open(_ s: SpaceSuggestion) {
+        if let path = s.finderPath {
+            NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: path)
+        } else if let section = s.targetSection,
+                  let item = SidebarModel.all.first(where: { $0.id == section }) {
+            selection = item
+        }
+    }
+
+    private func size(_ bytes: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 }

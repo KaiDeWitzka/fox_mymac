@@ -2,6 +2,20 @@ import Foundation
 
 // MARK: - A36: Speicher-Analyse mit Vorschlägen (reine Regeln, keine Dateisystemzugriffe)
 
+/// Einzelne Fundstelle eines Vorschlags (Datei oder Ordner mit Größe).
+public struct SpaceItem: Identifiable, Equatable, Sendable {
+    public let path: String
+    public let bytes: Int64
+
+    public var id: String { path }
+    public var name: String { (path as NSString).lastPathComponent }
+
+    public init(path: String, bytes: Int64) {
+        self.path = path
+        self.bytes = bytes
+    }
+}
+
 public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
     public let id: String
     public let title: String
@@ -12,6 +26,8 @@ public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
     public let actionTitle: String
     /// Pfad für „Im Finder zeigen“.
     public let finderPath: String?
+    /// Woraus sich die Ersparnis zusammensetzt, größte zuerst.
+    public var items: [SpaceItem] = []
 
     public init(id: String, title: String, reason: String, estimatedBytes: Int64, targetSection: String?, actionTitle: String, finderPath: String? = nil) {
         self.id = id
@@ -36,6 +52,8 @@ public struct SpaceAnalysisInput: Equatable, Sendable {
     public var trashBytes: Int64
     public var logsBytes: Int64
     public var localSnapshotsCount: Int
+    /// Fundstellen je Vorschlags-ID (z. B. "a36-bigold").
+    public var items: [String: [SpaceItem]] = [:]
 
     public init(xcodeBytes: Int64 = 0, archiveBytes: Int64 = 0, cacheBytes: Int64 = 0, backupBytes: Int64 = 0, oldestBackupAgeDays: Int = 0, oldDownloadsBytes: Int64 = 0, installerBytes: Int64 = 0, bigOldFilesBytes: Int64 = 0, trashBytes: Int64 = 0, logsBytes: Int64 = 0, localSnapshotsCount: Int = 0) {
         self.xcodeBytes = xcodeBytes
@@ -129,7 +147,18 @@ public enum SpaceAnalysis {
                 reason: "\(input.localSnapshotsCount) lokale Snapshots – nur Hinweis, kein Löschen in dieser Welle",
                 estimatedBytes: 0, targetSection: nil, actionTitle: "Nur Hinweis"))
         }
+        for index in result.indices {
+            result[index].items = (input.items[result[index].id] ?? []).sorted { $0.bytes > $1.bytes }
+        }
         return result.sorted { $0.estimatedBytes > $1.estimatedBytes }
+    }
+
+    /// Zählt Schnappschüsse in der Ausgabe von `tmutil listlocalsnapshots /`; die Kopfzeile
+    /// („Snapshots for disk /:“) zählt nicht mit.
+    public static func snapshotCount(fromTmutil output: String?) -> Int {
+        (output ?? "").split(separator: "\n")
+            .filter { $0.trimmingCharacters(in: .whitespaces).hasPrefix("com.apple.") }
+            .count
     }
 
     /// Mit Ziel: kleinste Anzahl Schritte (größte Ersparnis zuerst), die das Ziel erreicht.

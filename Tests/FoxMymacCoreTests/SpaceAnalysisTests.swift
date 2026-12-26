@@ -95,4 +95,30 @@ final class SpaceAnalysisTests: XCTestCase {
         XCTAssertEqual(p.selected.map(\.id), ["a"])
         XCTAssertTrue(p.rest.isEmpty)
     }
+
+    // MARK: Einzelne Fundstellen und Schnappschüsse (D-NEU)
+
+    /// Regression: Die Analyse zeigte nur Summen; was dahintersteckt, war nicht einsehbar.
+    func testSuggestionsCarryTheirItemsSortedBySize() {
+        let small = SpaceItem(path: "/Users/x/Movies/a.mov", bytes: 2 * SpaceAnalysis.gb)
+        let large = SpaceItem(path: "/Users/x/Movies/b.mov", bytes: 5 * SpaceAnalysis.gb)
+        let s = SpaceAnalysis.suggestions(from: input {
+            $0.bigOldFilesBytes = 7 * SpaceAnalysis.gb
+            $0.items = ["a36-bigold": [small, large]]
+        })
+        XCTAssertEqual(s.first?.id, "a36-bigold")
+        XCTAssertEqual(s.first?.items, [large, small])
+        XCTAssertEqual(large.name, "b.mov")
+    }
+
+    /// Regression: Die Kopfzeile von tmutil zählte als Schnappschuss, der Hinweis kam deshalb immer.
+    func testSnapshotCountIgnoresHeaderLine() {
+        XCTAssertEqual(SpaceAnalysis.snapshotCount(fromTmutil: "Snapshots for disk /:\n"), 0)
+        XCTAssertEqual(SpaceAnalysis.snapshotCount(fromTmutil: """
+        Snapshots for disk /:
+        com.apple.TimeMachine.2026-12-25-080000.local
+        com.apple.TimeMachine.2026-12-25-090000.local
+        """), 2)
+        XCTAssertEqual(SpaceAnalysis.snapshotCount(fromTmutil: nil), 0)
+    }
 }
