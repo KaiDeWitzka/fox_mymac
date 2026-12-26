@@ -40,6 +40,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Speicher-Analyse (A36): Jeder Vorschlag zeigt seine Fundstellen mit Größe zum Aufklappen, vorher
+  gab es nur Summen. Das Ziel in GB lässt sich auch beim Start aus Xcode eintippen und wirkt nach
+  der Analyse sofort. Der Hinweis auf Time-Machine-Schnappschüsse erscheint nur noch, wenn es
+  welche gibt (D-NEU).
 - Speicher: Nach dem Klick auf „Speicher“ blieb das Fenster leer, auch die Seitenleiste
   verschwand. Die Ansicht verlangte mehr Höhe als das Fenster; jetzt scrollt sie. Die Knöpfe der
   Vorschläge („Aufräumen öffnen“ usw.) wechseln aus diesem Bereich jetzt wirklich die Ansicht.
