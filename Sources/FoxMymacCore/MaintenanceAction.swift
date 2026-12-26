@@ -1,6 +1,6 @@
 import Foundation
 
-/// Wartungsaktionen in Anzeigereihenfolge: erst ohne, dann mit Admin-Passwort.
+/// Wartungsaktionen (Katalog E30–E34) in Anzeigereihenfolge: erst ohne, dann mit Admin-Passwort.
 public enum MaintenanceAction: String, CaseIterable, Identifiable, Sendable {
     case finderDock, quickLook, launchServices, flushDNS, reindexSpotlight
 
@@ -18,11 +18,11 @@ public enum MaintenanceAction: String, CaseIterable, Identifiable, Sendable {
 
     public var detail: String {
         switch self {
-        case .finderDock: "Hilft, wenn Symbole oder Fenster hängen. (E32)"
-        case .quickLook: "Hilft bei falschen oder fehlenden Vorschaubildern. (E31)"
-        case .launchServices: "Hilft bei doppelten Einträgen unter „Öffnen mit“. (E30)"
-        case .flushDNS: "Hilft, wenn Webseiten nach einer Änderung nicht gefunden werden. (E33)"
-        case .reindexSpotlight: "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac. (E34)"
+        case .finderDock: "Hilft, wenn Symbole oder Fenster hängen."
+        case .quickLook: "Hilft bei falschen oder fehlenden Vorschaubildern."
+        case .launchServices: "Hilft bei doppelten Einträgen unter „Öffnen mit“."
+        case .flushDNS: "Hilft, wenn Webseiten nach einer Änderung nicht gefunden werden."
+        case .reindexSpotlight: "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac."
         }
     }
 
