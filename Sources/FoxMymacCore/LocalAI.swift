@@ -40,7 +40,7 @@ public enum LocalAI {
     public static func explainContext(title: String, detail: String, sizeBytes: Int64?, date: Date?, label: String? = nil, bundleID: String? = nil, signature: String? = nil) -> String {
         var lines = ["Eintrag: \(title)"]
         if !detail.isEmpty { lines.append("Detail: \(detail)") }
-        if let size = sizeBytes { lines.append("Größe: \(size) Byte") }
+        if let size = sizeBytes { lines.append("Größe: \(ByteSize.text(size))") }
         if let date { lines.append("Datum: \(date.formatted(date: .abbreviated, time: .omitted))") }
         if let label { lines.append("Label: \(label)") }
         if let bundleID { lines.append("Bundle-ID: \(bundleID)") }

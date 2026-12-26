@@ -40,6 +40,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Übersicht: Größen in den Befunden erscheinen als MB oder GB statt als Byte-Zahl, ebenso in den
+  Texten für die lokale KI (D-NEU).
+- Wartung: Aktionen stehen als Zeilen mit kurzer Erklärung und gleich breiten Knöpfen; Aktionen mit
+  Admin-Passwort stehen unten und sind gekennzeichnet. Die Rückfrage nennt die Aktion (D-NEU).
 - Speicher-Analyse (A36): Jeder Vorschlag zeigt seine Fundstellen mit Größe zum Aufklappen, vorher
   gab es nur Summen. Das Ziel in GB lässt sich auch beim Start aus Xcode eintippen und wirkt nach
   der Analyse sofort. Der Hinweis auf Time-Machine-Schnappschüsse erscheint nur noch, wenn es

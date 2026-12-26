@@ -1,14 +1,10 @@
 import SwiftUI
+import FoxMymacCore
 
 struct MaintenanceView: View {
     @Bindable var sleep: SleepService
     @Bindable var maintenance: MaintenanceService
-    @State private var pendingAction: PendingAction?
-
-    private enum PendingAction: Identifiable {
-        case launchServices, quickLook, finderDock, flushDNS, reindexSpotlight
-        var id: Self { self }
-    }
+    @State private var pendingAction: MaintenanceAction?
 
     var body: some View {
         ScrollView {
@@ -37,12 +33,11 @@ struct MaintenanceView: View {
 
                 Group {
                     Text("Wartung").font(.headline)
-                    VStack(alignment: .leading, spacing: 8) {
-                        maintenanceButton("LaunchServices neu aufbauen (E30)") { pendingAction = .launchServices }
-                        maintenanceButton("QuickLook-Cache zurücksetzen (E31)") { pendingAction = .quickLook }
-                        maintenanceButton("Finder, Dock, Menüleiste neu starten (E32)") { pendingAction = .finderDock }
-                        maintenanceButton("DNS-Cache leeren – Admin (E33)") { pendingAction = .flushDNS }
-                        maintenanceButton("Spotlight neu indizieren – Admin, dauert (E34)") { pendingAction = .reindexSpotlight }
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(MaintenanceAction.allCases) { action in
+                            maintenanceRow(action)
+                            if action != MaintenanceAction.allCases.last { Divider() }
+                        }
                     }
                     Text(maintenance.statusMessage).font(.caption).foregroundStyle(.secondary)
                 }
@@ -50,12 +45,14 @@ struct MaintenanceView: View {
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .confirmationDialog("Wirklich ausführen?", isPresented: .init(
+        .confirmationDialog(pendingAction.map { "\($0.title)?" } ?? "", isPresented: .init(
             get: { pendingAction != nil },
             set: { if !$0 { pendingAction = nil } }
-        ), titleVisibility: .visible) {
-            Button("Ausführen", role: .destructive) { executePending() }
-            Button("Abbrechen", role: .cancel) { pendingAction = nil }
+        ), titleVisibility: .visible, presenting: pendingAction) { action in
+            Button("Ausführen") { execute(action) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { action in
+            Text(action.detail)
         }
         .onAppear {
             if sleep.blockers.isEmpty && sleep.events.isEmpty && !sleep.isLoading {
@@ -64,21 +61,34 @@ struct MaintenanceView: View {
         }
     }
 
-    private func maintenanceButton(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(title, action: action)
-            .buttonStyle(.bordered)
-            .disabled(maintenance.isRunning)
+    /// Zeile mit Beschreibung links und gleich breitem Knopf rechts.
+    private func maintenanceRow(_ action: MaintenanceAction) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(action.title).font(.body.bold())
+                Text(action.detail).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if action.needsAdmin {
+                Label("Admin-Passwort", systemImage: "lock")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Button("Ausführen …") { pendingAction = action }
+                .buttonStyle(.bordered)
+                .disabled(maintenance.isRunning)
+                .accessibilityLabel("\(action.title) ausführen")
+        }
+        .padding(.vertical, 8)
     }
 
-    private func executePending() {
-        switch pendingAction {
+    private func execute(_ action: MaintenanceAction) {
+        switch action {
         case .launchServices: maintenance.runRebuildLaunchServices()
         case .quickLook: maintenance.runResetQuickLook()
         case .finderDock: maintenance.runRestartFinderDock()
         case .flushDNS: maintenance.runFlushDNSCache()
         case .reindexSpotlight: maintenance.runReindexSpotlight()
-        case .none: break
         }
-        pendingAction = nil
     }
 }
