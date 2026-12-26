@@ -137,7 +137,7 @@ struct SecurityView: View {
     @ViewBuilder
     private var protectionView: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Schutzfunktionen (C21)").font(.headline)
+            Text("Schutzfunktionen").font(.headline)
             if service.isLoading && service.items.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(0..<4, id: \.self) { _ in
@@ -161,10 +161,10 @@ struct SecurityView: View {
                 }
             }
             if !service.profiles.isEmpty {
-                LabeledContent("Profile & MDM (C22)", value: "\(service.profiles.count) installiert")
+                LabeledContent("Profile & MDM", value: "\(service.profiles.count) installiert")
             }
             if !service.xprotectUpdate.isEmpty {
-                LabeledContent("XProtect (C24)", value: service.xprotectUpdate)
+                LabeledContent("XProtect", value: service.xprotectUpdate)
             }
         }
     }
@@ -188,7 +188,7 @@ struct SecurityView: View {
 
     private var permissionsView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Datenschutz-Berechtigungen (C9)").font(.headline)
+            Text("Datenschutz-Berechtigungen").font(.headline)
             if permissions.items.isEmpty {
                 Text("Noch nicht geprüft – „Aktualisieren“ klicken.").foregroundStyle(.primary)
             }
@@ -213,7 +213,7 @@ struct SecurityView: View {
     /// weil eine Tabelle in einer scrollenden Seite sonst nur ihre Mindesthöhe bekommt.
     private func extensionsView(fill: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Systemerweiterungen (C23)").font(.headline)
+            Text("Systemerweiterungen").font(.headline)
             if service.extensions.contains(where: { $0.status == .waitingForUser }) {
                 HStack {
                     Image(systemName: "exclamationmark.triangle")
@@ -261,7 +261,7 @@ struct SecurityView: View {
     private func agentsView(fill: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 16) {
-                Text("Start-Objekte (B6, nur lesend)")
+                Text("Start-Objekte (nur lesend)")
                     .font(.headline)
                     .lineLimit(1)
                 Spacer()

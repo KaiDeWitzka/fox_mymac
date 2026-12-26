@@ -45,19 +45,19 @@ public enum CleanupCatalog {
 
     public static func categories(home: String) -> [CleanupCategory] {
         [
-            CleanupCategory(id: "a14-xcode", title: "Xcode & Simulator (A14)", roots: [
+            CleanupCategory(id: "a14-xcode", title: "Xcode & Simulator", roots: [
                 home + "/Library/Developer/Xcode/DerivedData",
                 home + "/Library/Developer/Xcode/iOS DeviceSupport",
                 home + "/Library/Developer/CoreSimulator/Caches"
             ]),
             CleanupCategory(
                 id: "a14-archives",
-                title: "Xcode-Archive (A14)",
+                title: "Xcode-Archive",
                 roots: [home + "/Library/Developer/Xcode/Archives"],
                 note: "Archive enthalten Release-Builds und die Symboldateien für Absturzberichte. Nur einzeln löschen, was du sicher nicht mehr brauchst.",
                 singleSelection: true
             ),
-            CleanupCategory(id: "a15-caches", title: "Paketmanager-Caches (A15)", roots: [
+            CleanupCategory(id: "a15-caches", title: "Paketmanager-Caches", roots: [
                 home + "/Library/Caches/Homebrew",
                 home + "/Library/Caches/pip",
                 home + "/Library/Caches/org.swift.swiftpm",
@@ -65,7 +65,7 @@ public enum CleanupCatalog {
                 home + "/.cache/uv",
                 home + "/.cache/pre-commit"
             ]),
-            CleanupCategory(id: "a16-backups", title: "iPhone-/iPad-Backups (A16)", roots: [
+            CleanupCategory(id: "a16-backups", title: "iPhone-/iPad-Backups", roots: [
                 home + "/Library/Application Support/MobileSync/Backup"
             ])
         ]

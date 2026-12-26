@@ -9,7 +9,7 @@ struct FullScanSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Ganzen Mac scannen (A37)").font(.headline)
+            Text("Ganzen Mac scannen").font(.headline)
             Text("Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts – außer dem Papierkorb über den Finder.")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
