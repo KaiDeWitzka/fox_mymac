@@ -93,6 +93,7 @@
 "Diagnose" = "Diagnose";
 "Diagnose abgeschlossen." = "Diagnose abgeschlossen.";
 "Diagnose läuft …" = "Diagnose läuft …";
+"Die Einträge lassen sich nicht wiederherstellen." = "Die Einträge lassen sich nicht wiederherstellen.";
 "Die Hilfe ist nur im App-Paket enthalten." = "Die Hilfe ist nur im App-Paket enthalten.";
 "Diese Programme halten den Mac wach" = "Diese Programme halten den Mac wach";
 "Downloads" = "Downloads";
@@ -113,6 +114,7 @@
 "Erweiterungen" = "Erweiterungen";
 "Es wird nur gemessen (du -x), nichts gelöscht oder verschoben. Andere Benutzerkonten erscheinen nur als Summe." = "Es wird nur gemessen (du -x), nichts gelöscht oder verschoben. Andere Benutzerkonten erscheinen nur als Summe.";
 "Exit-Code %d" = "Exit-Code %d";
+"Fehler" = "Fehler";
 "Fertig." = "Fertig.";
 "Festplattengesundheit" = "Festplattengesundheit";
 "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen)." = "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen).";
@@ -153,11 +155,13 @@
 "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren.";
 "Keine Absturzberichte gefunden." = "Keine Absturzberichte gefunden.";
 "Keine Antwort möglich." = "Keine Antwort möglich.";
+"Keine Einträge" = "Keine Einträge";
 "Keine Kategorie ausgewählt." = "Keine Kategorie ausgewählt.";
 "Keine Login-Items aktiv." = "Keine Login-Items aktiv.";
 "Keine Start-Objekte gefunden." = "Keine Start-Objekte gefunden.";
 "Keine Systemerweiterungen installiert." = "Keine Systemerweiterungen installiert.";
 "Keine Vorschläge." = "Keine Vorschläge.";
+"Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
 "LaunchServices neu aufbauen" = "LaunchServices neu aufbauen";
@@ -173,6 +177,8 @@
 "Login-Item konnte nicht hinzugefügt werden." = "Login-Item konnte nicht hinzugefügt werden.";
 "Login-Items" = "Login-Items";
 "Lokale Time-Machine-Schnappschüsse" = "Lokale Time-Machine-Schnappschüsse";
+"Löschen" = "Löschen";
+"Löschen …" = "Löschen …";
 "Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts." = "Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts.";
 "Mit Hinweis" = "Mit Hinweis";
 "Mit diesen %lld Schritten etwa %@ frei." = "Mit diesen %lld Schritten etwa %@ frei.";
@@ -188,6 +194,7 @@
 "Noch keine Befunde – „Alles prüfen“ klicken." = "Noch keine Befunde – „Alles prüfen“ klicken.";
 "Noch nicht geprüft" = "Noch nicht geprüft";
 "Noch nicht geprüft – „Aktualisieren“ klicken." = "Noch nicht geprüft – „Aktualisieren“ klicken.";
+"Nur Fehler und Hinweise" = "Nur Fehler und Hinweise";
 "Nur Hinweis" = "Nur Hinweis";
 "Ohne Apple" = "Ohne Apple";
 "Ort" = "Ort";
@@ -197,6 +204,8 @@
 "Pfad" = "Pfad";
 "Profile & MDM" = "Profile & MDM";
 "Programm" = "Programm";
+"Protokoll löschen?" = "Protokoll löschen?";
+"Protokoll öffnen" = "Protokoll öffnen";
 "Prozessor" = "Prozessor";
 "QuickLook-Cache zurückgesetzt" = "QuickLook-Cache zurückgesetzt";
 "QuickLook-Cache zurücksetzen" = "QuickLook-Cache zurücksetzen";
@@ -273,6 +282,7 @@
 "Xcode-Abfälle (DerivedData, DeviceSupport)" = "Xcode-Abfälle (DerivedData, DeviceSupport)";
 "Xcode-Archive" = "Xcode-Archive";
 "Xcode-Archives" = "Xcode-Archives";
+"Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt." = "Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt.";
 "Zeitplan" = "Zeitplan";
 "Ziel in GB (optional)" = "Ziel in GB (optional)";
 "Ziel in GB, optional" = "Ziel in GB, optional";
@@ -287,6 +297,7 @@
 "erteilt – nötig für Login-Items" = "erteilt – nötig für Login-Items";
 "fox_mymac · nur lokal" = "fox_mymac · nur lokal";
 "fox_mymac-Hilfe" = "fox_mymac-Hilfe";
+"fox_mymac-Protokoll" = "fox_mymac-Protokoll";
 "iPhone-/iPad-Backups" = "iPhone-/iPad-Backups";
 "iPhone-/iPad-Backups (älter als 180 Tage)" = "iPhone-/iPad-Backups (älter als 180 Tage)";
 "immer an" = "immer an";
@@ -308,6 +319,7 @@
 "unbekannt" = "unbekannt";
 "werden bei Bedarf neu aufgebaut" = "werden bei Bedarf neu aufgebaut";
 "wird nie von fox_mymac geleert – im Finder leeren" = "wird nie von fox_mymac geleert – im Finder leeren";
+"Änderung" = "Änderung";
 "Übersicht" = "Übersicht";
 "ältestes Backup: %lld Tage" = "ältestes Backup: %lld Tage";
 "… und %lld weitere" = "… und %lld weitere";

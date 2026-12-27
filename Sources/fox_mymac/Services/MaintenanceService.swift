@@ -32,6 +32,8 @@ final class SleepService {
 final class MaintenanceService {
     var statusMessage = ""
     var isRunning = false
+    /// Die letzte Aktion ist gescheitert; die Ansicht bietet dann das Protokoll an.
+    var hasFailed = false
 
     func runRebuildLaunchServices() {
         run(MaintenanceCommands.rebuildLaunchServices(), name: String(localized: "LaunchServices neu aufgebaut"))
@@ -48,26 +50,29 @@ final class MaintenanceService {
         for cmd in cmds {
             _ = ShellRunner.run(cmd.path, cmd.arguments)
         }
+        hasFailed = false
         statusMessage = String(localized: "Finder, Dock und Menüleiste neu gestartet.")
     }
 
     /// E33 (Admin): DNS-Cache leeren – feste Konstante, osascript mit Admin-Abfrage.
     func runFlushDNSCache() {
-        runAdmin(AdminCommands.flushDNSCache, name: String(localized: "DNS-Cache geleert"))
+        runAdmin(AdminCommands.flushDNSCache, label: "admin flush DNS cache", name: String(localized: "DNS-Cache geleert"))
     }
 
     /// E34 (Admin): Spotlight neu indizieren – dauert lange, belastet das System.
     func runReindexSpotlight() {
-        runAdmin(AdminCommands.reindexSpotlight, name: String(localized: "Spotlight-Neuaufbau gestartet (dauert)"))
+        runAdmin(AdminCommands.reindexSpotlight, label: "admin rebuild Spotlight index", name: String(localized: "Spotlight-Neuaufbau gestartet (dauert)"))
     }
 
-    private func runAdmin(_ command: String, name: String) {
+    private func runAdmin(_ command: String, label: String, name: String) {
         isRunning = true
         defer { isRunning = false }
         let call = AdminCommands.osascriptAdmin(command: command)
-        if ShellRunner.run(call.path, call.arguments) != nil {
+        if ShellRunner.run(call.path, call.arguments, label: label) != nil {
+            hasFailed = false
             statusMessage = name
         } else {
+            hasFailed = true
             statusMessage = String(localized: "\(name) – abgebrochen oder fehlgeschlagen.")
         }
     }
@@ -76,8 +81,10 @@ final class MaintenanceService {
         isRunning = true
         defer { isRunning = false }
         if ShellRunner.run(command.path, command.arguments) != nil || command.arguments.contains("-kill") {
+            hasFailed = false
             statusMessage = name
         } else {
+            hasFailed = true
             statusMessage = String(localized: "\(name) – Befehl fehlgeschlagen.")
         }
     }

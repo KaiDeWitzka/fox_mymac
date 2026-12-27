@@ -23,6 +23,7 @@ struct MaintenanceView: View {
                 } footer: {
                     if !maintenance.statusMessage.isEmpty {
                         Text(maintenance.statusMessage)
+                        if maintenance.hasFailed { LogButton() }
                     }
                 }
             }

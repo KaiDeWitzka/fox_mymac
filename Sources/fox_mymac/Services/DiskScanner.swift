@@ -76,8 +76,9 @@ final class DiskScanner {
 
     @discardableResult
     func deleteCache(_ entry: StorageEntry) -> DeletionOutcome {
-        let outcome = SafeDeleter(allowedRoots: [cacheRoot]).delete(paths: [entry.path])
+        var outcome = SafeDeleter(allowedRoots: [cacheRoot]).delete(paths: [entry.path])
         if outcome.deleted.contains(where: { $0.originalPath == entry.path }) {
+            outcome.bytes = entry.sizeBytes
             caches.removeAll { $0.id == entry.id }
         }
         statusMessage = outcome.summary

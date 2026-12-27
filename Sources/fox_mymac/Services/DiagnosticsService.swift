@@ -32,6 +32,8 @@ final class DiagnosticsService {
         }.value
 
         smartStatus = result.0
+        if result.0 == String(localized: "unbekannt") { AppLog.shared.note("SMART status: output not recognized") }
+        if !result.1.0 { AppLog.shared.note("startup volume check: no success reported") }
         volumeCheckOK = result.1.0
         volumeCheckMessage = result.1.1
         crashSummary = result.2

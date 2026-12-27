@@ -24,6 +24,8 @@ public struct DeletionFailure: Equatable, Sendable {
 public struct DeletionOutcome: Equatable, Sendable {
     public var deleted: [DeletedItem] = []
     public var failures: [DeletionFailure] = []
+    /// Größe der verschobenen Objekte, falls der Aufrufer sie kennt (für das Protokoll).
+    public var bytes: Int64 = 0
 
     public init() {}
 

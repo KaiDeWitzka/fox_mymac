@@ -289,10 +289,14 @@
         {
           "term": "Rückgängig",
           "meaning": "Holt die letzte Aktion aus dem Papierkorb zurück, solange er nicht geleert ist. Vorhandene Dateien werden nie überschrieben."
+        },
+        {
+          "term": "Protokoll",
+          "meaning": "Hält fest, welche Prüfungen liefen, wie lange sie dauerten und was schiefging. Dateinamen, Benutzername und Seriennummer stehen nicht darin. Es liegt unter ~/Library/Logs/fox_mymac, ist höchstens 1 MB groß und reicht 14 Tage zurück."
         }
       ],
       "tips": [
-        "Fragen oder Fehler gefunden? Melde sie auf der GitHub-Seite des Projekts."
+        "Fehler gefunden? Öffne im Hilfe-Menü das Protokoll, kopiere es und füge es deiner Meldung auf der GitHub-Seite des Projekts bei. Lies es vorher kurz durch."
       ]
     }
   ]

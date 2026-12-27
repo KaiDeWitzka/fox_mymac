@@ -81,8 +81,9 @@ final class CleanupService {
         }
         let roots = category.roots.map { URL(fileURLWithPath: $0) }
         let paths = entries.filter(\.isSelected).map(\.path)
-        let outcome = SafeDeleter(allowedRoots: roots).delete(paths: paths)
+        var outcome = SafeDeleter(allowedRoots: roots).delete(paths: paths)
         let done = Set(outcome.deleted.map(\.originalPath))
+        outcome.bytes = entries.filter { done.contains($0.path) }.reduce(0) { $0 + $1.sizeBytes }
         entries.removeAll { done.contains($0.path) }
         statusMessage = outcome.summary
         return outcome

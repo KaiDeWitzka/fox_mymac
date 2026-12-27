@@ -40,6 +40,7 @@ struct LoginItemsView: View {
             HStack {
                 Text(service.statusMessage)
                     .foregroundStyle(.secondary)
+                if service.hasFailed { LogButton() }
                 Spacer()
                 TextField("App-Pfad", text: $appPath)
                     .textFieldStyle(.roundedBorder)

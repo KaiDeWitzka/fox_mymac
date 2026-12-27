@@ -28,14 +28,17 @@ public struct OsascriptInvocation: Equatable, Sendable {
 
 public enum OsascriptRunner {
     /// Führt den Aufruf aus und gibt stdout zurück, oder `nil` bei Fehler bzw. Exit-Code ungleich 0.
-    public static func run(_ invocation: OsascriptInvocation) -> String? {
+    /// `label` ist der Name im Protokoll; er darf keine Werte aus dem Aufruf enthalten.
+    public static func run(_ invocation: OsascriptInvocation, label: String = "osascript") -> String? {
+        let started = Date()
         let process = Process()
         process.executableURL = URL(fileURLWithPath: OsascriptInvocation.executablePath)
         process.arguments = invocation.arguments
         let output = Pipe()
         let input = Pipe()
         process.standardOutput = output
-        process.standardError = FileHandle.nullDevice
+        let errors = Pipe()
+        process.standardError = errors
         process.standardInput = input
         do {
             try process.run()
@@ -48,8 +51,17 @@ public enum OsascriptRunner {
         try? input.fileHandleForWriting.close()
         // Erst lesen, dann warten: sonst blockiert ein voller Pipe-Puffer den Prozess.
         let data = output.fileHandleForReading.readDataToEndOfFile()
+        let errorText = String(decoding: errors.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
         process.waitUntilExit()
+        AppLog.shared.command(label, exitStatus: process.terminationStatus, seconds: Date().timeIntervalSince(started),
+                              error: errorCode(in: errorText))
         guard process.terminationStatus == 0 else { return nil }
         return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Nur der AppleScript-Fehlercode, z. B. „-1743“. Der volle Text nennt oft Programme des Nutzers.
+    static func errorCode(in text: String) -> String {
+        guard let range = text.range(of: #"\(-?\d+\)\s*$"#, options: .regularExpression) else { return "" }
+        return "AppleScript " + text[range].trimmingCharacters(in: CharacterSet(charactersIn: "() \n"))
     }
 }

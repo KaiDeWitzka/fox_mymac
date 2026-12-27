@@ -93,6 +93,7 @@
 "Diagnose" = "Diagnostics";
 "Diagnose abgeschlossen." = "Diagnostics finished.";
 "Diagnose läuft …" = "Running diagnostics …";
+"Die Einträge lassen sich nicht wiederherstellen." = "The entries cannot be restored.";
 "Die Hilfe ist nur im App-Paket enthalten." = "Help is only included in the app package.";
 "Diese Programme halten den Mac wach" = "These programs keep the Mac awake";
 "Downloads" = "Downloads";
@@ -113,6 +114,7 @@
 "Erweiterungen" = "Extensions";
 "Es wird nur gemessen (du -x), nichts gelöscht oder verschoben. Andere Benutzerkonten erscheinen nur als Summe." = "This only measures (du -x); nothing is deleted or moved. Other user accounts appear only as a total.";
 "Exit-Code %d" = "Exit code %d";
+"Fehler" = "Error";
 "Fertig." = "Done.";
 "Festplattengesundheit" = "Disk health";
 "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen)." = "Full Disk Access is missing – the scan will be incomplete (protected folders are left out).";
@@ -153,11 +155,13 @@
 "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "No access: In System Settings → Privacy & Security → Automation, allow this tool and tick “System Events”, then refresh.";
 "Keine Absturzberichte gefunden." = "No crash reports found.";
 "Keine Antwort möglich." = "No answer possible.";
+"Keine Einträge" = "No entries";
 "Keine Kategorie ausgewählt." = "No category selected.";
 "Keine Login-Items aktiv." = "No login items active.";
 "Keine Start-Objekte gefunden." = "No launch items found.";
 "Keine Systemerweiterungen installiert." = "No system extensions installed.";
 "Keine Vorschläge." = "No suggestions.";
+"Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
 "LaunchServices neu aufbauen" = "Rebuild LaunchServices";
@@ -173,6 +177,8 @@
 "Login-Item konnte nicht hinzugefügt werden." = "Login item could not be added.";
 "Login-Items" = "Login items";
 "Lokale Time-Machine-Schnappschüsse" = "Local Time Machine snapshots";
+"Löschen" = "Delete";
+"Löschen …" = "Delete …";
 "Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts." = "Measures the entire data volume (including outside your home folder). This asks for an administrator password; nothing is deleted.";
 "Mit Hinweis" = "With note";
 "Mit diesen %lld Schritten etwa %@ frei." = "These %lld steps free about %@.";
@@ -188,6 +194,7 @@
 "Noch keine Befunde – „Alles prüfen“ klicken." = "No findings yet – click “Check everything”.";
 "Noch nicht geprüft" = "Not checked yet";
 "Noch nicht geprüft – „Aktualisieren“ klicken." = "Not checked yet – click “Refresh”.";
+"Nur Fehler und Hinweise" = "Errors and notes only";
 "Nur Hinweis" = "Information only";
 "Ohne Apple" = "Without Apple";
 "Ort" = "Location";
@@ -197,6 +204,8 @@
 "Pfad" = "Path";
 "Profile & MDM" = "Profiles & MDM";
 "Programm" = "Program";
+"Protokoll löschen?" = "Delete log?";
+"Protokoll öffnen" = "Open Log";
 "Prozessor" = "Processor";
 "QuickLook-Cache zurückgesetzt" = "QuickLook cache reset";
 "QuickLook-Cache zurücksetzen" = "Reset QuickLook cache";
@@ -273,6 +282,7 @@
 "Xcode-Abfälle (DerivedData, DeviceSupport)" = "Xcode junk (DerivedData, DeviceSupport)";
 "Xcode-Archive" = "Xcode archives";
 "Xcode-Archives" = "Xcode archives";
+"Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt." = "Shows what fox_mymac has checked and changed. The log stays on this Mac; names and identifiers are replaced by “…”.";
 "Zeitplan" = "Scheduled";
 "Ziel in GB (optional)" = "Target in GB (optional)";
 "Ziel in GB, optional" = "Target in GB, optional";
@@ -287,6 +297,7 @@
 "erteilt – nötig für Login-Items" = "granted – needed for login items";
 "fox_mymac · nur lokal" = "fox_mymac · local only";
 "fox_mymac-Hilfe" = "fox_mymac Help";
+"fox_mymac-Protokoll" = "fox_mymac Log";
 "iPhone-/iPad-Backups" = "iPhone/iPad backups";
 "iPhone-/iPad-Backups (älter als 180 Tage)" = "iPhone/iPad backups (older than 180 days)";
 "immer an" = "always on";
@@ -308,6 +319,7 @@
 "unbekannt" = "unknown";
 "werden bei Bedarf neu aufgebaut" = "rebuilt when needed";
 "wird nie von fox_mymac geleert – im Finder leeren" = "never emptied by fox_mymac – empty it in Finder";
+"Änderung" = "Change";
 "Übersicht" = "Overview";
 "ältestes Backup: %lld Tage" = "oldest backup: %lld days";
 "… und %lld weitere" = "… and %lld more";

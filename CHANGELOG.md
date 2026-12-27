@@ -13,6 +13,9 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   über das Fragezeichen in der Symbolleiste und das Hilfe-Menü (⌘?). Sie liegt in der App, es wird
   nichts aus dem Netz geladen.
 - Die CI prüft, dass jeder sichtbare Text übersetzt ist.
+- Protokoll im Hilfe-Menü: zeigt, welche Prüfungen liefen und was schiefging. Es bleibt auf dem Mac
+  (`~/Library/Logs/fox_mymac`, höchstens 1 MB, 14 Tage); Namen, Pfade und Kennungen werden vor dem
+  Schreiben geschwärzt. Nach einem Fehler führt ein Knopf direkt dorthin.
 
 ### Geändert
 

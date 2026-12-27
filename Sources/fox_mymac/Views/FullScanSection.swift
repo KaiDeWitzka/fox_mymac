@@ -63,6 +63,7 @@ struct FullScanSection: View {
             }
 
             Text(service.statusMessage).foregroundStyle(.secondary)
+            if service.hasFailed { LogButton() }
         }
         .confirmationDialog("Ganzen Mac scannen?", isPresented: $showConfirm, titleVisibility: .visible) {
             Button("Jetzt scannen (Admin-Passwort erforderlich)", role: .destructive) {

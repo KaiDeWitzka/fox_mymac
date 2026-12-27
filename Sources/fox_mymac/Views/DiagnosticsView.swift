@@ -67,6 +67,7 @@ struct DiagnosticsView: View {
                 HStack {
                     if service.isLoading { ProgressView() }
                     Text(service.statusMessage).foregroundStyle(.secondary)
+                    if service.volumeCheckOK == false { LogButton() }
                 }
             }
             .padding(24)
