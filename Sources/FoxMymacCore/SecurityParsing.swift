@@ -7,6 +7,24 @@ public enum SecurityLevel: String, Sendable {
     case info
 }
 
+/// Welche Ausgaben die App eindeutig versteht. Alles andere steht im Protokoll.
+public enum SecurityCheck: String, CaseIterable, Sendable {
+    case fileVault = "FileVault", firewall = "Firewall", gatekeeper = "Gatekeeper", sip = "SIP"
+    case autoUpdates = "automatic updates", screenLock = "screen lock"
+
+    public func recognizes(_ output: String) -> Bool {
+        let expected: [String] = switch self {
+        case .fileVault: ["FileVault is On", "FileVault is Off"]
+        case .firewall: ["State = 0", "State = 1", "State = 2"]
+        case .gatekeeper: ["assessments enabled", "assessments disabled"]
+        case .sip: ["status: enabled", "status: disabled"]
+        case .autoUpdates: ["AutomaticCheckEnabled = "]
+        case .screenLock: ["askForPassword = "]
+        }
+        return expected.contains { output.contains($0) }
+    }
+}
+
 /// Reine Parser für die Ausgaben der Sicherheits-Bordmittel (C21–C24, B6).
 public enum SecurityParsing {
 

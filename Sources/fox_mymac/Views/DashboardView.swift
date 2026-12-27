@@ -111,6 +111,7 @@ struct DashboardView: View {
                 }
 
                 Text(systemInfo.statusMessage).foregroundStyle(.secondary)
+                if systemInfo.hasFailed { LogButton() }
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)

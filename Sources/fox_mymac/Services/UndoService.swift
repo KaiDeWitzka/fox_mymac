@@ -15,6 +15,10 @@ final class UndoService {
     func record(_ outcome: DeletionOutcome) {
         lastDeleted = outcome.deleted
         canUndo = !outcome.deleted.isEmpty
+        if !outcome.deleted.isEmpty {
+            AppLog.shared.action("Trash: \(outcome.deleted.count) item(s), \(ByteSize.text(outcome.bytes))")
+        }
+        if !outcome.failures.isEmpty { AppLog.shared.note("Trash: \(outcome.failures.count) item(s) not moved") }
         if outcome.deleted.isEmpty {
             banner = outcome.summary
         } else {
@@ -42,6 +46,7 @@ final class UndoService {
         }
         lastDeleted = []
         canUndo = false
+        AppLog.shared.action("Undo: \(restored) item(s) restored, \(problems.count) not")
         if restored > 0 && problems.isEmpty {
             banner = restored == 1 ? String(localized: "1 Objekt wiederhergestellt.") : String(localized: "\(restored) Objekte wiederhergestellt.")
         } else if restored > 0 {

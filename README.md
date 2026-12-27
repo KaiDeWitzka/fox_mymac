@@ -32,6 +32,13 @@ Die Oberfläche gibt es auf Deutsch und Englisch, sie folgt der Systemsprache. T
 `Help.json` daneben. `python3 scripts/check-localization.py` prüft, ob beide Sprachen vollständig
 sind. Bei `swift run` fehlen beide, dort ist die App deutsch und ohne Hilfe.
 
+## Protokoll
+
+fox_mymac schreibt ein lokales Protokoll nach `~/Library/Logs/fox_mymac/fox_mymac.log` (höchstens 1 MB,
+14 Tage, nur für den eigenen Benutzer lesbar). Es enthält Prüfung, Exit-Code, Dauer und Fehlertext,
+aber keine Dateinamen, Benutzernamen oder Seriennummern; dafür sorgt `LogRedactor`. Verschickt wird
+nichts. Anzeigen, kopieren und löschen geht über das Hilfe-Menü.
+
 ## App-Paket
 
 ```bash

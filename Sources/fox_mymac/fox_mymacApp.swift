@@ -1,4 +1,5 @@
 import SwiftUI
+import FoxMymacCore
 
 /// Aus Xcode oder per `swift run` gibt es kein App-Paket. Dann ist die App für macOS keine normale
 /// App: Das Fenster erscheint, aber Tastatureingaben gehen an das vorherige Programm.
@@ -15,6 +16,8 @@ struct FoxMymacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var undo = UndoService()
     @State private var help = HelpNavigator()
+
+    init() { AppLog.shared.start() }
 
     var body: some Scene {
         WindowGroup {
@@ -34,6 +37,7 @@ struct FoxMymacApp: App {
             }
             CommandGroup(replacing: .help) {
                 HelpMenuButton(navigator: help)
+                LogButton()
             }
         }
 
@@ -42,5 +46,11 @@ struct FoxMymacApp: App {
                 .frame(minWidth: 700, minHeight: 480)
         }
         .defaultSize(width: 820, height: 600)
+
+        Window("fox_mymac-Protokoll", id: LogView.windowID) {
+            LogView()
+                .frame(minWidth: 640, minHeight: 360)
+        }
+        .defaultSize(width: 860, height: 520)
     }
 }

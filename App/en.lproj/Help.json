@@ -289,10 +289,14 @@
         {
           "term": "Undo",
           "meaning": "Brings the last action back from the Trash as long as it has not been emptied. Existing files are never overwritten."
+        },
+        {
+          "term": "Log",
+          "meaning": "Records which checks ran, how long they took and what went wrong. It contains no file names, user name or serial number. It is stored in ~/Library/Logs/fox_mymac, is at most 1 MB in size and goes back 14 days."
         }
       ],
       "tips": [
-        "Questions or found a bug? Report it on the project’s GitHub page."
+        "Found a bug? Open the log from the Help menu, copy it and attach it to your report on the project’s GitHub page. Read it through briefly first."
       ]
     }
   ]

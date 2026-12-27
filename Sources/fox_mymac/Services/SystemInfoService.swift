@@ -8,6 +8,8 @@ final class SystemInfoService {
     var info = SystemInfo()
     var isLoading = false
     var isCheckingUpdates = false
+    /// Die Update-Suche ist gescheitert; die Ansicht bietet dann das Protokoll an.
+    var hasFailed = false
     var statusMessage = ""
 
     func load() async {
@@ -35,8 +37,10 @@ final class SystemInfoService {
         isCheckingUpdates = true
         defer { isCheckingUpdates = false }
         statusMessage = String(localized: "Suche nach Updates …")
+        hasFailed = false
         guard let output = runCommand("/usr/sbin/softwareupdate", ["-l"]) else {
             info.pendingUpdates = []
+            hasFailed = true
             statusMessage = String(localized: "Update-Prüfung fehlgeschlagen.")
             return
         }
@@ -50,7 +54,7 @@ final class SystemInfoService {
     }
 
     private func sysctlString(_ name: String) -> String? {
-        ShellRunner.run("/usr/sbin/sysctl", ["-n", name])?.trimmingCharacters(in: .whitespacesAndNewlines)
+        ShellRunner.run("/usr/sbin/sysctl", ["-n", name], logging: .failuresOnly)?.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private func loadHardwareProfile(into result: inout SystemInfo) {

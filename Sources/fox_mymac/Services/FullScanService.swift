@@ -14,6 +14,8 @@ final class FullScanService {
     var selectedVolumes: Set<String> = []
     var volumeResults: [(name: String, tree: DuTreeNode?)] = []
     var fdaGranted = false
+    /// Der letzte Scan ist gescheitert; die Ansicht bietet dann das Protokoll an.
+    var hasFailed = false
 
     /// Hält den laufenden osascript-Prozess, damit „Abbrechen“ ihn beenden kann.
     private let handle = ScanProcessHandle()
@@ -35,7 +37,9 @@ final class FullScanService {
         checkFDA()
         isScanning = true
         cancelled = false
+        hasFailed = false
         tree = nil
+        if !fdaGranted { AppLog.shared.note("full scan: Full Disk Access missing, result will be incomplete") }
         volumeResults = []
         defer { isScanning = false }
 
@@ -55,11 +59,14 @@ final class FullScanService {
             statusMessage = String(localized: "Scan abgebrochen: Kein Admin-Passwort eingegeben.")
             return
         case .failed(let reason):
+            hasFailed = true
             statusMessage = String(localized: "Scan fehlgeschlagen: \(reason)")
             return
         }
         let entries = FullScanParsing.parseDu(output)
         guard !entries.isEmpty else {
+            hasFailed = true
+            AppLog.shared.note("full scan: output not recognized, \(output.utf8.count) bytes")
             statusMessage = String(localized: "Scan fehlgeschlagen: Es kamen keine Messwerte zurück.")
             return
         }
@@ -93,23 +100,15 @@ final class FullScanService {
 
     /// Führt osascript mit Admin aus. Das Ergebnis bleibt im Speicher.
     nonisolated private static func runScan(command: (path: String, arguments: [String]), handle: ScanProcessHandle) -> AdminCallResult {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: command.path)
-        process.arguments = command.arguments
-        let out = Pipe()
-        let err = Pipe()
-        process.standardOutput = out
-        process.standardError = err
-        do { try process.run() } catch { return .failed(error.localizedDescription) }
-        handle.set(process)
-        defer { handle.set(nil) }
-        // Erst lesen, dann warten: Eine volle Pipe hält den Prozess sonst an. stderr ist kurz.
-        let data = out.fileHandleForReading.readDataToEndOfFile()
-        let errorData = err.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return AdminCallResult.evaluate(output: String(decoding: data, as: UTF8.self),
-                                        errorOutput: String(decoding: errorData, as: UTF8.self),
-                                        exitStatus: process.terminationStatus)
+        let result = ShellRunner.execute(command.path, command.arguments, onStart: { handle.set($0) })
+        handle.set(nil)
+        let evaluated = AdminCallResult.evaluate(output: result.output, errorOutput: result.errorOutput, exitStatus: result.exitStatus)
+        if evaluated == .cancelledByUser {
+            AppLog.shared.note("full scan: password dialog cancelled")
+        } else {
+            AppLog.shared.command("admin full scan", exitStatus: result.exitStatus, seconds: result.seconds, error: result.errorOutput)
+        }
+        return evaluated
     }
 }
 
