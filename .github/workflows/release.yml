@@ -1,7 +1,7 @@
 ---
 name: Release
 
-# Tag v*.*.* -> Version pruefen, testen, App und DMG bauen, GitHub-Release mit Pruefsummen und SBOM.
+# Tag vX.Y.Z oder Vorabversion vX.Y.Z-beta.1 -> Version pruefen, testen, App und DMG bauen, GitHub-Release mit Pruefsummen und SBOM.
 on:
   push:
     tags:
@@ -19,12 +19,15 @@ jobs:
     name: App und DMG bauen
     runs-on: macos-latest
     timeout-minutes: 30
+    outputs:
+      kind: ${{ steps.tag.outputs.kind }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Tag passt zur App-Version
+        id: tag
         run: |
-          v="$(plutil -extract CFBundleShortVersionString raw App/Info.plist)"
-          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME passt nicht zu Version $v"; exit 1; }
+          kind="$(bash scripts/check-release-tag.sh "$GITHUB_REF_NAME" "$(plutil -extract CFBundleShortVersionString raw App/Info.plist)")"
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
       - name: Tests
         run: swift test
       - name: App-Paket und DMG bauen
@@ -36,7 +39,7 @@ jobs:
           mkdir -p dist
           cp build/fox_mymac.dmg "dist/fox_mymac-${GITHUB_REF_NAME#v}-arm64.dmg"
           cd dist && shasum -a 256 ./*.dmg | sed 's# \./# #' > SHA256SUMS && shasum -a 256 -c SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-dmg
           path: dist/
@@ -50,7 +53,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-dmg
@@ -58,12 +61,16 @@ jobs:
       - name: Release mit DMG, Pruefsummen und SBOM
         env:
           GH_TOKEN: ${{ github.token }}
+          KIND: ${{ needs.build.outputs.kind }}
         run: |
-          v="${GITHUB_REF_NAME#v}"
+          section="${GITHUB_REF_NAME#v}"
+          flags=()
+          # Vorabversionen: Aenderungen stehen noch unter [Unreleased].
+          if [ "$KIND" = prerelease ]; then section="Unreleased"; flags=(--prerelease); fi
           gh api "repos/${GITHUB_REPOSITORY}/dependency-graph/sbom" --jq .sbom > dist/sbom.spdx.json
           test -s dist/sbom.spdx.json
           {
-            awk -v v="$v" 'index($0, "## [" v "]") == 1 {an = 1; next} an && /^## \[/ {exit} an' CHANGELOG.md
+            awk -v v="$section" 'index($0, "## [" v "]") == 1 {an = 1; next} an && /^## \[/ {exit} an' CHANGELOG.md
             echo
             echo "## Installation"
             echo
@@ -72,8 +79,8 @@ jobs:
             echo "Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“."
           } > notes.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md
+            gh release edit "$GITHUB_REF_NAME" --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md "${flags[@]}"
           else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md "${flags[@]}"
           fi
           gh release upload "$GITHUB_REF_NAME" --clobber dist/*

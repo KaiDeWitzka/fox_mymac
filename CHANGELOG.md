@@ -16,6 +16,7 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 - Protokoll im Hilfe-Menü: zeigt, welche Prüfungen liefen und was schiefging. Es bleibt auf dem Mac
   (`~/Library/Logs/fox_mymac`, höchstens 1 MB, 14 Tage); Namen, Pfade und Kennungen werden vor dem
   Schreiben geschwärzt. Nach einem Fehler führt ein Knopf direkt dorthin.
+- Der Release-Workflow baut auch Vorabversionen (`vX.Y.Z-beta.1`) und kennzeichnet sie als solche.
 
 ### Geändert
 
