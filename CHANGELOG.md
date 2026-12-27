@@ -7,6 +7,9 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Sicherheit
 
+- `SECURITY.md` beschreibt, wie Schwachstellen vertraulich gemeldet werden.
+- GitHub Actions in der CI sind auf Commit-SHAs gepinnt statt auf bewegliche Tags.
+- Testdaten enthalten nur noch Platzhalter für Seriennummer und fremde Konten.
 - Aufräumen (W7) bietet Dockers Datenordner nicht mehr an. Darin liegt die virtuelle Platte mit
   allen Images, Containern und Volumes; verschoben wäre Docker leer oder beschädigt.
 - Aufräumen bietet `~/.cache` nicht mehr als Ganzes an, nur noch bekannte Werkzeug-Caches

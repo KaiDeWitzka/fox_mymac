@@ -95,7 +95,7 @@ final class FullScanParsingTests: XCTestCase {
 
     /// Ein Konto, dessen Name mit dem eigenen beginnt, ist trotzdem ein anderes Konto.
     func testAggregateOtherUsersPrefixNameIsForeign() {
-        let entries = [DuEntry(kb: 50, path: "/System/Volumes/Data/Users/kaiadmin/Desktop")]
+        let entries = [DuEntry(kb: 50, path: "/System/Volumes/Data/Users/kaitest/Desktop")]
         let result = FullScanParsing.aggregateOtherUsers(entries, ownHome: "/System/Volumes/Data/Users/kai")
         XCTAssertFalse(result.contains { $0.path.contains("Desktop") })
         XCTAssertEqual(result.first?.kb, 50)
