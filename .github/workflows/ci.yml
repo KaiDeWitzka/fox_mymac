@@ -45,3 +45,14 @@ jobs:
           path: build/fox_mymac.zip
           if-no-files-found: error
           retention-days: 14
+      - name: App-Icon pruefen
+        run: iconutil -c iconset App/AppIcon.icns -o build/AppIcon.iconset
+      - name: DMG bauen
+        run: bash scripts/build-dmg.sh
+      - name: DMG hochladen
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fox_mymac-dmg-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/fox_mymac.dmg
+          if-no-files-found: error
+          retention-days: 14

@@ -1,5 +1,7 @@
 # fox_mymac
 
+<img src="App/AppIcon.svg" alt="Logo von fox_mymac: Mac-Display mit Fuchsohren und Fuchsgesicht" width="128">
+
 macOS-Tool (SwiftUI), das Systemzustände anzeigt und behebbare Alltagsprobleme löst.
 
 ## MVP-Use-Cases
@@ -28,6 +30,8 @@ oder in Xcode öffnen (`Package.swift` als Projekt).
 ```bash
 bash scripts/build-app.sh
 # -> build/fox_mymac.app
+bash scripts/build-dmg.sh
+# -> build/fox_mymac.dmg
 ```
 
 Das App-Paket hat eine eigene Bundle-ID (`dev.fox.foxmymac`) und `Info.plist` –
@@ -45,13 +49,13 @@ fox_mymac ist **kostenlos und Open Source** (MIT-Lizenz, siehe `LICENSE`). Der k
 [GitHub](https://github.com/KaiDeWitzka/fox_mymac) – jede Zeile, die auf deinem Mac läuft,
 kannst du dort nachlesen und mit `swift build` selbst bauen.
 
-Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es als ZIP ab
+Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es als DMG und ZIP ab
 (14 Tage aufbewahrt):
 
 1. Unter **Actions** den letzten grünen Lauf „CI“ öffnen (für `main` oder den gewünschten PR).
-2. Unten bei **Artifacts** `fox_mymac-app-<commit>` herunterladen (GitHub-Anmeldung nötig) und
-   entpacken; darin liegt `fox_mymac.zip`, ebenfalls entpacken.
-3. `fox_mymac.app` z. B. nach „Programme“ ziehen und einmal öffnen. macOS blockiert den Start,
+2. Unten bei **Artifacts** `fox_mymac-dmg-<commit>` herunterladen (GitHub-Anmeldung nötig),
+   entpacken und `fox_mymac.dmg` öffnen.
+3. `fox_mymac.app` im Fenster auf „Applications“ ziehen und die App einmal öffnen. macOS blockiert den Start,
    weil die App nicht von Apple notarisiert ist.
 4. **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“** klicken und bestätigen
    – oder alternativ im Finder **Rechtsklick auf die App → „Öffnen“** und bestätigen.

@@ -12,9 +12,10 @@ plutil -lint App/Info.plist
 
 APP="build/fox_mymac.app"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp ".build/release/fox_mymac" "$APP/Contents/MacOS/fox_mymac"
 cp "App/Info.plist" "$APP/Contents/Info.plist"
+cp "App/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # Ad-hoc-Signatur fuer das ganze Paket. Ohne sie ist Info.plist nicht versiegelt, und macOS meldet
 # eine heruntergeladene Kopie als "beschaedigt" (nicht freigebbar). Mit ihr laesst sich die App
