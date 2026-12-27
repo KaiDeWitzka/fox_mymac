@@ -14,21 +14,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct FoxMymacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var undo = UndoService()
+    @State private var help = HelpNavigator()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .frame(minWidth: 900, minHeight: 600)
                 .environment(undo)
+                .environment(help)
         }
         .commands {
-            CommandMenu("Bearbeiten") {
+            // Eigener Name: „Bearbeiten“ gibt es in der deutschen App schon als Standardmenü.
+            CommandMenu("Papierkorb") {
                 Button("Widerrufen: Papierkorb") {
                     undo.undoLast()
                 }
                 .keyboardShortcut("z")
                 .disabled(!undo.canUndo)
             }
+            CommandGroup(replacing: .help) {
+                HelpMenuButton(navigator: help)
+            }
         }
+
+        Window("fox_mymac-Hilfe", id: HelpNavigator.windowID) {
+            HelpView(navigator: help)
+                .frame(minWidth: 700, minHeight: 480)
+        }
+        .defaultSize(width: 820, height: 600)
     }
 }

@@ -25,6 +25,13 @@ swift test
 
 oder in Xcode öffnen (`Package.swift` als Projekt).
 
+## Sprachen und Hilfe
+
+Die Oberfläche gibt es auf Deutsch und Englisch, sie folgt der Systemsprache. Texte liegen in
+`App/<sprache>.lproj/Localizable.strings` (Schlüssel ist der deutsche Text im Code), die Hilfe in
+`Help.json` daneben. `python3 scripts/check-localization.py` prüft, ob beide Sprachen vollständig
+sind. Bei `swift run` fehlen beide, dort ist die App deutsch und ohne Hilfe.
+
 ## App-Paket
 
 ```bash

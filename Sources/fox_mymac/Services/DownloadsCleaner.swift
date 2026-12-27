@@ -21,7 +21,7 @@ final class DownloadsCleaner {
     func scan() async {
         guard !isScanning else { return }
         isScanning = true
-        statusMessage = "Suche alte Downloads …"
+        statusMessage = String(localized: "Suche alte Downloads …")
         defer { isScanning = false }
 
         let root = downloadsURL
@@ -30,7 +30,7 @@ final class DownloadsCleaner {
             Self.collectOldFiles(in: root, cutoff: cutoff)
         }.value
         entries = found.sorted { $0.sizeBytes > $1.sizeBytes }
-        statusMessage = "\(entries.count) Dateien älter als \(minAgeDays) Tage im Downloads-Ordner."
+        statusMessage = String(localized: "\(entries.count) Dateien älter als \(minAgeDays) Tage im Downloads-Ordner.")
     }
 
     nonisolated private static func collectOldFiles(in root: URL, cutoff: Date) -> [LogFileEntry] {

@@ -7,6 +7,25 @@ import Foundation
 
 public enum AIPrompt {
     /// Prompts sind Konstanten im Code. Benutzereingaben werden als Daten übergeben, nie als Anweisungen.
+    /// Die KI antwortet in der Sprache der App: `localizedExplain` und `localizedSummary`.
+    public static let explainInstructionEnglish = """
+        You are an assistant in the macOS app fox_mymac. Explain the following entry in plain words:
+        What is it, what is it typically for, what should one watch out for?
+        Answer in English, 4 sentences at most. End with the note: “Generated automatically, may be wrong.”
+        """
+    public static let summaryInstructionEnglish = """
+        Summarize the following storage suggestions in 2–3 sentences in English.
+        Name the biggest savings first. End with the note: “Generated automatically, may be wrong.”
+        """
+
+    public static func localizedExplain(language: String = AppLanguage.current) -> String {
+        language == "de" ? explainInstruction : explainInstructionEnglish
+    }
+
+    public static func localizedSummary(language: String = AppLanguage.current) -> String {
+        language == "de" ? summaryInstruction : summaryInstructionEnglish
+    }
+
     public static let explainInstruction = """
         Du bist ein Assistent in der macOS-App fox_mymac. Erkläre den folgenden Eintrag in einfachen Worten:
         Was ist das, wozu dient es typischerweise, worauf sollte man achten?
@@ -38,13 +57,13 @@ public enum LocalAI {
     /// Baut den Erklär-Kontext aus Metadaten (Titel, Größe, Datum, Label, Bundle-ID, Signatur) –
     /// niemals Dateiinhalte, niemals Pfade anderer Benutzerkonten.
     public static func explainContext(title: String, detail: String, sizeBytes: Int64?, date: Date?, label: String? = nil, bundleID: String? = nil, signature: String? = nil) -> String {
-        var lines = ["Eintrag: \(title)"]
-        if !detail.isEmpty { lines.append("Detail: \(detail)") }
-        if let size = sizeBytes { lines.append("Größe: \(ByteSize.text(size))") }
-        if let date { lines.append("Datum: \(date.formatted(date: .abbreviated, time: .omitted))") }
-        if let label { lines.append("Label: \(label)") }
-        if let bundleID { lines.append("Bundle-ID: \(bundleID)") }
-        if let signature { lines.append("Signatur: \(signature)") }
+        var lines = [String(localized: "Eintrag: \(title)")]
+        if !detail.isEmpty { lines.append(String(localized: "Detail: \(detail)")) }
+        if let size = sizeBytes { lines.append(String(localized: "Größe: \(ByteSize.text(size))")) }
+        if let date { lines.append(String(localized: "Datum: \(date.formatted(date: .abbreviated, time: .omitted))")) }
+        if let label { lines.append(String(localized: "Label: \(label)")) }
+        if let bundleID { lines.append(String(localized: "Bundle-ID: \(bundleID)")) }
+        if let signature { lines.append(String(localized: "Signatur: \(signature)")) }
         return lines.joined(separator: "\n")
     }
 

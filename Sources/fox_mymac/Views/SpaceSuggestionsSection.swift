@@ -24,7 +24,7 @@ struct SpaceSuggestionsSection: View {
             if analysis.isAnalyzing && analysis.suggestions.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(0..<3, id: \.self) { _ in
-                        Text("Placeholder").redacted(reason: .placeholder)
+                        Text(verbatim: "Platzhalter").redacted(reason: .placeholder)
                     }
                 }
             }

@@ -21,14 +21,14 @@ final class DiskScanner {
         defer { isScanning = false }
 
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        statusMessage = "Scanne Home-Verzeichnis …"
+        statusMessage = String(localized: "Scanne Home-Verzeichnis …")
         let result = await Task.detached {
             Self.compute(home: home, cacheRoot: Self.cacheRoot(for: home))
         }.value
         topLevel = result.top.sorted { $0.sizeBytes > $1.sizeBytes }
         totalScannedBytes = result.total
         caches = result.caches.sorted { $0.sizeBytes > $1.sizeBytes }
-        statusMessage = "Fertig."
+        statusMessage = String(localized: "Fertig.")
     }
 
     nonisolated private static func cacheRoot(for home: URL) -> URL {

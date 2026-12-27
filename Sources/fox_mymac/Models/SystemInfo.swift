@@ -18,9 +18,9 @@ struct SystemInfo: Equatable {
 
     var cpuCoresText: String {
         if perfCores > 0 || effCores > 0 {
-            return "\(cpuCores) Kerne (\(perfCores) Leistung, \(effCores) Effizienz)"
+            return String(localized: "\(cpuCores) Kerne (\(perfCores) Leistung, \(effCores) Effizienz)")
         }
-        return "\(cpuCores) Kerne"
+        return String(localized: "\(cpuCores) Kerne")
     }
 
     var ramText: String {

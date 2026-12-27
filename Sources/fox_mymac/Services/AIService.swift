@@ -24,15 +24,15 @@ final class AIService {
             case .available:
                 available = true
             case .unavailable(let reason):
-                unavailableReason = "Apple Intelligence nicht verfügbar: \(reason)"
+                unavailableReason = String(localized: "Apple Intelligence nicht verfügbar: \(String(describing: reason))")
             @unknown default:
-                unavailableReason = "Verfügbarkeit unbekannt"
+                unavailableReason = String(localized: "Verfügbarkeit unbekannt")
             }
         } else {
-            unavailableReason = "Erfordert macOS 26 (Apple Intelligence)."
+            unavailableReason = String(localized: "Erfordert macOS 26 (Apple Intelligence).")
         }
         #else
-        unavailableReason = "FoundationModels auf diesem Ziel nicht verfügbar."
+        unavailableReason = String(localized: "FoundationModels auf diesem Ziel nicht verfügbar.")
         #endif
     }
 
@@ -42,9 +42,9 @@ final class AIService {
         guard #available(macOS 26, *), available else { return }
         isBusy = true
         defer { isBusy = false }
-        let session = LanguageModelSession(instructions: AIPrompt.explainInstruction)
+        let session = LanguageModelSession(instructions: AIPrompt.localizedExplain())
         let context = LocalAI.explainContext(title: title, detail: detail, sizeBytes: sizeBytes, date: nil)
-        lastAnswer = (try? await session.respond(to: context))?.content ?? "Keine Antwort möglich."
+        lastAnswer = (try? await session.respond(to: context))?.content ?? String(localized: "Keine Antwort möglich.")
         #endif
     }
 
@@ -54,9 +54,9 @@ final class AIService {
         guard #available(macOS 26, *), available, !suggestions.isEmpty else { return }
         isBusy = true
         defer { isBusy = false }
-        let session = LanguageModelSession(instructions: AIPrompt.summaryInstruction)
+        let session = LanguageModelSession(instructions: AIPrompt.localizedSummary())
         let data = suggestions.map { "\($0.title): \(ByteSize.text($0.estimatedBytes)) – \($0.reason)" }.joined(separator: "\n")
-        lastAnswer = (try? await session.respond(to: data))?.content ?? "Keine Antwort möglich."
+        lastAnswer = (try? await session.respond(to: data))?.content ?? String(localized: "Keine Antwort möglich.")
         #endif
     }
 }

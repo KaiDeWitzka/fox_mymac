@@ -27,7 +27,7 @@ struct DashboardView: View {
         built += spaceAnalysis.suggestions.map {
             Finding(id: "a36-\($0.id)", severity: .canGo, title: $0.title,
                     detail: "\(ByteCountFormatter.string(fromByteCount: $0.estimatedBytes, countStyle: .file)) – \($0.reason)",
-                    targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: "Speicher-Analyse")
+                    targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: String(localized: "Speicher-Analyse"))
         }
         return built
     }
@@ -39,7 +39,7 @@ struct DashboardView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Übersicht")
                             .font(.largeTitle.bold())
-                        Text(lastChecked.map { "Zuletzt geprüft: \($0.formatted(date: .abbreviated, time: .shortened))" } ?? "Noch nicht geprüft")
+                        Text(lastChecked.map { String(localized: "Zuletzt geprüft: \($0.formatted(date: .abbreviated, time: .shortened))") } ?? String(localized: "Noch nicht geprüft"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -63,8 +63,8 @@ struct DashboardView: View {
                     Text("Noch keine Befunde – „Alles prüfen“ klicken.").foregroundStyle(.secondary)
                 }
 
-                findingGroup("Braucht dich", groups.needsYou, symbol: "exclamationmark.triangle", color: FoxTheme.warn(scheme))
-                findingGroup("Kann weg", groups.canGo, symbol: "trash", color: .secondary)
+                findingGroup(String(localized: "Braucht dich"), groups.needsYou, symbol: "exclamationmark.triangle", color: FoxTheme.warn(scheme))
+                findingGroup(String(localized: "Kann weg"), groups.canGo, symbol: "trash", color: .secondary)
                 if !groups.ok.isEmpty {
                     DisclosureGroup("In Ordnung (\(groups.ok.count))") {
                         ForEach(groups.ok) { finding in
@@ -175,11 +175,11 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Zustand").font(.headline)
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 8) {
-                stateRow("Speicher", systemInfo.info.volumeTotal > 0 ? "\(systemInfo.info.volumeFreeText) frei von \(systemInfo.info.volumeTotalText)" : "noch nicht geprüft", section: "storage", ok: true)
-                stateRow("Sicherheit", "\(security.items.filter { $0.level != .ok }.count) Warnung(en)", section: "security", ok: security.items.allSatisfy { $0.level == .ok })
-                stateRow("Ruhezustand", sleep.blockers.isEmpty ? "keine Blocker" : "\(sleep.blockers.count) Blocker", section: "maintenance", ok: sleep.blockers.isEmpty)
-                stateRow("Backup", "noch nicht geprüft", section: nil, ok: false)
-                stateRow("Akku", "noch nicht geprüft", section: nil, ok: false)
+                stateRow(String(localized: "Speicher"), systemInfo.info.volumeTotal > 0 ? String(localized: "\(systemInfo.info.volumeFreeText) frei von \(systemInfo.info.volumeTotalText)") : String(localized: "noch nicht geprüft"), section: "storage", ok: true)
+                stateRow(String(localized: "Sicherheit"), String(localized: "\(security.items.filter { $0.level != .ok }.count) Warnung(en)"), section: "security", ok: security.items.allSatisfy { $0.level == .ok })
+                stateRow(String(localized: "Ruhezustand"), sleep.blockers.isEmpty ? String(localized: "keine Blocker") : String(localized: "\(sleep.blockers.count) Blocker"), section: "maintenance", ok: sleep.blockers.isEmpty)
+                stateRow(String(localized: "Backup"), String(localized: "noch nicht geprüft"), section: nil, ok: false)
+                stateRow(String(localized: "Akku"), String(localized: "noch nicht geprüft"), section: nil, ok: false)
             }
         }
     }

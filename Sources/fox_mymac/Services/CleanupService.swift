@@ -38,7 +38,7 @@ final class CleanupService {
     func scan() async {
         guard let category = selectedCategory, !isScanning else { return }
         isScanning = true
-        statusMessage = "Scanne \(category.title) …"
+        statusMessage = String(localized: "Scanne \(category.title) …")
         defer { isScanning = false }
 
         let roots = category.roots
@@ -50,8 +50,8 @@ final class CleanupService {
         entries = found.sorted { $0.sizeBytes > $1.sizeBytes }
         let missing = category.roots.filter { !FileManager.default.fileExists(atPath: $0) }
         statusMessage = found.isEmpty
-            ? (missing.isEmpty ? "Nichts gefunden." : "Nicht installiert/gefunden: \(missing.count) Ordner – übersprungen.")
-            : "\(found.count) Einträge, \(ByteCountFormatter.string(fromByteCount: found.reduce(0) { $0 + $1.sizeBytes }, countStyle: .file)) gesamt."
+            ? (missing.isEmpty ? String(localized: "Nichts gefunden.") : String(localized: "Nicht installiert/gefunden: \(missing.count) Ordner – übersprungen."))
+            : String(localized: "\(found.count) Einträge, \(ByteCountFormatter.string(fromByteCount: found.reduce(0) { $0 + $1.sizeBytes }, countStyle: .file)) gesamt.")
     }
 
     nonisolated private static func collect(roots: [URL]) -> [LogFileEntry] {
@@ -76,7 +76,7 @@ final class CleanupService {
     @discardableResult
     func deleteSelected() -> DeletionOutcome {
         guard let category = selectedCategory else {
-            statusMessage = "Keine Kategorie ausgewählt."
+            statusMessage = String(localized: "Keine Kategorie ausgewählt.")
             return DeletionOutcome()
         }
         let roots = category.roots.map { URL(fileURLWithPath: $0) }

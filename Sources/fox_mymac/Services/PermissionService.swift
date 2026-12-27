@@ -21,13 +21,13 @@ final class PermissionService {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        statusMessage = "Berechtigungen werden geprüft …"
+        statusMessage = String(localized: "Berechtigungen werden geprüft …")
 
         let result = await Task.detached {
             Self.checkPermissions()
         }.value
         items = result
-        statusMessage = "Berechtigungsprüfung abgeschlossen."
+        statusMessage = String(localized: "Berechtigungsprüfung abgeschlossen.")
     }
 
     nonisolated private static func checkPermissions() -> [PermissionItem] {
@@ -40,14 +40,14 @@ final class PermissionService {
         let automationOK = PermissionParsing.automationGranted(fromOsascriptOutput: automation.output, exitStatus: automation.exitStatus)
 
         return [
-            PermissionItem(title: "Vollzugriff Festplatte", granted: fda,
-                           detail: fda ? "erteilt" : "nicht erteilt – z. B. für Backups nötig",
+            PermissionItem(title: String(localized: "Vollzugriff Festplatte"), granted: fda,
+                           detail: fda ? String(localized: "erteilt") : String(localized: "nicht erteilt – z. B. für Backups nötig"),
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles"),
-            PermissionItem(title: "Downloads-Ordner", granted: downloads,
-                           detail: downloads ? "lesbar" : "nicht lesbar",
+            PermissionItem(title: String(localized: "Downloads-Ordner"), granted: downloads,
+                           detail: downloads ? String(localized: "lesbar") : String(localized: "nicht lesbar"),
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_DownloadsFolder"),
-            PermissionItem(title: "Automation (System Events)", granted: automationOK,
-                           detail: automationOK ? "erteilt – nötig für Login-Items" : "nicht erteilt – Login-Items funktionieren sonst nicht",
+            PermissionItem(title: String(localized: "Automation (System Events)"), granted: automationOK,
+                           detail: automationOK ? String(localized: "erteilt – nötig für Login-Items") : String(localized: "nicht erteilt – Login-Items funktionieren sonst nicht"),
                            settingsURL: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Automation")
         ]
     }

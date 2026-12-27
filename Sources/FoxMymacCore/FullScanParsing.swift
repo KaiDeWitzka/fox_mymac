@@ -107,12 +107,12 @@ public enum FullScanParsing {
         }
         let sums = foreign.map { home, list -> DuEntry in
             if let own = list.first(where: { $0.path == home }) {
-                return DuEntry(kb: own.kb, path: home + " (Summe, anderes Benutzerkonto)")
+                return DuEntry(kb: own.kb, path: home + String(localized: " (Summe, anderes Benutzerkonto)"))
             }
             let topmost = list.filter { candidate in
                 !list.contains { other in other.path != candidate.path && candidate.path.hasPrefix(other.path + "/") }
             }
-            return DuEntry(kb: topmost.reduce(0) { $0 + $1.kb }, path: home + " (Summe, anderes Benutzerkonto)")
+            return DuEntry(kb: topmost.reduce(0) { $0 + $1.kb }, path: home + String(localized: " (Summe, anderes Benutzerkonto)"))
         }
         return rest + sums.sorted { $0.path < $1.path }
     }

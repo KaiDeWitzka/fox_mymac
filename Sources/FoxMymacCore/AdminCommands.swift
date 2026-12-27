@@ -44,7 +44,7 @@ public enum AdminCallResult: Equatable, Sendable {
         if exitStatus == 0 { return .success(output) }
         if errorOutput.contains("(-128)") { return .cancelledByUser }
         let message = errorOutput.trimmingCharacters(in: .whitespacesAndNewlines)
-        return .failed(message.isEmpty ? "Exit-Code \(exitStatus)" : message)
+        return .failed(message.isEmpty ? String(localized: "Exit-Code \(exitStatus)") : message)
     }
 }
 

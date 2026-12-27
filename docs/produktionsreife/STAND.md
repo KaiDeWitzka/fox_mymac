@@ -15,7 +15,8 @@
 - **W13 (laufend, Branch `vibe/w13-a36-dd12cc`) – A36 Speicher-Analyse:** SpaceAnalysis/SpaceSuggestion in FoxMymacCore (Regeltabelle mit Schwellen, feste Ausschluesse, plan() mit/ohne GB-Ziel) mit 9 Tests; SpaceAnalysisService misst nur lesend (Kataloge, Downloads, Papierkorb, grosse alte Dateien, Logs, tmutil); Vorschlaege in Uebersicht + Speicher, als Kann-weg-Befunde in der Uebersicht; genau eine Aktion je Vorschlag.
 - **W14 (laufend, Branch `vibe/w14-a37-dd12cc`) – A37 Komplett-Scan:** du als feste Konstante in AdminCommands (osascript admin, argv-only bei externen Volumes), FullScanParsing (du-Parser, Baum Tiefe 3, andere Benutzer als Summe, isAllowedVolume) mit 5 Tests; FDA-Vorpruefung (C9), externe Laufwerke nur bei ausdruecklicher Wahl; Ergebnis nur im Speicher, nie loeschen.
 - **W15 (laufend, Branch `vibe/w15-g38-dd12cc`) – G38 lokale KI:** nur SystemLanguageModel.default on-device (kein PCC, keine Netzanfragen), Weiche macOS 26 / canImport(FoundationModels); Kontext nur Metadaten (LocalAI in FoxMymacCore: explainContext, stripForeignUserPaths, nur lesende Tools) mit 4 Tests; AIService mit Verfuegbarkeits-Check; Erklaeren/Zusammenfassen in Uebersicht+Speicher.
-- **Release v1.0.0 (vorbereitet):** App-Icon, DMG (`scripts/build-dmg.sh`), `release.yml`. Kai merged und setzt danach den Tag `v1.0.0`; der Workflow veröffentlicht DMG, `SHA256SUMS` und SBOM.
+- **Release v1.0.0 (2026-12-27):** veröffentlicht mit DMG, `SHA256SUMS` und SBOM.
+- **Nach v1.0.0 (Auftrag Kai, 2026-12-27):** Komplett-Scan repariert (PR #3); Englisch und Hilfe (eigener PR).
 - **Fortsetzungsschritte:** W10-PR mergen, CI watch; lokaler Nachtest je Welle durch Kai; danach Diagnose (D25–D29), dann Admin & C9.
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen

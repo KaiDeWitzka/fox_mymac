@@ -19,8 +19,8 @@ final class UndoService {
             banner = outcome.summary
         } else {
             banner = outcome.deleted.count == 1
-                ? "1 Objekt in den Papierkorb gelegt."
-                : "\(outcome.deleted.count) Objekte in den Papierkorb gelegt."
+                ? String(localized: "1 Objekt in den Papierkorb gelegt.")
+                : String(localized: "\(outcome.deleted.count) Objekte in den Papierkorb gelegt.")
         }
     }
 
@@ -33,9 +33,9 @@ final class UndoService {
             case .success:
                 restored += 1
             case .failure(.destinationOccupied):
-                problems.append(URL(fileURLWithPath: item.originalPath).lastPathComponent + " (Ziel bereits belegt)")
+                problems.append(URL(fileURLWithPath: item.originalPath).lastPathComponent + String(localized: " (Ziel bereits belegt)"))
             case .failure(.notInTrash):
-                problems.append(URL(fileURLWithPath: item.originalPath).lastPathComponent + " (nicht mehr im Papierkorb)")
+                problems.append(URL(fileURLWithPath: item.originalPath).lastPathComponent + String(localized: " (nicht mehr im Papierkorb)"))
             case .failure(.moveFailed(let reason)):
                 problems.append(URL(fileURLWithPath: item.originalPath).lastPathComponent + " (\(reason))")
             }
@@ -43,11 +43,11 @@ final class UndoService {
         lastDeleted = []
         canUndo = false
         if restored > 0 && problems.isEmpty {
-            banner = restored == 1 ? "1 Objekt wiederhergestellt." : "\(restored) Objekte wiederhergestellt."
+            banner = restored == 1 ? String(localized: "1 Objekt wiederhergestellt.") : String(localized: "\(restored) Objekte wiederhergestellt.")
         } else if restored > 0 {
-            banner = "\(restored) wiederhergestellt, \(problems.count) nicht: \(problems.joined(separator: ", "))"
+            banner = String(localized: "\(restored) wiederhergestellt, \(problems.count) nicht: \(problems.joined(separator: ", "))")
         } else {
-            banner = "Wiederherstellen nicht möglich: \(problems.joined(separator: ", "))"
+            banner = String(localized: "Wiederherstellen nicht möglich: \(problems.joined(separator: ", "))")
         }
     }
 

@@ -98,54 +98,54 @@ public enum SpaceAnalysis {
         var result: [SpaceSuggestion] = []
 
         if input.xcodeBytes > gb {
-            result.append(SpaceSuggestion(id: "a36-xcode", title: "Xcode-Abfälle (DerivedData, DeviceSupport)",
-                reason: "Alte Build-Daten, gefahrlos weg", estimatedBytes: input.xcodeBytes,
-                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+            result.append(SpaceSuggestion(id: "a36-xcode", title: String(localized: "Xcode-Abfälle (DerivedData, DeviceSupport)"),
+                reason: String(localized: "Alte Build-Daten, gefahrlos weg"), estimatedBytes: input.xcodeBytes,
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen")))
         }
         if input.archiveBytes > gb {
-            result.append(SpaceSuggestion(id: "a36-archives", title: "Xcode-Archives",
-                reason: "können Release-Builds enthalten – einzeln prüfen", estimatedBytes: input.archiveBytes,
-                targetSection: "cleanup", actionTitle: "Aufräumen öffnen (mit Warnung)"))
+            result.append(SpaceSuggestion(id: "a36-archives", title: String(localized: "Xcode-Archives"),
+                reason: String(localized: "können Release-Builds enthalten – einzeln prüfen"), estimatedBytes: input.archiveBytes,
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen (mit Warnung)")))
         }
         if input.cacheBytes > 500 * mb {
-            result.append(SpaceSuggestion(id: "a36-caches", title: "Paketmanager- und Programm-Caches",
-                reason: "werden bei Bedarf neu aufgebaut", estimatedBytes: input.cacheBytes,
-                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+            result.append(SpaceSuggestion(id: "a36-caches", title: String(localized: "Paketmanager- und Programm-Caches"),
+                reason: String(localized: "werden bei Bedarf neu aufgebaut"), estimatedBytes: input.cacheBytes,
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen")))
         }
         if input.oldestBackupAgeDays > 180 {
-            result.append(SpaceSuggestion(id: "a36-backups", title: "iPhone-/iPad-Backups (älter als 180 Tage)",
-                reason: "ältestes Backup: \(input.oldestBackupAgeDays) Tage", estimatedBytes: input.backupBytes,
-                targetSection: "cleanup", actionTitle: "Aufräumen öffnen"))
+            result.append(SpaceSuggestion(id: "a36-backups", title: String(localized: "iPhone-/iPad-Backups (älter als 180 Tage)"),
+                reason: String(localized: "ältestes Backup: \(input.oldestBackupAgeDays) Tage"), estimatedBytes: input.backupBytes,
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen")))
         }
         if input.oldDownloadsBytes > 500 * mb {
-            result.append(SpaceSuggestion(id: "a36-downloads", title: "Alte Downloads (älter als 90 Tage)",
-                reason: "Downloads-Ordner entrümpeln", estimatedBytes: input.oldDownloadsBytes,
-                targetSection: "downloads", actionTitle: "Downloads öffnen"))
+            result.append(SpaceSuggestion(id: "a36-downloads", title: String(localized: "Alte Downloads (älter als 90 Tage)"),
+                reason: String(localized: "Downloads-Ordner entrümpeln"), estimatedBytes: input.oldDownloadsBytes,
+                targetSection: "downloads", actionTitle: String(localized: "Downloads öffnen")))
         }
         if input.installerBytes > 0 {
-            result.append(SpaceSuggestion(id: "a36-installer", title: "Installer bereits installierter Apps",
-                reason: ".dmg/.pkg in Downloads, App liegt in /Applications", estimatedBytes: input.installerBytes,
-                targetSection: "downloads", actionTitle: "Downloads öffnen"))
+            result.append(SpaceSuggestion(id: "a36-installer", title: String(localized: "Installer bereits installierter Apps"),
+                reason: String(localized: ".dmg/.pkg in Downloads, App liegt in /Applications"), estimatedBytes: input.installerBytes,
+                targetSection: "downloads", actionTitle: String(localized: "Downloads öffnen")))
         }
         if input.bigOldFilesBytes > gb {
-            result.append(SpaceSuggestion(id: "a36-bigold", title: "Große, lange nicht geöffnete Dateien",
-                reason: "> 1 GB und letzter Zugriff vor über 365 Tagen", estimatedBytes: input.bigOldFilesBytes,
-                targetSection: nil, actionTitle: "Im Finder zeigen", finderPath: NSHomeDirectory()))
+            result.append(SpaceSuggestion(id: "a36-bigold", title: String(localized: "Große, lange nicht geöffnete Dateien"),
+                reason: String(localized: "> 1 GB und letzter Zugriff vor über 365 Tagen"), estimatedBytes: input.bigOldFilesBytes,
+                targetSection: nil, actionTitle: String(localized: "Im Finder zeigen"), finderPath: NSHomeDirectory()))
         }
         if input.trashBytes > gb {
-            result.append(SpaceSuggestion(id: "a36-trash", title: "Papierkorb",
-                reason: "wird nie von fox_mymac geleert – im Finder leeren", estimatedBytes: input.trashBytes,
-                targetSection: nil, actionTitle: "Im Finder zeigen", finderPath: NSHomeDirectory() + "/.Trash"))
+            result.append(SpaceSuggestion(id: "a36-trash", title: String(localized: "Papierkorb"),
+                reason: String(localized: "wird nie von fox_mymac geleert – im Finder leeren"), estimatedBytes: input.trashBytes,
+                targetSection: nil, actionTitle: String(localized: "Im Finder zeigen"), finderPath: NSHomeDirectory() + "/.Trash"))
         }
         if input.logsBytes > 200 * mb {
-            result.append(SpaceSuggestion(id: "a36-logs", title: "Alte Log-Dateien",
-                reason: "> 200 MB alte Logs", estimatedBytes: input.logsBytes,
-                targetSection: "logs", actionTitle: "Log-Dateien öffnen"))
+            result.append(SpaceSuggestion(id: "a36-logs", title: String(localized: "Alte Log-Dateien"),
+                reason: String(localized: "> 200 MB alte Logs"), estimatedBytes: input.logsBytes,
+                targetSection: "logs", actionTitle: String(localized: "Log-Dateien öffnen")))
         }
         if input.localSnapshotsCount >= 1 {
-            result.append(SpaceSuggestion(id: "a36-tm", title: "Lokale Time-Machine-Schnappschüsse",
-                reason: "\(input.localSnapshotsCount) lokale Snapshots – nur Hinweis, kein Löschen in dieser Welle",
-                estimatedBytes: 0, targetSection: nil, actionTitle: "Nur Hinweis"))
+            result.append(SpaceSuggestion(id: "a36-tm", title: String(localized: "Lokale Time-Machine-Schnappschüsse"),
+                reason: String(localized: "\(input.localSnapshotsCount) lokale Snapshots – nur ein Hinweis, macOS räumt sie selbst auf"),
+                estimatedBytes: 0, targetSection: nil, actionTitle: String(localized: "Nur Hinweis")))
         }
         for index in result.indices {
             result[index].items = (input.items[result[index].id] ?? []).sorted { $0.bytes > $1.bytes }

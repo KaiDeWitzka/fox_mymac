@@ -16,6 +16,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp ".build/release/fox_mymac" "$APP/Contents/MacOS/fox_mymac"
 cp "App/Info.plist" "$APP/Contents/Info.plist"
 cp "App/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+# Texte und Hilfe je Sprache; ohne sie zeigt die App nur die deutschen Texte aus dem Code.
+cp -R App/de.lproj App/en.lproj "$APP/Contents/Resources/"
+plutil -lint App/*.lproj/*.strings
 
 # Ad-hoc-Signatur fuer das ganze Paket. Ohne sie ist Info.plist nicht versiegelt, und macOS meldet
 # eine heruntergeladene Kopie als "beschaedigt" (nicht freigebbar). Mit ihr laesst sich die App

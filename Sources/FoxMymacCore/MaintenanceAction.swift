@@ -8,21 +8,21 @@ public enum MaintenanceAction: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .finderDock: "Finder, Dock und Menüleiste neu starten"
-        case .quickLook: "QuickLook-Cache zurücksetzen"
-        case .launchServices: "LaunchServices neu aufbauen"
-        case .flushDNS: "DNS-Cache leeren"
-        case .reindexSpotlight: "Spotlight neu indizieren"
+        case .finderDock: String(localized: "Finder, Dock und Menüleiste neu starten")
+        case .quickLook: String(localized: "QuickLook-Cache zurücksetzen")
+        case .launchServices: String(localized: "LaunchServices neu aufbauen")
+        case .flushDNS: String(localized: "DNS-Cache leeren")
+        case .reindexSpotlight: String(localized: "Spotlight neu indizieren")
         }
     }
 
     public var detail: String {
         switch self {
-        case .finderDock: "Hilft, wenn Symbole oder Fenster hängen."
-        case .quickLook: "Hilft bei falschen oder fehlenden Vorschaubildern."
-        case .launchServices: "Hilft bei doppelten Einträgen unter „Öffnen mit“."
-        case .flushDNS: "Hilft, wenn Webseiten nach einer Änderung nicht gefunden werden."
-        case .reindexSpotlight: "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac."
+        case .finderDock: String(localized: "Hilft, wenn Symbole oder Fenster hängen.")
+        case .quickLook: String(localized: "Hilft bei falschen oder fehlenden Vorschaubildern.")
+        case .launchServices: String(localized: "Hilft bei doppelten Einträgen unter „Öffnen mit“.")
+        case .flushDNS: String(localized: "Hilft, wenn Webseiten nach einer Änderung nicht gefunden werden.")
+        case .reindexSpotlight: String(localized: "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac.")
         }
     }
 

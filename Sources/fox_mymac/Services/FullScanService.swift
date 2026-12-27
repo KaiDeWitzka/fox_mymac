@@ -44,7 +44,7 @@ final class FullScanService {
             Self.runScan(command: AdminCommands.osascriptAdmin(command: AdminCommands.fullScanDataVolume), handle: handle)
         }).value
         if cancelled {
-            statusMessage = "Scan abgebrochen."
+            statusMessage = String(localized: "Scan abgebrochen.")
             return
         }
         let output: String
@@ -52,27 +52,27 @@ final class FullScanService {
         case .success(let text):
             output = text
         case .cancelledByUser:
-            statusMessage = "Scan abgebrochen: Kein Admin-Passwort eingegeben."
+            statusMessage = String(localized: "Scan abgebrochen: Kein Admin-Passwort eingegeben.")
             return
         case .failed(let reason):
-            statusMessage = "Scan fehlgeschlagen: \(reason)"
+            statusMessage = String(localized: "Scan fehlgeschlagen: \(reason)")
             return
         }
         let entries = FullScanParsing.parseDu(output)
         guard !entries.isEmpty else {
-            statusMessage = "Scan fehlgeschlagen: Es kamen keine Messwerte zurück."
+            statusMessage = String(localized: "Scan fehlgeschlagen: Es kamen keine Messwerte zurück.")
             return
         }
         let ownHome = "/System/Volumes/Data/Users/" + NSHomeDirectory().split(separator: "/").last.map(String.init)!
         let aggregated = FullScanParsing.aggregateOtherUsers(entries, ownHome: ownHome)
         tree = FullScanParsing.tree(from: aggregated, root: "/System/Volumes/Data", maxDepth: 3)
-        statusMessage = "Scan fertig: \(aggregated.count) Einträge."
+        statusMessage = String(localized: "Scan fertig: \(aggregated.count) Einträge.")
 
         if includeExternals {
             let mounted = availableVolumes
             for volume in selectedVolumes where FullScanParsing.isAllowedVolume(volume, mountedVolumes: mounted) {
                 if cancelled { break }
-                statusMessage = "Scanne \(volume) …"
+                statusMessage = String(localized: "Scanne \(volume) …")
                 let call = AdminCommands.osascriptDu(volumePath: volume)
                 let out = await Task.detached(operation: { Self.runScan(command: call, handle: handle) }).value
                 if !cancelled, case .success(let out) = out {
@@ -80,7 +80,7 @@ final class FullScanService {
                                            FullScanParsing.tree(from: FullScanParsing.parseDu(out), root: volume, maxDepth: 3)))
                 }
             }
-            statusMessage = cancelled ? "Scan abgebrochen." : "Scan fertig (inkl. externe Laufwerke)."
+            statusMessage = cancelled ? String(localized: "Scan abgebrochen.") : String(localized: "Scan fertig (inkl. externe Laufwerke).")
         }
     }
 
