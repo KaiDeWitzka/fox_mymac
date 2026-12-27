@@ -42,24 +42,23 @@ Datenschutz & Sicherheit → Automation → fox_mymac → System Events.
 Ohne Bundle-ID meldet macOS im Konsolen-Log NSCocoaErrorDomain Code=4097
 (linkd/AppIntents) und „missing main bundle identifier“.
 
-## Zum Ausprobieren herunterladen
+## Herunterladen
 
 fox_mymac ist **kostenlos und Open Source** (MIT-Lizenz, siehe `LICENSE`). Der komplette
 **Quellcode ist öffentlich einsehbar** auf
 [GitHub](https://github.com/KaiDeWitzka/fox_mymac) – jede Zeile, die auf deinem Mac läuft,
 kannst du dort nachlesen und mit `swift build` selbst bauen.
 
-Die CI baut bei jedem PR und jedem Merge auf `main` das App-Paket und legt es als DMG und ZIP ab
-(14 Tage aufbewahrt):
-
-1. Unter **Actions** den letzten grünen Lauf „CI“ öffnen (für `main` oder den gewünschten PR).
-2. Unten bei **Artifacts** `fox_mymac-dmg-<commit>` herunterladen (GitHub-Anmeldung nötig),
-   entpacken und `fox_mymac.dmg` öffnen.
-3. `fox_mymac.app` im Fenster auf „Applications“ ziehen und die App einmal öffnen. macOS blockiert den Start,
-   weil die App nicht von Apple notarisiert ist.
+1. Unter [Releases](https://github.com/KaiDeWitzka/fox_mymac/releases/latest) die Datei
+   `fox_mymac-<version>-arm64.dmg` herunterladen.
+2. DMG öffnen und `fox_mymac.app` im Fenster auf „Applications“ ziehen.
+3. Die App einmal öffnen. macOS blockiert den Start, weil sie nicht von Apple notarisiert ist.
 4. **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“** klicken und bestätigen
    – oder alternativ im Finder **Rechtsklick auf die App → „Öffnen“** und bestätigen.
    Danach startet die App normal.
+
+Zwischenstände: Die CI legt bei jedem PR und jedem Merge auf `main` ein DMG und ein ZIP als Artefakt ab
+(**Actions** → Lauf „CI“ → **Artifacts**, 14 Tage, GitHub-Anmeldung nötig).
 
 ### Warum die Warnung? (und was ein Developer-Account ändern würde)
 

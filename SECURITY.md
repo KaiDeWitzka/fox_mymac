@@ -2,7 +2,7 @@
 
 ## Unterstützte Versionen
 
-Sicherheitsupdates gibt es nur für den aktuellen Stand von `main`.
+Sicherheitsupdates gibt es nur für die neueste veröffentlichte Version.
 
 ## Schwachstelle melden
 
