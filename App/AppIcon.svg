@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="t">
+  <title id="t">fox_mymac – Display-Fuchs</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22304f"/><stop offset="1" stop-color="#0f1729"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="186" fill="url(#g)"/>
+  <path d="M262 214 L436 352 H588 L762 214 L790 400 V640 A44 44 0 0 1 746 684 H278 A44 44 0 0 1 234 640 V400 Z" fill="#F97316"/>
+  <path d="M298 286 L380 350 H288 Z M726 286 L644 350 H736 Z" fill="#111A2E"/>
+  <rect x="266" y="384" width="492" height="268" rx="30" fill="#111A2E"/>
+  <rect x="284" y="402" width="456" height="232" rx="16" fill="#F97316"/>
+  <path d="M284 486 L512 590 L740 486 V618 A16 16 0 0 1 724 634 H300 A16 16 0 0 1 284 618 Z" fill="#FFF4EC"/>
+  <circle cx="404" cy="468" r="28" fill="#111A2E"/><circle cx="620" cy="468" r="28" fill="#111A2E"/>
+  <path d="M466 569 H558 L512 622 Z" fill="#111A2E"/>
+  <path d="M462 684 H562 L578 764 H446 Z" fill="#C2410C"/>
+  <rect x="382" y="760" width="260" height="36" rx="18" fill="#F97316"/>
+</svg>

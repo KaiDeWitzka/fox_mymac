@@ -1,0 +1,79 @@
+---
+name: Release
+
+# Tag v*.*.* -> Version pruefen, testen, App und DMG bauen, GitHub-Release mit Pruefsummen und SBOM.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: App und DMG bauen
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Tag passt zur App-Version
+        run: |
+          v="$(plutil -extract CFBundleShortVersionString raw App/Info.plist)"
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME passt nicht zu Version $v"; exit 1; }
+      - name: Tests
+        run: swift test
+      - name: App-Paket und DMG bauen
+        run: |
+          bash scripts/build-app.sh
+          bash scripts/build-dmg.sh
+      - name: DMG benennen und Pruefsumme bilden
+        run: |
+          mkdir -p dist
+          cp build/fox_mymac.dmg "dist/fox_mymac-${GITHUB_REF_NAME#v}-arm64.dmg"
+          cd dist && shasum -a 256 ./*.dmg | sed 's# \./# #' > SHA256SUMS && shasum -a 256 -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-dmg
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: GitHub-Release erstellen
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-dmg
+          path: dist
+      - name: Release mit DMG, Pruefsummen und SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          gh api "repos/${GITHUB_REPOSITORY}/dependency-graph/sbom" --jq .sbom > dist/sbom.spdx.json
+          test -s dist/sbom.spdx.json
+          {
+            awk -v v="$v" 'index($0, "## [" v "]") == 1 {an = 1; next} an && /^## \[/ {exit} an' CHANGELOG.md
+            echo
+            echo "## Installation"
+            echo
+            echo "DMG öffnen und \`fox_mymac.app\` auf „Applications“ ziehen. Nur Apple Silicon, macOS 14 oder neuer."
+            echo "Die App ist nicht von Apple notarisiert, deshalb blockiert macOS den ersten Start:"
+            echo "Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“."
+          } > notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "fox_mymac $GITHUB_REF_NAME" --notes-file notes.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber dist/*

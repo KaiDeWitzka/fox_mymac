@@ -5,6 +5,17 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ## [Unreleased]
 
+## [1.0.0] – 2026-12-27
+
+Erste veröffentlichte Version.
+
+### Hinzugefügt
+
+- App-Icon: Mac-Display mit Fuchsohren (`App/AppIcon.svg`, `App/AppIcon.icns`).
+- `scripts/build-dmg.sh` baut ein DMG mit App und Verweis auf „Programme“; die CI legt es als
+  Artefakt ab.
+- Release-Workflow: Ein Tag `vX.Y.Z` baut das DMG und veröffentlicht es mit Prüfsumme und SBOM.
+
 ### Sicherheit
 
 - `SECURITY.md` beschreibt, wie Schwachstellen vertraulich gemeldet werden.
