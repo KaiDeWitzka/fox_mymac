@@ -22,14 +22,14 @@ struct DiagnosticsView: View {
                 if service.isLoading && service.smartStatus.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(0..<4, id: \.self) { _ in
-                            Text("Placeholder").redacted(reason: .placeholder)
+                            Text(verbatim: "Platzhalter").redacted(reason: .placeholder)
                         }
                     }
                 }
 
                 Group {
                     Text("Festplattengesundheit").font(.headline)
-                    LabeledContent("SMART-Status", value: service.smartStatus.isEmpty ? "unbekannt" : service.smartStatus)
+                    LabeledContent("SMART-Status", value: service.smartStatus.isEmpty ? String(localized: "unbekannt") : service.smartStatus)
                     if let ok = service.volumeCheckOK {
                         Label(ok ? "Startvolume geprüft: OK" : "Startvolume: Auffälligkeiten – Reparieren nur aus der Wiederherstellung",
                               systemImage: ok ? "checkmark.circle" : "exclamationmark.triangle")
@@ -43,7 +43,7 @@ struct DiagnosticsView: View {
                         Text("Keine Absturzberichte gefunden.").foregroundStyle(.secondary)
                     } else {
                         ForEach(service.crashSummary, id: \.app) { entry in
-                            LabeledContent(entry.app, value: "\(entry.count)×, zuletzt \(entry.latest.isEmpty ? "–" : entry.latest)")
+                            LabeledContent(entry.app, value: String(localized: "\(entry.count)×, zuletzt \(entry.latest.isEmpty ? "–" : entry.latest)"))
                         }
                     }
                 }

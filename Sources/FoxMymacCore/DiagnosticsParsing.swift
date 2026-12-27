@@ -49,7 +49,7 @@ public enum DiagnosticsParsing {
         guard let items = SystemOutputParsing.itemsArray(fromProfilerJSON: json),
               let battery = items.first(where: { ($0["sppower_battery_cycle_count"] as? Int) != nil }) ?? items.first,
               let cycles = battery["sppower_battery_cycle_count"] as? Int else { return nil }
-        let health = battery["sppower_battery_health"] as? String ?? "Unbekannt"
+        let health = battery["sppower_battery_health"] as? String ?? String(localized: "Unbekannt")
         var conditionPercent = 0
         if let full = battery["sppower_full_charge_capacity"] as? Int,
            let max = battery["sppower_max_capacity"] as? Int, max > 0 {

@@ -6,6 +6,15 @@ public enum SidebarGroup: String, CaseIterable, Sendable {
     case cleanup = "Aufräumen"
     case startSecurity = "Start & Sicherheit"
     case system = "System"
+
+    /// Text für die Oberfläche in der Sprache der App.
+    public var title: String {
+        switch self {
+        case .cleanup: String(localized: "Aufräumen")
+        case .startSecurity: String(localized: "Start & Sicherheit")
+        case .system: String(localized: "System")
+        }
+    }
 }
 
 public struct SidebarItem: Identifiable, Hashable, Sendable {
@@ -24,20 +33,20 @@ public struct SidebarItem: Identifiable, Hashable, Sendable {
 }
 
 public enum SidebarModel {
-    public static let overview = SidebarItem(id: "dashboard", title: "Übersicht", systemImage: "square.grid.2x2", group: nil)
+    public static let overview = SidebarItem(id: "dashboard", title: String(localized: "Übersicht"), systemImage: "square.grid.2x2", group: nil)
 
     public static var all: [SidebarItem] {
         [
             overview,
-            SidebarItem(id: "storage", title: "Speicher", systemImage: "externaldrive", group: .cleanup),
-            SidebarItem(id: "cleanup", title: "Abfälle", systemImage: "trash.slash", group: .cleanup),
-            SidebarItem(id: "downloads", title: "Downloads", systemImage: "square.and.arrow.down", group: .cleanup),
-            SidebarItem(id: "logs", title: "Log-Dateien", systemImage: "doc.text", group: .cleanup),
-            SidebarItem(id: "loginItems", title: "Login-Items", systemImage: "person.badge.key", group: .startSecurity),
-            SidebarItem(id: "security", title: "Sicherheit", systemImage: "checkmark.shield", group: .startSecurity),
-            SidebarItem(id: "maintenance", title: "Ruhezustand & Wartung", systemImage: "moon.zzz", group: .system),
-            SidebarItem(id: "diagnostics", title: "Diagnose", systemImage: "waveform.path.ecg", group: .system),
-            SidebarItem(id: "system", title: "Systeminfo", systemImage: "cpu", group: .system)
+            SidebarItem(id: "storage", title: String(localized: "Speicher"), systemImage: "externaldrive", group: .cleanup),
+            SidebarItem(id: "cleanup", title: String(localized: "Abfälle"), systemImage: "trash.slash", group: .cleanup),
+            SidebarItem(id: "downloads", title: String(localized: "Downloads"), systemImage: "square.and.arrow.down", group: .cleanup),
+            SidebarItem(id: "logs", title: String(localized: "Log-Dateien"), systemImage: "doc.text", group: .cleanup),
+            SidebarItem(id: "loginItems", title: String(localized: "Login-Items"), systemImage: "person.badge.key", group: .startSecurity),
+            SidebarItem(id: "security", title: String(localized: "Sicherheit"), systemImage: "checkmark.shield", group: .startSecurity),
+            SidebarItem(id: "maintenance", title: String(localized: "Ruhezustand & Wartung"), systemImage: "moon.zzz", group: .system),
+            SidebarItem(id: "diagnostics", title: String(localized: "Diagnose"), systemImage: "waveform.path.ecg", group: .system),
+            SidebarItem(id: "system", title: String(localized: "Systeminfo"), systemImage: "cpu", group: .system)
         ]
     }
 
@@ -53,6 +62,16 @@ public enum ExtensionStatus: String, Sendable {
     case waitingForUser = "Wartet auf Freigabe"
     case uninstallOnReboot = "Weg nach Neustart"
     case unknown = "Unbekannt"
+
+    /// Text für die Oberfläche in der Sprache der App.
+    public var title: String {
+        switch self {
+        case .active: String(localized: "Aktiv")
+        case .waitingForUser: String(localized: "Wartet auf Freigabe")
+        case .uninstallOnReboot: String(localized: "Weg nach Neustart")
+        case .unknown: String(localized: "Unbekannt")
+        }
+    }
 }
 
 public struct SystemExtensionEntry: Equatable, Identifiable, Sendable {
@@ -123,6 +142,17 @@ public enum AgentStartKind: String, Sendable {
     case schedule = "Zeitplan"
     case onFileChange = "bei Dateiänderung"
     case onDemand = "bei Bedarf"
+
+    /// Text für die Oberfläche in der Sprache der App.
+    public var title: String {
+        switch self {
+        case .atLogin: String(localized: "bei Anmeldung")
+        case .always: String(localized: "immer an")
+        case .schedule: String(localized: "Zeitplan")
+        case .onFileChange: String(localized: "bei Dateiänderung")
+        case .onDemand: String(localized: "bei Bedarf")
+        }
+    }
 }
 
 public struct LaunchAgentSpec: Equatable, Sendable {

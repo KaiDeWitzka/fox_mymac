@@ -1,0 +1,299 @@
+{
+  "topics": [
+    {
+      "id": "start",
+      "icon": "sparkles",
+      "title": "Getting started",
+      "text": "fox_mymac shows how your Mac is doing and helps you clean up. Checks only read. The app changes something only when you press a button for it.",
+      "results": [
+        {
+          "term": "Needs you",
+          "meaning": "Worth a look, for example a protection feature that is switched off."
+        },
+        {
+          "term": "Can go",
+          "meaning": "Files that take up space and are usually not needed. You decide."
+        },
+        {
+          "term": "Warning",
+          "meaning": "A hint, not a verdict. Some checks also show a warning when macOS did not provide the information."
+        }
+      ],
+      "tips": [
+        "Start in the overview with “Check everything”.",
+        "Change the app language in System Settings → General → Language & Region → Applications."
+      ]
+    },
+    {
+      "id": "dashboard",
+      "icon": "square.grid.2x2",
+      "title": "Overview",
+      "text": "Collects the results of the other sections in one place and sorts them by urgency.",
+      "results": [
+        {
+          "term": "Condition: not checked yet",
+          "meaning": "The overview has no value for this. Backup and battery are in the “Diagnostics” section."
+        },
+        {
+          "term": "Low free storage",
+          "meaning": "Less than 10% of the drive is free. macOS needs free space for updates and swap files."
+        },
+        {
+          "term": "Blockers",
+          "meaning": "This many programs are currently preventing sleep."
+        }
+      ],
+      "tips": [
+        "“Show” jumps to the matching section, “Settings” opens System Settings.",
+        "“Explain” appears only when Apple Intelligence is available. The explanation is generated on your Mac and may be wrong."
+      ]
+    },
+    {
+      "id": "storage",
+      "icon": "externaldrive",
+      "title": "Storage",
+      "text": "Shows what takes up space: the largest folders in your home folder, your apps’ caches and suggestions for cleaning up. “Scan entire Mac” also measures everything outside your home folder.",
+      "results": [
+        {
+          "term": "Caches",
+          "meaning": "Temporary storage used by apps. It is rebuilt when needed; the app may start more slowly once."
+        },
+        {
+          "term": "Target in GB",
+          "meaning": "If you enter a target, the list shows only the largest steps that reach it."
+        },
+        {
+          "term": "Local Time Machine snapshots",
+          "meaning": "Backups on the internal drive. macOS deletes them itself when space is needed."
+        },
+        {
+          "term": "Total, other user account",
+          "meaning": "For other accounts you see only the total size, never individual folders."
+        },
+        {
+          "term": "Full Disk Access is missing",
+          "meaning": "Without this permission, protected folders are missing. The total is then smaller than the space in use."
+        }
+      ],
+      "tips": [
+        "The full scan asks for the administrator password, takes several minutes depending on the drive, and deletes nothing.",
+        "After granting Full Disk Access, restart fox_mymac.",
+        "Values can differ from Finder because macOS counts purgeable space differently."
+      ]
+    },
+    {
+      "id": "cleanup",
+      "icon": "trash.slash",
+      "title": "Junk",
+      "text": "Lists data that builds up for developers and iPhone owners: Xcode data, package manager caches and old device backups.",
+      "results": [
+        {
+          "term": "Xcode & Simulator",
+          "meaning": "Intermediate build results. Xcode recreates them; the next build takes longer."
+        },
+        {
+          "term": "Xcode archives",
+          "meaning": "Contain released versions and symbol files. Without them, crash reports of old versions can no longer be analyzed."
+        },
+        {
+          "term": "Package manager caches",
+          "meaning": "Downloaded packages, for example from Homebrew or npm. They are downloaded again when needed."
+        },
+        {
+          "term": "iPhone/iPad backups",
+          "meaning": "Local backups of your devices. If it is your only backup, do not delete it."
+        }
+      ],
+      "tips": [
+        "“Not installed/found” is not an error: the program is not on this Mac."
+      ]
+    },
+    {
+      "id": "downloads",
+      "icon": "square.and.arrow.down",
+      "title": "Downloads",
+      "text": "Finds files in the Downloads folder that have not been changed for the number of days you set.",
+      "results": [
+        {
+          "term": "Date",
+          "meaning": "When the file was last changed, not last opened. A file can be old and still be needed."
+        }
+      ],
+      "tips": [
+        "Before cleaning up, check for invoices and documents that exist only here."
+      ]
+    },
+    {
+      "id": "logs",
+      "icon": "doc.text",
+      "title": "Log files",
+      "text": "Finds old log files and crash reports in your home folder.",
+      "results": [
+        {
+          "term": "Log file",
+          "meaning": "A program’s record of events. Old logs are only useful for troubleshooting."
+        }
+      ],
+      "tips": [
+        "If you are tracking down a problem, keep the logs from that period."
+      ]
+    },
+    {
+      "id": "loginItems",
+      "icon": "person.badge.key",
+      "title": "Login items",
+      "text": "Shows programs that start automatically when you log in, and can remove or add them.",
+      "results": [
+        {
+          "term": "Automation permission required",
+          "meaning": "macOS has to allow fox_mymac to ask “System Events”. Without this permission the list stays empty."
+        },
+        {
+          "term": "A program is not listed",
+          "meaning": "Many apps start through background items. You will find them under “Security” in the launch items."
+        }
+      ],
+      "tips": [
+        "“Remove” only removes the automatic start, not the program."
+      ]
+    },
+    {
+      "id": "security",
+      "icon": "checkmark.shield",
+      "title": "Security",
+      "text": "Checks the protection features of macOS and shows system extensions, launch items and permissions. This section changes nothing.",
+      "results": [
+        {
+          "term": "FileVault",
+          "meaning": "Encrypts the drive. If it is off, someone with access to the Mac can get at your data more easily."
+        },
+        {
+          "term": "Firewall",
+          "meaning": "Blocks unwanted incoming connections. Matters most on networks you do not control."
+        },
+        {
+          "term": "Gatekeeper",
+          "meaning": "Checks whether programs come from known developers."
+        },
+        {
+          "term": "SIP",
+          "meaning": "Protects system files from changes. Should always be on."
+        },
+        {
+          "term": "System extension: waiting for approval",
+          "meaning": "A program wants deep access to the system. Approve it only if you installed it yourself."
+        },
+        {
+          "term": "Launch item: orphaned",
+          "meaning": "The entry points to a program that no longer exists. Usually a leftover from uninstalling."
+        },
+        {
+          "term": "Launch item: not signed",
+          "meaning": "No signature was found. This also happens with scripts and self-built programs and is not proof of malware on its own."
+        },
+        {
+          "term": "Last exit code",
+          "meaning": "0 means it ended without errors. Other values point to an error in the last run."
+        }
+      ],
+      "tips": [
+        "The “Without Apple” filter hides Apple’s entries and makes third-party programs easier to spot."
+      ]
+    },
+    {
+      "id": "maintenance",
+      "icon": "moon.zzz",
+      "title": "Sleep & maintenance",
+      "text": "Shows what keeps the Mac awake and offers small repairs for common glitches.",
+      "results": [
+        {
+          "term": "These programs keep the Mac awake",
+          "meaning": "Often intended, for example during videos or backups. It is unusual if a program stays here permanently."
+        },
+        {
+          "term": "Sleep and wake times",
+          "meaning": "Original messages from macOS. “Maintenance Sleep” and “DarkWake” are normal short background activity."
+        },
+        {
+          "term": "Lock symbol",
+          "meaning": "This action asks for the administrator password."
+        }
+      ],
+      "tips": [
+        "Run a repair only if you have the problem it describes. They do not help as a precaution.",
+        "After “Rebuild Spotlight index” the Mac may be slower for a few hours."
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "icon": "waveform.path.ecg",
+      "title": "Diagnostics",
+      "text": "Checks the drive, crash reports, backup and, on MacBooks, the battery. It only reads and repairs nothing.",
+      "results": [
+        {
+          "term": "SMART status: Verified",
+          "meaning": "The drive reports no errors. This is no guarantee, so a backup is still important."
+        },
+        {
+          "term": "SMART status: Failing",
+          "meaning": "The drive expects to fail. Back up your data immediately."
+        },
+        {
+          "term": "Startup volume: problems found",
+          "meaning": "The check was not successful or could not run. Check the drive with Disk Utility; repairs are only possible from macOS Recovery."
+        },
+        {
+          "term": "Crashes",
+          "meaning": "Number of reports per program. A few are normal, many in a short time suggest a problem with that program. “JetsamEvent” means memory was running low."
+        },
+        {
+          "term": "No backup found",
+          "meaning": "Time Machine reports no backup. fox_mymac does not detect other backup programs."
+        },
+        {
+          "term": "Charge cycles and capacity",
+          "meaning": "Batteries in recent MacBooks are designed for 1000 charge cycles. Below about 80% capacity, battery life is noticeably shorter."
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "system",
+      "icon": "cpu",
+      "title": "System info",
+      "text": "Shows model, chip, memory, serial number, macOS version and free storage.",
+      "results": [
+        {
+          "term": "Serial number",
+          "meaning": "Uniquely identifies your Mac. Cover it before sharing a screenshot."
+        },
+        {
+          "term": "Volume: free",
+          "meaning": "Includes space that macOS can free up when needed."
+        }
+      ],
+      "tips": [
+        "“Check warranty status with Apple” opens Apple’s page in the browser. You enter the serial number there yourself."
+      ]
+    },
+    {
+      "id": "privacy",
+      "icon": "lock.shield",
+      "title": "Privacy & undo",
+      "text": "fox_mymac works locally, needs no account and does not send your data to us or third parties. It contacts Apple only when you check for macOS updates or open the warranty page.",
+      "results": [
+        {
+          "term": "Move to Trash",
+          "meaning": "Cleaned-up files go to the Trash. The space is freed only when you empty it in Finder."
+        },
+        {
+          "term": "Undo",
+          "meaning": "Brings the last action back from the Trash as long as it has not been emptied. Existing files are never overwritten."
+        }
+      ],
+      "tips": [
+        "Questions or found a bug? Report it on the project’s GitHub page."
+      ]
+    }
+  ]
+}

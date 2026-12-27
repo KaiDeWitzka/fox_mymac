@@ -27,7 +27,7 @@ struct ContentView: View {
                     .tag(SidebarModel.overview)
 
                 ForEach(SidebarGroup.allCases, id: \.self) { group in
-                    Section(group.rawValue) {
+                    Section(group.title) {
                         ForEach(SidebarModel.items(in: group)) { item in
                             Label(item.title, systemImage: item.systemImage)
                                 .tag(item)
@@ -65,6 +65,11 @@ struct ContentView: View {
                 DiagnosticsView(service: diagnostics)
             default:
                 SystemInfoView(service: systemInfo)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                HelpButton(topicID: selection.id)
             }
         }
         .tint(FoxTheme.accentFill(scheme))

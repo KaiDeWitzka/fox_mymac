@@ -19,11 +19,11 @@ final class DiagnosticsService {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        statusMessage = "Diagnose läuft …"
+        statusMessage = String(localized: "Diagnose läuft …")
 
         let result = await Task.detached {
             (
-                ShellRunner.run("/usr/sbin/diskutil", ["info", "disk0"]).flatMap(DiagnosticsParsing.smartStatus(fromDiskutilInfo:)) ?? "unbekannt",
+                ShellRunner.run("/usr/sbin/diskutil", ["info", "disk0"]).flatMap(DiagnosticsParsing.smartStatus(fromDiskutilInfo:)) ?? String(localized: "unbekannt"),
                 ShellRunner.run("/usr/sbin/diskutil", ["verifyVolume", "/"]).map { (DiagnosticsParsing.verifyVolumeSucceeded(from: $0), $0) } ?? (false, ""),
                 Self.crashReports(),
                 ShellRunner.run("/usr/bin/tmutil", ["latestbackup"]).map(DiagnosticsParsing.latestBackupPath(fromTmutil:)) ?? nil,
@@ -35,10 +35,10 @@ final class DiagnosticsService {
         volumeCheckOK = result.1.0
         volumeCheckMessage = result.1.1
         crashSummary = result.2
-        latestBackup = result.3 ?? "kein Backup gefunden"
+        latestBackup = result.3 ?? String(localized: "kein Backup gefunden")
         battery = result.4
         hasBattery = result.4 != nil
-        statusMessage = "Diagnose abgeschlossen."
+        statusMessage = String(localized: "Diagnose abgeschlossen.")
     }
 
     nonisolated private static func crashReports() -> [(app: String, count: Int, latest: String)] {

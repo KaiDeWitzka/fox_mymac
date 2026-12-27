@@ -5,6 +5,20 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Englische Oberfläche. Die App folgt der Systemsprache; andere Sprachen sehen Englisch. Pro App
+  umstellbar unter Systemeinstellungen → Allgemein → Sprache & Region → Programme.
+- Hilfe in Deutsch und Englisch: erklärt jeden Bereich und was die Ergebnisse bedeuten. Erreichbar
+  über das Fragezeichen in der Symbolleiste und das Hilfe-Menü (⌘?). Sie liegt in der App, es wird
+  nichts aus dem Netz geladen.
+- Die CI prüft, dass jeder sichtbare Text übersetzt ist.
+
+### Geändert
+
+- Das eigene Menü „Bearbeiten“ heißt jetzt „Papierkorb“, weil die deutsche App das Standardmenü
+  „Bearbeiten“ bereits hat.
+
 ### Behoben
 
 - „Ganzen Mac scannen“ scheiterte auf jedem Mac: Ein einziger nicht lesbarer Ordner verwarf das ganze

@@ -14,35 +14,35 @@ final class SystemInfoService {
         isLoading = true
         defer { isLoading = false }
         var result = SystemInfo()
-        result.cpuBrand = sysctlString("machdep.cpu.brand_string") ?? "Unbekannt"
+        result.cpuBrand = sysctlString("machdep.cpu.brand_string") ?? String(localized: "Unbekannt")
         result.cpuCores = Int(sysctlString("hw.ncpu") ?? "0") ?? 0
         result.perfCores = Int(sysctlString("hw.perflevel0.physicalcpu") ?? "0") ?? 0
         result.effCores = Int(sysctlString("hw.perflevel1.physicalcpu") ?? "0") ?? 0
         if let mem = sysctlString("hw.memsize"), let bytes = Int64(mem) {
             result.ramBytes = bytes
         }
-        result.modelIdentifier = sysctlString("hw.model") ?? "Unbekannt"
+        result.modelIdentifier = sysctlString("hw.model") ?? String(localized: "Unbekannt")
         result.osVersion = ProcessInfo.processInfo.operatingSystemVersionString
         loadHardwareProfile(into: &result)
         loadDisplayProfile(into: &result)
         loadVolumeInfo(into: &result)
         info = result
-        statusMessage = "Systeminfos geladen."
+        statusMessage = String(localized: "Systeminfos geladen.")
     }
 
     func checkUpdates() async {
         guard !isCheckingUpdates else { return }
         isCheckingUpdates = true
         defer { isCheckingUpdates = false }
-        statusMessage = "Suche nach Updates …"
+        statusMessage = String(localized: "Suche nach Updates …")
         guard let output = runCommand("/usr/sbin/softwareupdate", ["-l"]) else {
             info.pendingUpdates = []
-            statusMessage = "Update-Prüfung fehlgeschlagen."
+            statusMessage = String(localized: "Update-Prüfung fehlgeschlagen.")
             return
         }
         let labels = SystemOutputParsing.updateLabels(fromSoftwareUpdateList: output)
         info.pendingUpdates = labels
-        statusMessage = labels.isEmpty ? "macOS ist aktuell." : "\(labels.count) Update(s) verfügbar."
+        statusMessage = labels.isEmpty ? String(localized: "macOS ist aktuell.") : String(localized: "\(labels.count) Update(s) verfügbar.")
     }
 
     private func runCommand(_ path: String, _ arguments: [String]) -> String? {

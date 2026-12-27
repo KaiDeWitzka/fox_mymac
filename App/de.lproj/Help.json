@@ -1,0 +1,299 @@
+{
+  "topics": [
+    {
+      "id": "start",
+      "icon": "sparkles",
+      "title": "Erste Schritte",
+      "text": "fox_mymac zeigt, wie es deinem Mac geht, und hilft beim Aufräumen. Beim Prüfen liest die App nur. Etwas verändern kann sie nur, wenn du einen Knopf dafür drückst.",
+      "results": [
+        {
+          "term": "Braucht dich",
+          "meaning": "Hier lohnt sich ein Blick, zum Beispiel bei einer ausgeschalteten Schutzfunktion."
+        },
+        {
+          "term": "Kann weg",
+          "meaning": "Dateien, die Platz belegen und meist entbehrlich sind. Du entscheidest."
+        },
+        {
+          "term": "Warnung",
+          "meaning": "Ein Hinweis, kein Urteil. Manche Prüfungen zeigen auch dann eine Warnung, wenn macOS keine Auskunft gegeben hat."
+        }
+      ],
+      "tips": [
+        "Beginne in der Übersicht mit „Alles prüfen“.",
+        "Die Sprache der App änderst du unter Systemeinstellungen → Allgemein → Sprache & Region → Programme."
+      ]
+    },
+    {
+      "id": "dashboard",
+      "icon": "square.grid.2x2",
+      "title": "Übersicht",
+      "text": "Sammelt die Ergebnisse der anderen Bereiche an einer Stelle und sortiert sie nach Dringlichkeit.",
+      "results": [
+        {
+          "term": "Zustand: noch nicht geprüft",
+          "meaning": "Dazu gibt es in der Übersicht keinen Wert. Backup und Akku stehen im Bereich „Diagnose“."
+        },
+        {
+          "term": "Wenig Speicherplatz frei",
+          "meaning": "Weniger als 10 % des Laufwerks sind frei. macOS braucht freien Platz für Updates und Auslagerungsdateien."
+        },
+        {
+          "term": "Blocker",
+          "meaning": "So viele Programme verhindern gerade den Ruhezustand."
+        }
+      ],
+      "tips": [
+        "„Anzeigen“ springt in den passenden Bereich, „Einstellungen“ öffnet die Systemeinstellungen.",
+        "„Erklären“ erscheint nur, wenn Apple Intelligence verfügbar ist. Die Erklärung entsteht auf deinem Mac und kann falsch sein."
+      ]
+    },
+    {
+      "id": "storage",
+      "icon": "externaldrive",
+      "title": "Speicher",
+      "text": "Zeigt, was Platz belegt: die größten Ordner in deinem Benutzerordner, die Caches deiner Apps und Vorschläge zum Aufräumen. „Ganzen Mac scannen“ misst zusätzlich alles außerhalb deines Benutzerordners.",
+      "results": [
+        {
+          "term": "Caches",
+          "meaning": "Zwischenspeicher von Apps. Sie werden bei Bedarf neu angelegt; die App startet danach einmal langsamer."
+        },
+        {
+          "term": "Ziel in GB",
+          "meaning": "Gibst du ein Ziel ein, zeigt die Liste nur die größten Schritte, mit denen du es erreichst."
+        },
+        {
+          "term": "Lokale Time-Machine-Schnappschüsse",
+          "meaning": "Sicherungen auf dem eigenen Laufwerk. macOS löscht sie selbst, wenn Platz gebraucht wird."
+        },
+        {
+          "term": "Summe, anderes Benutzerkonto",
+          "meaning": "Von anderen Konten siehst du nur die Gesamtgröße, nie einzelne Ordner."
+        },
+        {
+          "term": "Festplattenvollzugriff fehlt",
+          "meaning": "Ohne diese Freigabe fehlen geschützte Ordner. Die Summe ist dann kleiner als der belegte Platz."
+        }
+      ],
+      "tips": [
+        "Der Komplett-Scan fragt nach dem Admin-Passwort, dauert je nach Laufwerk mehrere Minuten und löscht nichts.",
+        "Erteilst du den Vollzugriff, starte fox_mymac danach neu.",
+        "Die Werte können vom Finder abweichen, weil macOS löschbaren Speicher unterschiedlich mitzählt."
+      ]
+    },
+    {
+      "id": "cleanup",
+      "icon": "trash.slash",
+      "title": "Abfälle",
+      "text": "Listet Daten, die sich bei Entwicklern und iPhone-Besitzern ansammeln: Xcode-Daten, Caches von Paketmanagern und alte Gerätebackups.",
+      "results": [
+        {
+          "term": "Xcode & Simulator",
+          "meaning": "Zwischenergebnisse beim Bauen von Apps. Xcode legt sie neu an, der nächste Bau dauert länger."
+        },
+        {
+          "term": "Xcode-Archive",
+          "meaning": "Enthalten veröffentlichte Versionen und Symboldateien. Ohne sie lassen sich Absturzberichte alter Versionen nicht mehr auswerten."
+        },
+        {
+          "term": "Paketmanager-Caches",
+          "meaning": "Heruntergeladene Pakete, etwa von Homebrew oder npm. Sie werden bei Bedarf neu geladen."
+        },
+        {
+          "term": "iPhone-/iPad-Backups",
+          "meaning": "Lokale Sicherungen deiner Geräte. Ist es dein einziges Backup, lösche es nicht."
+        }
+      ],
+      "tips": [
+        "„Nicht installiert/gefunden“ ist kein Fehler: Das Programm ist auf diesem Mac nicht vorhanden."
+      ]
+    },
+    {
+      "id": "downloads",
+      "icon": "square.and.arrow.down",
+      "title": "Downloads",
+      "text": "Findet Dateien im Downloads-Ordner, die seit der eingestellten Zahl von Tagen nicht geändert wurden.",
+      "results": [
+        {
+          "term": "Datum",
+          "meaning": "Letzte Änderung der Datei, nicht der letzte Zugriff. Eine Datei kann alt sein und trotzdem gebraucht werden."
+        }
+      ],
+      "tips": [
+        "Prüfe vor dem Aufräumen Rechnungen und Dokumente, die nur hier liegen."
+      ]
+    },
+    {
+      "id": "logs",
+      "icon": "doc.text",
+      "title": "Log-Dateien",
+      "text": "Findet alte Protokolldateien und Absturzberichte in deinem Benutzerordner.",
+      "results": [
+        {
+          "term": "Log-Datei",
+          "meaning": "Protokoll eines Programms. Alte Logs sind nur für die Fehlersuche nützlich."
+        }
+      ],
+      "tips": [
+        "Suchst du gerade einen Fehler, behalte die Logs aus dieser Zeit."
+      ]
+    },
+    {
+      "id": "loginItems",
+      "icon": "person.badge.key",
+      "title": "Login-Items",
+      "text": "Zeigt Programme, die beim Anmelden automatisch starten, und kann sie entfernen oder ergänzen.",
+      "results": [
+        {
+          "term": "Automation-Berechtigung nötig",
+          "meaning": "macOS muss fox_mymac erlauben, „System Events“ zu fragen. Ohne diese Freigabe bleibt die Liste leer."
+        },
+        {
+          "term": "Programm fehlt in der Liste",
+          "meaning": "Viele Apps starten über Hintergrundobjekte. Die findest du unter „Sicherheit“ bei den Start-Objekten."
+        }
+      ],
+      "tips": [
+        "„Entfernen“ löscht nur den automatischen Start, nicht das Programm."
+      ]
+    },
+    {
+      "id": "security",
+      "icon": "checkmark.shield",
+      "title": "Sicherheit",
+      "text": "Prüft die Schutzfunktionen von macOS und zeigt Systemerweiterungen, Start-Objekte und Berechtigungen. Dieser Bereich ändert nichts.",
+      "results": [
+        {
+          "term": "FileVault",
+          "meaning": "Verschlüsselt das Laufwerk. Ist es aus, kann jemand mit Zugriff auf den Mac leichter an deine Daten gelangen."
+        },
+        {
+          "term": "Firewall",
+          "meaning": "Blockiert unerwünschte eingehende Verbindungen. Wichtig vor allem in fremden Netzen."
+        },
+        {
+          "term": "Gatekeeper",
+          "meaning": "Prüft, ob Programme von bekannten Entwicklern stammen."
+        },
+        {
+          "term": "SIP",
+          "meaning": "Schützt Systemdateien vor Änderungen. Sollte immer an sein."
+        },
+        {
+          "term": "Systemerweiterung: wartet auf Freigabe",
+          "meaning": "Ein Programm möchte tief ins System eingreifen. Gib es nur frei, wenn du es selbst installiert hast."
+        },
+        {
+          "term": "Start-Objekt: verwaist",
+          "meaning": "Der Eintrag verweist auf ein Programm, das es nicht mehr gibt. Meist ein Rest nach dem Deinstallieren."
+        },
+        {
+          "term": "Start-Objekt: nicht signiert",
+          "meaning": "Es wurde keine Signatur gefunden. Das kommt auch bei Skripten und selbst gebauten Programmen vor und ist allein kein Beweis für Schadsoftware."
+        },
+        {
+          "term": "Letzter Exit-Code",
+          "meaning": "0 heißt fehlerfrei beendet. Andere Werte deuten auf einen Fehler beim letzten Lauf hin."
+        }
+      ],
+      "tips": [
+        "Der Filter „Ohne Apple“ blendet Einträge von Apple aus und macht Fremdprogramme schneller sichtbar."
+      ]
+    },
+    {
+      "id": "maintenance",
+      "icon": "moon.zzz",
+      "title": "Ruhezustand & Wartung",
+      "text": "Zeigt, was den Mac wach hält, und bietet kleine Reparaturen für typische Störungen.",
+      "results": [
+        {
+          "term": "Diese Programme halten den Mac wach",
+          "meaning": "Oft gewollt, zum Beispiel bei Videos oder Backups. Auffällig ist es, wenn ein Programm dauerhaft hier steht."
+        },
+        {
+          "term": "Ruhe- und Aufwachzeiten",
+          "meaning": "Meldungen von macOS im Original. „Maintenance Sleep“ und „DarkWake“ sind normales kurzes Aufwachen im Hintergrund."
+        },
+        {
+          "term": "Schloss-Symbol",
+          "meaning": "Diese Aktion fragt nach dem Admin-Passwort."
+        }
+      ],
+      "tips": [
+        "Führe eine Reparatur nur aus, wenn du das beschriebene Problem hast. Vorbeugend bringen sie nichts.",
+        "Nach „Spotlight neu indizieren“ kann der Mac einige Stunden langsamer sein."
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "icon": "waveform.path.ecg",
+      "title": "Diagnose",
+      "text": "Prüft Laufwerk, Absturzberichte, Backup und bei MacBooks den Akku. Es wird nur gelesen, nichts repariert.",
+      "results": [
+        {
+          "term": "SMART-Status: Verified",
+          "meaning": "Das Laufwerk meldet keine Fehler. Das ist keine Garantie, ein Backup bleibt wichtig."
+        },
+        {
+          "term": "SMART-Status: Failing",
+          "meaning": "Das Laufwerk erwartet einen Ausfall. Sichere deine Daten sofort."
+        },
+        {
+          "term": "Startvolume: Auffälligkeiten",
+          "meaning": "Die Prüfung war nicht erfolgreich oder konnte nicht laufen. Prüfe das Laufwerk mit dem Festplattendienstprogramm; reparieren geht nur aus der Wiederherstellung."
+        },
+        {
+          "term": "Abstürze",
+          "meaning": "Anzahl der Berichte je Programm. Einzelne sind normal, viele in kurzer Zeit sprechen für ein Problem mit dem Programm. „JetsamEvent“ steht für knappen Arbeitsspeicher."
+        },
+        {
+          "term": "Kein Backup gefunden",
+          "meaning": "Time Machine meldet kein Backup. Andere Backup-Programme erkennt fox_mymac nicht."
+        },
+        {
+          "term": "Ladezyklen und Kapazität",
+          "meaning": "Die Akkus neuerer MacBooks sind auf 1000 Ladezyklen ausgelegt. Unter etwa 80 % Kapazität hält der Akku spürbar kürzer."
+        }
+      ],
+      "tips": []
+    },
+    {
+      "id": "system",
+      "icon": "cpu",
+      "title": "Systeminfo",
+      "text": "Zeigt Modell, Chip, Arbeitsspeicher, Seriennummer, macOS-Version und freien Speicher.",
+      "results": [
+        {
+          "term": "Seriennummer",
+          "meaning": "Kennzeichnet deinen Mac eindeutig. Verdecke sie, bevor du ein Bildschirmfoto weitergibst."
+        },
+        {
+          "term": "Volume: frei",
+          "meaning": "Enthält auch Speicher, den macOS bei Bedarf freigeben kann."
+        }
+      ],
+      "tips": [
+        "„Garantie-Status bei Apple prüfen“ öffnet die Apple-Seite im Browser. Die Seriennummer gibst du dort selbst ein."
+      ]
+    },
+    {
+      "id": "privacy",
+      "icon": "lock.shield",
+      "title": "Datenschutz & Rückgängig",
+      "text": "fox_mymac arbeitet lokal, braucht kein Konto und schickt keine Daten von dir an uns oder Dritte. Eine Verbindung zu Apple gibt es nur, wenn du nach macOS-Updates suchst oder die Garantie-Seite öffnest.",
+      "results": [
+        {
+          "term": "In den Papierkorb",
+          "meaning": "Aufgeräumte Dateien landen im Papierkorb. Der Platz wird erst frei, wenn du ihn im Finder leerst."
+        },
+        {
+          "term": "Rückgängig",
+          "meaning": "Holt die letzte Aktion aus dem Papierkorb zurück, solange er nicht geleert ist. Vorhandene Dateien werden nie überschrieben."
+        }
+      ],
+      "tips": [
+        "Fragen oder Fehler gefunden? Melde sie auf der GitHub-Seite des Projekts."
+      ]
+    }
+  ]
+}

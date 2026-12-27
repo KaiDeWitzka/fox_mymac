@@ -14,7 +14,7 @@ final class SleepService {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        statusMessage = "Lese Ruhezustand …"
+        statusMessage = String(localized: "Lese Ruhezustand …")
         let result = await Task.detached {
             (
                 ShellRunner.run("/usr/sbin/pmset", ["-g", "assertions"]).map(SleepParsing.activeBlockers(fromAssertions:)) ?? [],
@@ -23,7 +23,7 @@ final class SleepService {
         }.value
         blockers = result.0
         events = result.1
-        statusMessage = blockers.isEmpty ? "Aktuell keine Sleep-Blocker." : "\(blockers.count) aktive(r) Sleep-Blocker."
+        statusMessage = blockers.isEmpty ? String(localized: "Aktuell keine Sleep-Blocker.") : String(localized: "\(blockers.count) aktive(r) Sleep-Blocker.")
     }
 }
 
@@ -34,11 +34,11 @@ final class MaintenanceService {
     var isRunning = false
 
     func runRebuildLaunchServices() {
-        run(MaintenanceCommands.rebuildLaunchServices(), name: "LaunchServices neu aufgebaut")
+        run(MaintenanceCommands.rebuildLaunchServices(), name: String(localized: "LaunchServices neu aufgebaut"))
     }
 
     func runResetQuickLook() {
-        run(MaintenanceCommands.resetQuickLookCache(), name: "QuickLook-Cache zurückgesetzt")
+        run(MaintenanceCommands.resetQuickLookCache(), name: String(localized: "QuickLook-Cache zurückgesetzt"))
     }
 
     func runRestartFinderDock() {
@@ -48,17 +48,17 @@ final class MaintenanceService {
         for cmd in cmds {
             _ = ShellRunner.run(cmd.path, cmd.arguments)
         }
-        statusMessage = "Finder, Dock und Menüleiste neu gestartet."
+        statusMessage = String(localized: "Finder, Dock und Menüleiste neu gestartet.")
     }
 
     /// E33 (Admin): DNS-Cache leeren – feste Konstante, osascript mit Admin-Abfrage.
     func runFlushDNSCache() {
-        runAdmin(AdminCommands.flushDNSCache, name: "DNS-Cache geleert")
+        runAdmin(AdminCommands.flushDNSCache, name: String(localized: "DNS-Cache geleert"))
     }
 
     /// E34 (Admin): Spotlight neu indizieren – dauert lange, belastet das System.
     func runReindexSpotlight() {
-        runAdmin(AdminCommands.reindexSpotlight, name: "Spotlight-Neuaufbau gestartet (dauert)")
+        runAdmin(AdminCommands.reindexSpotlight, name: String(localized: "Spotlight-Neuaufbau gestartet (dauert)"))
     }
 
     private func runAdmin(_ command: String, name: String) {
@@ -68,7 +68,7 @@ final class MaintenanceService {
         if ShellRunner.run(call.path, call.arguments) != nil {
             statusMessage = name
         } else {
-            statusMessage = "\(name) – abgebrochen oder fehlgeschlagen."
+            statusMessage = String(localized: "\(name) – abgebrochen oder fehlgeschlagen.")
         }
     }
 
@@ -78,7 +78,7 @@ final class MaintenanceService {
         if ShellRunner.run(command.path, command.arguments) != nil || command.arguments.contains("-kill") {
             statusMessage = name
         } else {
-            statusMessage = "\(name) – Befehl fehlgeschlagen."
+            statusMessage = String(localized: "\(name) – Befehl fehlgeschlagen.")
         }
     }
 }

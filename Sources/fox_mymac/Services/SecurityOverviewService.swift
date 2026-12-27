@@ -18,7 +18,7 @@ final class SecurityOverviewService {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        statusMessage = "Sicherheitsstatus wird geprüft …"
+        statusMessage = String(localized: "Sicherheitsstatus wird geprüft …")
 
         let results = await Task.detached {
             Self.collectChecks()
@@ -29,7 +29,7 @@ final class SecurityOverviewService {
         extensions = results.extensions
         xprotectUpdate = results.xprotectUpdate
         launchAgents = await Self.collectLaunchAgents()
-        statusMessage = "Sicherheitsübersicht geladen."
+        statusMessage = String(localized: "Sicherheitsübersicht geladen.")
     }
 
     nonisolated private static func collectChecks() -> (items: [SecurityItem], profiles: [String], enrollmentStatus: String, extensions: [SystemExtensionEntry], xprotectUpdate: String) {
@@ -55,11 +55,11 @@ final class SecurityOverviewService {
                                       detail: out.trimmingCharacters(in: .whitespacesAndNewlines), settingsURL: nil))
         }
         if let out = ShellRunner.run("/usr/bin/defaults", ["read", "com.apple.SoftwareUpdate"]) {
-            items.append(SecurityItem(title: "Automatische Updates", level: SecurityParsing.autoUpdates(from: out),
+            items.append(SecurityItem(title: String(localized: "Automatische Updates"), level: SecurityParsing.autoUpdates(from: out),
                                       detail: "AutomaticCheckEnabled", settingsURL: "x-apple.systempreferences:com.apple.SoftwareUpdate"))
         }
         if let out = ShellRunner.run("/usr/bin/defaults", ["read", "com.apple.screensaver"]) {
-            items.append(SecurityItem(title: "Bildschirmsperre mit Passwort", level: SecurityParsing.screenLock(from: out),
+            items.append(SecurityItem(title: String(localized: "Bildschirmsperre mit Passwort"), level: SecurityParsing.screenLock(from: out),
                                       detail: "askForPassword", settingsURL: "x-apple.systempreferences:com.apple.preference.security?ScreenLock"))
         }
 
@@ -73,10 +73,10 @@ final class SecurityOverviewService {
 
     nonisolated private static func collectLaunchAgents() async -> [LaunchAgentEntry] {
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        let dirs: [(url: URL, location: String)] = [
-            (home.appendingPathComponent("Library/LaunchAgents", isDirectory: true), "Benutzer"),
-            (URL(fileURLWithPath: "/Library/LaunchAgents"), "System"),
-            (URL(fileURLWithPath: "/Library/LaunchDaemons"), "System-Daemon")
+        let dirs: [(url: URL, location: String, domain: String)] = [
+            (home.appendingPathComponent("Library/LaunchAgents", isDirectory: true), String(localized: "Benutzer"), "gui/\(getuid())"),
+            (URL(fileURLWithPath: "/Library/LaunchAgents"), String(localized: "System"), "gui/\(getuid())"),
+            (URL(fileURLWithPath: "/Library/LaunchDaemons"), String(localized: "System-Daemon"), "system")
         ]
         let fm = FileManager.default
         var agents: [LaunchAgentEntry] = []
@@ -93,15 +93,13 @@ final class SecurityOverviewService {
                           let out = ShellRunner.run("/usr/bin/codesign", ["-dv", "--verbose=2", path]) else { return nil }
                     return LaunchAgentParsing.codeSignInfo(from: out).authority
                 }
-                let uid = ProcessInfo.processInfo.environment["UID"] ?? "\(getuid())"
-                let domain = dir.location == "System-Daemon" ? "system" : "gui/\(uid)"
-                let launchctl = ShellRunner.run("/bin/launchctl", ["print", "\(domain)/\(label)"])
+                let launchctl = ShellRunner.run("/bin/launchctl", ["print", "\(dir.domain)/\(label)"])
                 let status = launchctl.map(LaunchAgentParsing.status(fromLaunchctl:)) ?? LaunchAgentParsing.LaunchStatus(running: false, pid: nil, lastExitStatus: nil)
                 agents.append(LaunchAgentEntry(
                     label: label,
                     path: file.path,
                     location: dir.location,
-                    startKind: spec?.startKind.rawValue ?? "bei Bedarf",
+                    startKind: (spec?.startKind ?? .onDemand).title,
                     program: program,
                     programExists: programExists,
                     signedBy: signedBy,

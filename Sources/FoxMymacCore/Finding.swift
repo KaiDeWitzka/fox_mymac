@@ -57,25 +57,25 @@ public enum Findings {
         for item in securityLevels {
             switch item.level {
             case "ok":
-                findings.append(Finding(id: "sec-\(item.title)", severity: .ok, title: item.title, detail: "in Ordnung", actionTitle: "Anzeigen", source: "Sicherheit"))
+                findings.append(Finding(id: "sec-\(item.title)", severity: .ok, title: item.title, detail: String(localized: "in Ordnung"), actionTitle: String(localized: "Anzeigen"), source: String(localized: "Sicherheit")))
             default:
-                findings.append(Finding(id: "sec-\(item.title)", severity: .needsYou, title: item.title, detail: "nicht optimal", targetSection: "security", settingsURL: item.settingsURL, actionTitle: item.settingsURL != nil ? "Einstellungen" : "Anzeigen", source: "Sicherheit"))
+                findings.append(Finding(id: "sec-\(item.title)", severity: .needsYou, title: item.title, detail: String(localized: "nicht optimal"), targetSection: "security", settingsURL: item.settingsURL, actionTitle: item.settingsURL != nil ? String(localized: "Einstellungen") : String(localized: "Anzeigen"), source: String(localized: "Sicherheit")))
             }
         }
 
         if let free = volumeFree, volumeTotal > 0, free < volumeTotal / 10 {
-            findings.append(Finding(id: "volume", severity: .needsYou, title: "Wenig Speicherplatz frei",
-                                    detail: "\(ByteSize.text(free)) von \(ByteSize.text(volumeTotal)) verfügbar", targetSection: "storage", actionTitle: "Anzeigen", source: "Speicher"))
+            findings.append(Finding(id: "volume", severity: .needsYou, title: String(localized: "Wenig Speicherplatz frei"),
+                                    detail: String(localized: "\(ByteSize.text(free)) von \(ByteSize.text(volumeTotal)) verfügbar"), targetSection: "storage", actionTitle: String(localized: "Anzeigen"), source: String(localized: "Speicher")))
         }
 
         let categories: [(bytes: Int64, title: String, section: String)] = [
-            (cleanupBytes, "Abfälle (Xcode, Caches, Backups)", "cleanup"),
-            (downloadsBytes, "alte Downloads", "downloads"),
-            (logsBytes, "alte Log-Dateien", "logs")
+            (cleanupBytes, String(localized: "Abfälle (Xcode, Caches, Backups)"), "cleanup"),
+            (downloadsBytes, String(localized: "alte Downloads"), "downloads"),
+            (logsBytes, String(localized: "alte Log-Dateien"), "logs")
         ]
         for c in categories where c.bytes > 0 {
             findings.append(Finding(id: "clean-\(c.section)", severity: .canGo, title: c.title,
-                                    detail: "\(ByteSize.text(c.bytes)) können in den Papierkorb", targetSection: c.section, actionTitle: "Anzeigen", source: "Aufräumen"))
+                                    detail: String(localized: "\(ByteSize.text(c.bytes)) können in den Papierkorb"), targetSection: c.section, actionTitle: String(localized: "Anzeigen"), source: String(localized: "Aufräumen")))
         }
 
         return findings

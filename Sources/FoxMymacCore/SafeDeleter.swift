@@ -32,15 +32,15 @@ public struct DeletionOutcome: Equatable, Sendable {
         var parts: [String] = []
         if !deleted.isEmpty {
             parts.append(deleted.count == 1
-                ? "1 Objekt in den Papierkorb gelegt."
-                : "\(deleted.count) Objekte in den Papierkorb gelegt.")
+                ? String(localized: "1 Objekt in den Papierkorb gelegt.")
+                : String(localized: "\(deleted.count) Objekte in den Papierkorb gelegt."))
         }
         if let first = failures.first {
             let name = URL(fileURLWithPath: first.path).lastPathComponent
-            let more = failures.count > 1 ? " (und \(failures.count - 1) weitere)" : ""
-            parts.append("Nicht gelöscht: \(name)\(more) – \(first.reason)")
+            let more = failures.count > 1 ? String(localized: " (und \(failures.count - 1) weitere)") : ""
+            parts.append(String(localized: "Nicht gelöscht: \(name)\(more) – \(first.reason)"))
         }
-        return parts.isEmpty ? "Nichts gelöscht." : parts.joined(separator: " ")
+        return parts.isEmpty ? String(localized: "Nichts gelöscht.") : parts.joined(separator: " ")
     }
 }
 
@@ -61,7 +61,7 @@ public struct SafeDeleter: Sendable {
         for path in paths {
             let url = URL(fileURLWithPath: path).standardizedFileURL
             guard isInsideAllowedRoot(url) else {
-                outcome.failures.append(DeletionFailure(path: path, reason: "liegt außerhalb der erlaubten Ordner"))
+                outcome.failures.append(DeletionFailure(path: path, reason: String(localized: "liegt außerhalb der erlaubten Ordner")))
                 continue
             }
             do {

@@ -26,7 +26,7 @@ final class LogCleaner {
     func scan() async {
         guard !isScanning else { return }
         isScanning = true
-        statusMessage = "Suche alte Log-Dateien …"
+        statusMessage = String(localized: "Suche alte Log-Dateien …")
         defer { isScanning = false }
 
         let roots = scanRoots
@@ -35,7 +35,7 @@ final class LogCleaner {
             Self.collectAll(roots: roots, cutoff: cutoff)
         }.value
         entries = found.sorted { $0.sizeBytes > $1.sizeBytes }
-        statusMessage = "\(entries.count) Dateien älter als \(minAgeDays) Tage gefunden."
+        statusMessage = String(localized: "\(entries.count) Dateien älter als \(minAgeDays) Tage gefunden.")
     }
 
     nonisolated private static func collectAll(roots: [URL], cutoff: Date) -> [LogFileEntry] {

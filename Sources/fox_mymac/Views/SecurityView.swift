@@ -16,12 +16,32 @@ struct SecurityView: View {
         case extensions = "Erweiterungen"
         case agents = "Start-Objekte"
         case permissions = "Berechtigungen"
+
+        /// Text für die Oberfläche in der Sprache der App.
+        var title: String {
+            switch self {
+            case .all: String(localized: "Alle")
+            case .protection: String(localized: "Schutz")
+            case .extensions: String(localized: "Erweiterungen")
+            case .agents: String(localized: "Start-Objekte")
+            case .permissions: String(localized: "Berechtigungen")
+            }
+        }
     }
 
     enum AgentFilter: String, CaseIterable {
         case all = "Alle"
         case nonApple = "Ohne Apple"
         case needsAttention = "Mit Hinweis"
+
+        /// Text für die Oberfläche in der Sprache der App.
+        var title: String {
+            switch self {
+            case .all: String(localized: "Alle")
+            case .nonApple: String(localized: "Ohne Apple")
+            case .needsAttention: String(localized: "Mit Hinweis")
+            }
+        }
     }
 
     var filteredAgents: [LaunchAgentEntry] {
@@ -116,7 +136,7 @@ struct SecurityView: View {
                 .lineLimit(1)
             HStack {
                 Picker("Bereich", selection: $segment) {
-                    ForEach(Segment.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    ForEach(Segment.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
@@ -141,7 +161,7 @@ struct SecurityView: View {
             if service.isLoading && service.items.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(0..<4, id: \.self) { _ in
-                        Text("Placeholder Zeile").redacted(reason: .placeholder)
+                        Text(verbatim: "Platzhalter Zeile").redacted(reason: .placeholder)
                     }
                 }
             } else if service.items.isEmpty {
@@ -161,7 +181,7 @@ struct SecurityView: View {
                 }
             }
             if !service.profiles.isEmpty {
-                LabeledContent("Profile & MDM", value: "\(service.profiles.count) installiert")
+                LabeledContent("Profile & MDM", value: String(localized: "\(service.profiles.count) installiert"))
             }
             if !service.xprotectUpdate.isEmpty {
                 LabeledContent("XProtect", value: service.xprotectUpdate)
@@ -235,7 +255,7 @@ struct SecurityView: View {
                     }
                     .width(min: 160, ideal: 220)
                     TableColumn("Status") { e in
-                        Label(e.status.rawValue, systemImage: e.status == .active ? "checkmark.circle" : "clock")
+                        Label(e.status.title, systemImage: e.status == .active ? "checkmark.circle" : "clock")
                             .foregroundStyle(e.status == .active ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
                     }
                     .width(min: 110, ideal: 140)
@@ -266,7 +286,7 @@ struct SecurityView: View {
                     .lineLimit(1)
                 Spacer()
                 Picker("Filter", selection: $agentFilter) {
-                    ForEach(AgentFilter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    ForEach(AgentFilter.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()

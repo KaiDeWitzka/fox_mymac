@@ -21,7 +21,7 @@ final class SpaceAnalysisService {
     func analyze() async {
         guard !isAnalyzing else { return }
         isAnalyzing = true
-        statusMessage = "Speicher wird analysiert …"
+        statusMessage = String(localized: "Speicher wird analysiert …")
         defer { isAnalyzing = false }
 
         let input = await Task.detached {
@@ -30,8 +30,8 @@ final class SpaceAnalysisService {
         suggestions = SpaceAnalysis.suggestions(from: input)
         let sum = suggestions.reduce(0) { $0 + $1.estimatedBytes }
         statusMessage = suggestions.isEmpty
-            ? "Keine Vorschläge."
-            : "\(suggestions.count) Vorschläge, gesamt \(ByteCountFormatter.string(fromByteCount: sum, countStyle: .file))."
+            ? String(localized: "Keine Vorschläge.")
+            : String(localized: "\(suggestions.count) Vorschläge, gesamt \(ByteCountFormatter.string(fromByteCount: sum, countStyle: .file)).")
     }
 
     /// Misst ohne Admin: Katalog-Wurzeln, Downloads, Papierkorb, große alte Dateien, Logs, tmutil.
