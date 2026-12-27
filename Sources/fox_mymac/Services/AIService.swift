@@ -32,7 +32,7 @@ final class AIService {
             unavailableReason = String(localized: "Erfordert macOS 26 (Apple Intelligence).")
         }
         #else
-        unavailableReason = String(localized: "FoundationModels auf diesem Ziel nicht verfügbar.")
+        unavailableReason = String(localized: "Erfordert macOS 26 (Apple Intelligence).")
         #endif
     }
 
