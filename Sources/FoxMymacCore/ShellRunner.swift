@@ -10,11 +10,12 @@ public enum ShellRunner {
         process.arguments = arguments
         let pipe = Pipe()
         process.standardOutput = pipe
-        process.standardError = Pipe()
+        process.standardError = FileHandle.nullDevice
         guard (try? process.run()) != nil else { return nil }
+        // Erst lesen, dann warten: Ab rund 64 KB ist die Pipe voll und der Prozess hielte sonst an.
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
         guard process.terminationStatus == 0 else { return nil }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         return String(data: data, encoding: .utf8)
     }
 
@@ -27,8 +28,8 @@ public enum ShellRunner {
         process.standardOutput = pipe
         process.standardError = pipe
         guard (try? process.run()) != nil else { return (nil, -1) }
-        process.waitUntilExit()
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
         return (String(data: data, encoding: .utf8), process.terminationStatus)
     }
 }

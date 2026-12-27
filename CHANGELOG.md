@@ -5,6 +5,13 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ## [Unreleased]
 
+### Behoben
+
+- „Ganzen Mac scannen“ scheiterte auf jedem Mac: Ein einziger nicht lesbarer Ordner verwarf das ganze
+  Ergebnis, und die Zeilenumbrüche der Ausgabe gingen verloren. Schlägt der Scan trotzdem fehl, nennt
+  die App jetzt den Grund.
+- Prüfungen mit mehr als 64 KB Ausgabe (z. B. Ruhezustand-Protokoll) konnten hängen bleiben.
+
 ## [1.0.0] – 2026-12-27
 
 Erste veröffentlichte Version.

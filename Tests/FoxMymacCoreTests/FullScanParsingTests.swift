@@ -124,7 +124,7 @@ final class FullScanParsingTests: XCTestCase {
     }
 
     func testFullScanCommandIsConstantWithoutInterpolation() {
-        XCTAssertEqual(AdminCommands.fullScanDataVolume, "du -x -k -d 3 /System/Volumes/Data 2>/dev/null")
+        XCTAssertEqual(AdminCommands.fullScanDataVolume, "du -x -k -d 3 /System/Volumes/Data 2>/dev/null; true")
         let call = AdminCommands.osascriptDu(volumePath: "/Volumes/USB Disk")
         XCTAssertEqual(call.path, "/usr/bin/osascript")
         XCTAssertEqual(call.arguments.last, "/Volumes/USB Disk")                       // Pfad nur als argv

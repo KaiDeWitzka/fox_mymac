@@ -47,12 +47,24 @@ final class FullScanService {
             statusMessage = "Scan abgebrochen."
             return
         }
-        guard let result else {
-            statusMessage = "Scan abgebrochen oder fehlgeschlagen."
+        let output: String
+        switch result {
+        case .success(let text):
+            output = text
+        case .cancelledByUser:
+            statusMessage = "Scan abgebrochen: Kein Admin-Passwort eingegeben."
+            return
+        case .failed(let reason):
+            statusMessage = "Scan fehlgeschlagen: \(reason)"
+            return
+        }
+        let entries = FullScanParsing.parseDu(output)
+        guard !entries.isEmpty else {
+            statusMessage = "Scan fehlgeschlagen: Es kamen keine Messwerte zurück."
             return
         }
         let ownHome = "/System/Volumes/Data/Users/" + NSHomeDirectory().split(separator: "/").last.map(String.init)!
-        let aggregated = FullScanParsing.aggregateOtherUsers(FullScanParsing.parseDu(result), ownHome: ownHome)
+        let aggregated = FullScanParsing.aggregateOtherUsers(entries, ownHome: ownHome)
         tree = FullScanParsing.tree(from: aggregated, root: "/System/Volumes/Data", maxDepth: 3)
         statusMessage = "Scan fertig: \(aggregated.count) Einträge."
 
@@ -63,7 +75,7 @@ final class FullScanService {
                 statusMessage = "Scanne \(volume) …"
                 let call = AdminCommands.osascriptDu(volumePath: volume)
                 let out = await Task.detached(operation: { Self.runScan(command: call, handle: handle) }).value
-                if !cancelled, let out {
+                if !cancelled, case .success(let out) = out {
                     volumeResults.append((URL(fileURLWithPath: volume).lastPathComponent,
                                            FullScanParsing.tree(from: FullScanParsing.parseDu(out), root: volume, maxDepth: 3)))
                 }
@@ -79,28 +91,25 @@ final class FullScanService {
         handle.terminate()
     }
 
-    /// Führt osascript mit Admin aus, du-Ausgabe landet in einer Temp-Datei (0600), wird gelesen und gelöscht.
-    nonisolated private static func runScan(command: (path: String, arguments: [String]), handle: ScanProcessHandle) -> String? {
-        let temp = FileManager.default.temporaryDirectory
-            .appendingPathComponent("fox_mymac-scan-\(UUID().uuidString).txt")
-        FileManager.default.createFile(atPath: temp.path, contents: nil, attributes: [.posixPermissions: 0o600])
-        defer { try? FileManager.default.removeItem(at: temp) }
-
+    /// Führt osascript mit Admin aus. Das Ergebnis bleibt im Speicher.
+    nonisolated private static func runScan(command: (path: String, arguments: [String]), handle: ScanProcessHandle) -> AdminCallResult {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: command.path)
         process.arguments = command.arguments
         let out = Pipe()
+        let err = Pipe()
         process.standardOutput = out
-        process.standardError = Pipe()
-        guard (try? process.run()) != nil else { return nil }
+        process.standardError = err
+        do { try process.run() } catch { return .failed(error.localizedDescription) }
         handle.set(process)
         defer { handle.set(nil) }
+        // Erst lesen, dann warten: Eine volle Pipe hält den Prozess sonst an. stderr ist kurz.
         let data = out.fileHandleForReading.readDataToEndOfFile()
+        let errorData = err.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        guard process.terminationStatus == 0 else { return nil }
-        try? data.write(to: temp)
-        guard let fileData = try? Data(contentsOf: temp) else { return nil }
-        return String(data: fileData, encoding: .utf8)
+        return AdminCallResult.evaluate(output: String(decoding: data, as: UTF8.self),
+                                        errorOutput: String(decoding: errorData, as: UTF8.self),
+                                        exitStatus: process.terminationStatus)
     }
 }
 
