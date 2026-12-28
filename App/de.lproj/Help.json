@@ -84,7 +84,7 @@
         }
       ],
       "tips": [
-        "Der Komplett-Scan fragt einmal nach dem Admin-Passwort, auch bei mehreren Laufwerken, dauert je nach Laufwerk mehrere Minuten und löscht nichts.",
+        "Der Komplett-Scan fragt einmal nach dem Admin-Passwort für das interne Laufwerk. Externe misst er danach ohne Passwort. Er dauert je nach Laufwerk mehrere Minuten und löscht nichts.",
         "Erteilst du den Vollzugriff, starte fox_mymac danach neu.",
         "Die Werte können vom Finder abweichen, weil macOS löschbaren Speicher unterschiedlich mitzählt."
       ]
