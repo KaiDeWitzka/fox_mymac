@@ -97,6 +97,7 @@
 "Diagnose läuft …" = "Running diagnostics …";
 "Die Einträge lassen sich nicht wiederherstellen." = "The entries cannot be restored.";
 "Die Hilfe ist nur im App-Paket enthalten." = "Help is only included in the app package.";
+"Die Sprache lässt sich nur im App-Paket umstellen." = "The language can only be changed in the app bundle.";
 "Diese Programme halten den Mac wach" = "These programs keep the Mac awake";
 "Downloads" = "Downloads";
 "Downloads älter als %lld Tage" = "Downloads older than %lld days";
@@ -130,6 +131,7 @@
 "Ganzen Mac scannen …" = "Scan entire Mac …";
 "Ganzen Mac scannen?" = "Scan entire Mac?";
 "Garantie-Status bei Apple prüfen" = "Check warranty status with Apple";
+"Gilt nach einem Neustart der App." = "Takes effect after restarting the app.";
 "Grafik" = "Graphics";
 "Große, lange nicht geöffnete Dateien" = "Large files not opened for a long time";
 "Größe: %@" = "Size: %@";
@@ -150,6 +152,7 @@
 "In den Papierkorb" = "Move to Trash";
 "In den Papierkorb legen" = "Move to the Trash";
 "Installer bereits installierter Apps" = "Installers of apps already installed";
+"Jetzt neu starten" = "Restart Now";
 "Jetzt scannen (Admin-Passwort erforderlich)" = "Scan now (administrator password required)";
 "Kann weg" = "Can go";
 "Kapazität" = "Capacity";
@@ -167,6 +170,7 @@
 "Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
+"Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Restart failed. Quit the app and open it again.";
 "Programme neu anmelden" = "Re-register apps";
 "Programme neu angemeldet" = "Apps re-registered";
 "Lese Ruhezustand …" = "Reading sleep state …";
@@ -241,6 +245,7 @@
 "Speicher-Analyse" = "Storage analysis";
 "Spotlight neu indizieren" = "Rebuild Spotlight index";
 "Spotlight-Neuaufbau gestartet (dauert)" = "Spotlight rebuild started (takes a while)";
+"Sprache" = "Language";
 "Start" = "Starts";
 "Start & Sicherheit" = "Startup & security";
 "Start-Objekte" = "Launch items";
@@ -278,6 +283,7 @@
 "Weg nach Neustart" = "Removed after restart";
 "Wenig Speicherplatz frei" = "Low free storage";
 "Widerrufen: Papierkorb" = "Undo: Trash";
+"Wie macOS" = "Same as macOS";
 "Wiederherstellen nicht möglich: %@" = "Cannot restore: %@";
 "Wird geprüft …" = "Checking …";
 "Wähle links ein Thema." = "Choose a topic on the left.";

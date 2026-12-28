@@ -52,5 +52,7 @@ struct FoxMymacApp: App {
                 .frame(minWidth: 640, minHeight: 360)
         }
         .defaultSize(width: 860, height: 520)
+
+        Settings { SettingsView() }
     }
 }
