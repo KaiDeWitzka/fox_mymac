@@ -255,6 +255,10 @@
           "meaning": "Anzahl der Berichte je Programm. Einzelne sind normal, viele in kurzer Zeit sprechen für ein Problem mit dem Programm. „JetsamEvent“ steht für knappen Arbeitsspeicher."
         },
         {
+          "term": "Letzte Backups",
+          "meaning": "„Time Machine“ sichert diesen Mac. „Finder“ steht für Backups von iPhone und iPad, die auf diesem Mac liegen, je Gerät mit Datum. iCloud-Backups sieht fox_mymac nicht."
+        },
+        {
           "term": "Kein Backup gefunden",
           "meaning": "Das Time-Machine-Laufwerk ist verbunden, enthält aber kein fertiges Backup. Andere Backup-Programme erkennt fox_mymac nicht."
         },

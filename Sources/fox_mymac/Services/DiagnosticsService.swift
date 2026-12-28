@@ -11,6 +11,8 @@ final class DiagnosticsService {
     var crashSummary: [(app: String, count: Int, latest: String)] = []
     /// `nil`, solange noch nicht geprüft.
     var backup: BackupState?
+    /// iPhone- und iPad-Backups aus dem Finder.
+    var deviceBackups: DeviceBackups?
     /// Das Backup-Laufwerk fehlt; die Ansicht fragt vor der Diagnose nach.
     var waitsForDrive = false
     private var askedForDrive = false
@@ -41,6 +43,7 @@ final class DiagnosticsService {
 
     /// Auch für „Alles prüfen“ in der Übersicht.
     func checkBackup() async {
+        deviceBackups = await Task.detached { DeviceBackups.check() }.value
         backup = await Task.detached { BackupParsing.check() }.value
         if case .notConnected = backup { return }
         waitsForDrive = false

@@ -25,6 +25,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Hinzugefügt
 
+- Backups: Diagnose und Übersicht zeigen Time Machine und die Finder-Backups von iPhone und iPad getrennt,
+  je Gerät mit Datum. Unter „Abfälle“ stehen Gerätename und Datum statt der Kennung.
 - Das Protokoll hat einen eigenen Eintrag in der Seitenleiste und ein Hilfethema.
 
 ### Geändert
