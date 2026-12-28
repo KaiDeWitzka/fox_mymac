@@ -4,9 +4,9 @@ import Foundation
 
 public enum DiagnosticsParsing {
 
-    /// D25: SMART-Status aus `diskutil info disk0` („SMART status: Verified“).
+    /// D25: SMART-Status aus `diskutil info disk0` („SMART Status: Verified“).
     public static func smartStatus(fromDiskutilInfo output: String) -> String? {
-        firstCapture("SMART status:\\s*(.+)", in: output)
+        firstCapture("(?i)SMART status:\\s*(.+)", in: output)
     }
 
     /// D25: Ergebnis von `diskutil verifyVolume /` – Erfolg vs. Fehlermeldung.
@@ -37,18 +37,15 @@ public enum DiagnosticsParsing {
             .sorted { $0.count > $1.count }
     }
 
-    /// D29: Akku-Daten aus `system_profiler SPPowerDataType -json`.
-    public static func batteryInfo(fromProfilerJSON json: String) -> (cycles: Int, health: String, conditionPercent: Int)? {
+    /// D29: Akku-Daten aus `system_profiler SPPowerDataType -json`. Die Werte stehen unter
+    /// `sppower_battery_health_info`, die Kapazität als Text („92%“).
+    public static func batteryInfo(fromProfilerJSON json: String) -> (cycles: Int, health: String, conditionPercent: Int?)? {
         guard let items = SystemOutputParsing.itemsArray(fromProfilerJSON: json),
-              let battery = items.first(where: { ($0["sppower_battery_cycle_count"] as? Int) != nil }) ?? items.first,
-              let cycles = battery["sppower_battery_cycle_count"] as? Int else { return nil }
-        let health = battery["sppower_battery_health"] as? String ?? String(localized: "Unbekannt")
-        var conditionPercent = 0
-        if let full = battery["sppower_full_charge_capacity"] as? Int,
-           let max = battery["sppower_max_capacity"] as? Int, max > 0 {
-            conditionPercent = Int(Double(full) / Double(max) * 100)
-        }
-        return (cycles, health, conditionPercent)
+              let info = items.lazy.compactMap({ $0["sppower_battery_health_info"] as? [String: Any] }).first,
+              let cycles = info["sppower_battery_cycle_count"] as? Int else { return nil }
+        let percent = (info["sppower_battery_health_maximum_capacity"] as? String)
+            .flatMap { Int($0.prefix { $0.isNumber }) }
+        return (cycles, info["sppower_battery_health"] as? String ?? String(localized: "Unbekannt"), percent)
     }
 
     private static func firstCapture(_ pattern: String, in text: String) -> String? {

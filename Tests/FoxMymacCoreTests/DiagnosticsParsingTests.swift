@@ -4,7 +4,7 @@ import XCTest
 final class DiagnosticsParsingTests: XCTestCase {
 
     func testSmartStatus() {
-        let info = "   SMART status: Verified\n   Media Type: SSD"
+        let info = "   SMART Status:              Verified\n   Media Type: SSD"
         XCTAssertEqual(DiagnosticsParsing.smartStatus(fromDiskutilInfo: info), "Verified")
     }
 
@@ -30,7 +30,9 @@ final class DiagnosticsParsingTests: XCTestCase {
 
     func testBatteryInfo() {
         let json = """
-        [{"_items":[{"_name":"SPPowerDataType","sppower_battery_cycle_count":412,"sppower_battery_health":"Good","sppower_full_charge_capacity":4800,"sppower_max_capacity":5088}]}]
+        {"SPPowerDataType":[{"_name":"spbattery_information",
+          "sppower_battery_charge_info":{"sppower_battery_state_of_charge":80},
+          "sppower_battery_health_info":{"sppower_battery_cycle_count":412,"sppower_battery_health":"Good","sppower_battery_health_maximum_capacity":"94%"}}]}
         """
         let info = DiagnosticsParsing.batteryInfo(fromProfilerJSON: json)
         XCTAssertEqual(info?.cycles, 412)

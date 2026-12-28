@@ -16,7 +16,7 @@ final class DiagnosticsService {
     /// Das Backup-Laufwerk fehlt; die Ansicht fragt vor der Diagnose nach.
     var waitsForDrive = false
     private var askedForDrive = false
-    var battery: (cycles: Int, health: String, conditionPercent: Int)?
+    var battery: (cycles: Int, health: String, conditionPercent: Int?)?
     var hasBattery = false
     var isLoading = false
     var statusMessage = ""

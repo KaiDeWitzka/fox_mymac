@@ -59,13 +59,13 @@ final class SecurityParsingTests: XCTestCase {
 
     func testXprotectLastUpdate() {
         let json = """
-        [{"_items":[
-          {"displayName":"XProtectPlistConfigData", "installDate":"2026-11-01 10:00:00 +0000"},
-          {"displayName":"XProtectPayloads", "installDate":"2026-12-10 09:00:00 +0000"},
-          {"displayName":"Safari", "installDate":"2026-12-15 09:00:00 +0000"}
-        ]}]
+        {"SPInstallHistoryDataType":[
+          {"_name":"XProtectPlistConfigData", "install_date":"2026-11-01T10:00:00Z"},
+          {"_name":"XProtectPayloads", "install_date":"2026-12-10T09:00:00Z"},
+          {"_name":"Safari", "install_date":"2026-12-15T09:00:00Z"}
+        ]}
         """
-        XCTAssertEqual(SecurityParsing.xprotectLastUpdate(from: json), "2026-12-10 09:00:00 +0000")
+        XCTAssertEqual(SecurityParsing.xprotectLastUpdate(from: json), ISO8601DateFormatter().date(from: "2026-12-10T09:00:00Z"))
     }
 
     func testLaunchAgentLabelFromPlist() {

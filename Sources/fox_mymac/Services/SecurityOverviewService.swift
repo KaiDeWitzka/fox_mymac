@@ -73,7 +73,8 @@ final class SecurityOverviewService {
         let profiles = ShellRunner.run("/usr/bin/profiles", ["list"]).map(SecurityParsing.profileNames(from:)) ?? []
         let enrollment = ShellRunner.run("/usr/bin/profiles", ["status", "-type", "enrollment"]).map(SecurityParsing.enrollmentStatus(from:)) ?? ""
         let extensions = ShellRunner.run("/usr/bin/systemextensionsctl", ["list"]).map(SystemExtensionParsing.parse) ?? []
-        let xprotect = ShellRunner.run("/usr/sbin/system_profiler", ["SPInstallHistoryDataType", "-json"]).flatMap(SecurityParsing.xprotectLastUpdate(from:)) ?? ""
+        let xprotect = ShellRunner.run("/usr/sbin/system_profiler", ["SPInstallHistoryDataType", "-json"]).flatMap(SecurityParsing.xprotectLastUpdate(from:))?
+            .formatted(date: .abbreviated, time: .omitted) ?? ""
 
         if xprotect.isEmpty { AppLog.shared.note("XProtect: no install date found") }
 

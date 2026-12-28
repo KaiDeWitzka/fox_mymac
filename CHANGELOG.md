@@ -7,6 +7,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Behoben
 
+- Diagnose und Sicherheit: SMART-Status, letztes XProtect-Update und Akkuwerte fehlten, weil die App die
+  Ausgaben von macOS nicht verstand. Systeminfos fragt sie nun nur noch einmal statt mehrfach ab.
 - Start-Objekte: Signatur, laufende Dienste und Exit-Codes werden richtig gelesen. Bisher galten alle
   Programme als „Nicht signiert“ und „läuft nicht“.
 - Ruhezustand: Die App rief `pmset` unter einem falschen Pfad auf und meldete deshalb immer „Nichts

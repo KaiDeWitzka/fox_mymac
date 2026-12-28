@@ -67,4 +67,17 @@ final class RealCommandTests: XCTestCase {
         XCTAssertNotNil(BackupParsing.destinations(from: output), output)
         XCTAssertNotEqual(BackupParsing.check(), .unknown)
     }
+
+    func testSmartUndInstallationsverlaufWerdenVerstanden() throws {
+        let disk = try XCTUnwrap(ShellRunner.run("/usr/sbin/diskutil", ["info", "disk0"]))
+        XCTAssertNotNil(DiagnosticsParsing.smartStatus(fromDiskutilInfo: disk), disk)
+        // Ob XProtect-Einträge da sind, hängt vom Mac ab; das Format muss stimmen.
+        let history = try XCTUnwrap(ShellRunner.run("/usr/sbin/system_profiler", ["SPInstallHistoryDataType", "-json"]))
+        let items = try XCTUnwrap(SystemOutputParsing.itemsArray(fromProfilerJSON: history), String(history.prefix(800)))
+        let date = try XCTUnwrap(items.first?["install_date"] as? String, String(history.prefix(800)))
+        XCTAssertNotNil(ISO8601DateFormatter().date(from: date), date)
+        XCTAssertNotNil(items.first?["_name"])
+        let hardware = try XCTUnwrap(ShellRunner.run("/usr/sbin/system_profiler", ["SPHardwareDataType", "-json"]))
+        XCTAssertNotNil(SystemOutputParsing.itemsArray(fromProfilerJSON: hardware)?.first?["machine_model"])
+    }
 }
