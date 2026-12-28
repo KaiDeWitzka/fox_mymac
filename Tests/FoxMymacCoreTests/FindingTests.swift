@@ -20,7 +20,8 @@ final class FindingTests: XCTestCase {
         let findings = Findings.build(
             securityLevels: [
                 ("Firewall", "off", "x-apple.systempreferences:com.apple.preference.security?Firewall"),
-                ("FileVault", "ok", nil)
+                ("FileVault", "ok", nil),
+                ("Bildschirmsperre", "info", nil)
             ],
             volumeFree: nil, volumeTotal: 0, cleanupBytes: 0, downloadsBytes: 0, logsBytes: 0
         )

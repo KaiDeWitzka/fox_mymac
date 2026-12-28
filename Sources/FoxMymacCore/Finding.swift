@@ -58,6 +58,9 @@ public enum Findings {
             switch item.level {
             case "ok":
                 findings.append(Finding(id: "sec-\(item.title)", severity: .ok, title: item.title, detail: String(localized: "in Ordnung"), actionTitle: String(localized: "Anzeigen"), source: String(localized: "Sicherheit")))
+            case "info":
+                // macOS hat keine klare Auskunft gegeben: kein Befund, die Sicherheits-Ansicht erklärt es.
+                break
             default:
                 findings.append(Finding(id: "sec-\(item.title)", severity: .needsYou, title: item.title, detail: String(localized: "nicht optimal"), targetSection: "security", settingsURL: item.settingsURL, actionTitle: item.settingsURL != nil ? String(localized: "Einstellungen") : String(localized: "Anzeigen"), source: String(localized: "Sicherheit")))
             }
