@@ -99,7 +99,7 @@ struct MaintenanceView: View {
 
     private func execute(_ action: MaintenanceAction) {
         switch action {
-        case .launchServices: maintenance.runRebuildLaunchServices()
+        case .launchServices: maintenance.runReregisterApps()
         case .quickLook: maintenance.runResetQuickLook()
         case .finderDock: maintenance.runRestartFinderDock()
         case .flushDNS: maintenance.runFlushDNSCache()

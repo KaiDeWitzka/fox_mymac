@@ -55,7 +55,7 @@ final class RealCommandTests: XCTestCase {
     }
 
     func testWartungsbefehleLaufenDurch() {
-        for command in [MaintenanceCommands.rebuildLaunchServices(), MaintenanceCommands.resetQuickLookCache()] {
+        for command in [MaintenanceCommands.reregisterApps(), MaintenanceCommands.resetQuickLookCache()] {
             let result = ShellRunner.execute(command.path, command.arguments)
             XCTAssertEqual(result.exitStatus, 0, "\(command.arguments) \(result.output.prefix(1500)) \(result.errorOutput.prefix(1500))")
         }

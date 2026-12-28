@@ -91,6 +91,14 @@ swift build
 swift test   # Tests für die Fachlogik (FoxMymacCore)
 ```
 
+Meldet der Bau `plugin for module 'SwiftUIMacros' not found`, sind die Command Line Tools statt Xcode
+aktiv. `scripts/build-app.sh` nimmt dann von selbst ein installiertes Xcode. Für `swift build`,
+`swift test` und `swift run` einmal umstellen:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+```
+
 Einschränkungen: nur für Apple Silicon (arm64), macOS 14 oder neuer; ad-hoc signiert, nicht
 notarisiert. Berechtigungen (Automation, Festplattenvollzugriff) fragt macOS für diese Kopie neu ab –
 bei der ad-hoc-signierten Download-Version gilt eine erteilte Berechtigung nur für genau diesen Build.

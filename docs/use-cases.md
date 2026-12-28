@@ -59,7 +59,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | umgesetzt (W11) |
 | D28 | Systembericht exportieren | lesen + Export | nein | niedrig | neu |
 | D29 | Akku-Zustand | lesen | nein | mittel | umgesetzt (W11) |
-| E30 | LaunchServices neu aufbauen | Aktion | nein | mittel | umgesetzt (W6) |
+| E30 | Programme neu anmelden (LaunchServices) | Aktion | nein | mittel | umgesetzt (W6) |
 | E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | umgesetzt (W6) |
 | E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | umgesetzt (W6) |
 | E33 | DNS-Cache leeren | Aktion | ja | niedrig | umgesetzt (W12) |
@@ -211,12 +211,12 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 
 ## E – Wartung
 
-### E30 LaunchServices neu aufbauen
+### E30 Programme neu anmelden (LaunchServices)
 
-- **Ziel:** Doppelte Einträge im „Öffnen mit“-Menü, falsche Standard-Apps.
+- **Ziel:** Fehlende Einträge im „Öffnen mit“-Menü.
 - **Bordmittel:** `lsregister` aus
   `/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/`.
-  Genaue Optionen auf der aktuellen macOS-Version prüfen, bevor die Welle startet.
+  Den kompletten Neuaufbau (`-kill`) hat Apple entfernt, möglich ist nur das erneute Anmelden (`-r`).
 
 ### E31 QuickLook-Cache zurücksetzen
 

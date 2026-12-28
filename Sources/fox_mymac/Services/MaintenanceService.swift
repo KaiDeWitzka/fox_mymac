@@ -35,8 +35,8 @@ final class MaintenanceService {
     /// Die letzte Aktion ist gescheitert; die Ansicht bietet dann das Protokoll an.
     var hasFailed = false
 
-    func runRebuildLaunchServices() {
-        run(MaintenanceCommands.rebuildLaunchServices(), name: String(localized: "LaunchServices neu aufgebaut"))
+    func runReregisterApps() {
+        run(MaintenanceCommands.reregisterApps(), name: String(localized: "Programme neu angemeldet"))
     }
 
     func runResetQuickLook() {
@@ -80,7 +80,7 @@ final class MaintenanceService {
     private func run(_ command: (path: String, arguments: [String]), name: String) {
         isRunning = true
         defer { isRunning = false }
-        if ShellRunner.run(command.path, command.arguments) != nil || command.arguments.contains("-kill") {
+        if ShellRunner.run(command.path, command.arguments) != nil {
             hasFailed = false
             statusMessage = name
         } else {
