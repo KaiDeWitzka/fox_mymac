@@ -9,15 +9,47 @@ final class DiagnosticsService {
     var volumeCheckOK: Bool?
     var volumeCheckMessage = ""
     var crashSummary: [(app: String, count: Int, latest: String)] = []
-    var latestBackup = ""
+    /// `nil`, solange noch nicht geprüft.
+    var backup: BackupState?
+    /// Das Backup-Laufwerk fehlt; die Ansicht fragt vor der Diagnose nach.
+    var waitsForDrive = false
+    private var askedForDrive = false
     var battery: (cycles: Int, health: String, conditionPercent: Int)?
     var hasBattery = false
     var isLoading = false
     var statusMessage = ""
 
+    /// Prüft zuerst das Backup-Laufwerk. Fehlt es, wartet die Diagnose einmal je App-Start auf die
+    /// Entscheidung: anschließen oder ohne Laufwerk weitermachen.
+    func start() async {
+        guard !isLoading else { return }
+        await checkBackup()
+        if case .notConnected = backup, !askedForDrive {
+            askedForDrive = true
+            waitsForDrive = true
+        } else {
+            await load()
+        }
+    }
+
+    /// Nach dem Anschließen: weiter nur, wenn das Laufwerk jetzt da ist.
+    func retryDrive() async {
+        await checkBackup()
+        if case .notConnected = backup { return }
+        await load()
+    }
+
+    /// Auch für „Alles prüfen“ in der Übersicht.
+    func checkBackup() async {
+        backup = await Task.detached { BackupParsing.check() }.value
+        if case .notConnected = backup { return }
+        waitsForDrive = false
+    }
+
     func load() async {
         guard !isLoading else { return }
         isLoading = true
+        waitsForDrive = false
         defer { isLoading = false }
         statusMessage = String(localized: "Diagnose läuft …")
 
@@ -26,7 +58,6 @@ final class DiagnosticsService {
                 ShellRunner.run("/usr/sbin/diskutil", ["info", "disk0"]).flatMap(DiagnosticsParsing.smartStatus(fromDiskutilInfo:)) ?? String(localized: "unbekannt"),
                 ShellRunner.run("/usr/sbin/diskutil", ["verifyVolume", "/"]).map { (DiagnosticsParsing.verifyVolumeSucceeded(from: $0), $0) } ?? (false, ""),
                 Self.crashReports(),
-                ShellRunner.run("/usr/bin/tmutil", ["latestbackup"]).map(DiagnosticsParsing.latestBackupPath(fromTmutil:)) ?? nil,
                 ShellRunner.run("/usr/sbin/system_profiler", ["SPPowerDataType", "-json"]).flatMap(DiagnosticsParsing.batteryInfo(fromProfilerJSON:))
             )
         }.value
@@ -37,9 +68,8 @@ final class DiagnosticsService {
         volumeCheckOK = result.1.0
         volumeCheckMessage = result.1.1
         crashSummary = result.2
-        latestBackup = result.3 ?? String(localized: "kein Backup gefunden")
-        battery = result.4
-        hasBattery = result.4 != nil
+        battery = result.3
+        hasBattery = result.3 != nil
         statusMessage = String(localized: "Diagnose abgeschlossen.")
     }
 

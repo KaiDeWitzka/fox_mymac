@@ -46,7 +46,7 @@ struct ContentView: View {
         } detail: {
             switch selection.id {
             case "dashboard":
-                DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, spaceAnalysis: spaceAnalysis, ai: ai, selection: $selection)
+                DashboardView(systemInfo: systemInfo, security: security, cleanup: cleanup, downloads: downloadsCleaner, logs: logCleaner, sleep: sleep, diagnostics: diagnostics, spaceAnalysis: spaceAnalysis, ai: ai, selection: $selection)
             case "storage":
                 StorageView(scanner: scanner, spaceAnalysis: spaceAnalysis, fullScan: fullScan, ai: ai, selection: $selection)
             case "cleanup":

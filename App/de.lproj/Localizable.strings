@@ -71,6 +71,7 @@
 "Automation-Berechtigung nötig" = "Automation-Berechtigung nötig";
 "Automatische Updates" = "Automatische Updates";
 "Backup" = "Backup";
+"Backup-Laufwerk „%@“ ist nicht verbunden" = "Backup-Laufwerk „%@“ ist nicht verbunden";
 "Benutzer" = "Benutzer";
 "Benutzerordner aller Konten" = "Benutzerordner aller Konten";
 "Berechtigungen" = "Berechtigungen";
@@ -177,7 +178,10 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
+"Laufwerk nicht verbunden" = "Laufwerk nicht verbunden";
+"Laufwerk nicht verbunden, letztes Backup: %@" = "Laufwerk nicht verbunden, letztes Backup: %@";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Neustart fehlgeschlagen. Beende die App und öffne sie wieder.";
+"Ohne Laufwerk prüfen" = "Ohne Laufwerk prüfen";
 "Programme neu anmelden" = "Programme neu anmelden";
 "Programme neu angemeldet" = "Programme neu angemeldet";
 "Lese Ruhezustand …" = "Lese Ruhezustand …";
@@ -239,6 +243,7 @@
 "Scanne %@ …" = "Scanne %@ …";
 "Scanne Home-Verzeichnis …" = "Scanne Home-Verzeichnis …";
 "Scanne …" = "Scanne …";
+"Schließ es an, damit die Diagnose auch das Backup prüfen kann. Alles andere geht ohne." = "Schließ es an, damit die Diagnose auch das Backup prüfen kann. Alles andere geht ohne.";
 "Schutz" = "Schutz";
 "Schutzfunktionen" = "Schutzfunktionen";
 "Seriennummer" = "Seriennummer";
@@ -276,6 +281,7 @@
 "Systeminfos aktualisieren" = "Systeminfos aktualisieren";
 "Systeminfos geladen." = "Systeminfos geladen.";
 "Team-ID" = "Team-ID";
+"Time Machine ist nicht eingerichtet" = "Time Machine ist nicht eingerichtet";
 "Typ" = "Typ";
 "Unbekannt" = "Unbekannt";
 "Update-Prüfung fehlgeschlagen." = "Update-Prüfung fehlgeschlagen.";
@@ -341,6 +347,7 @@
 "nicht erteilt – Login-Items funktionieren sonst nicht" = "nicht erteilt – Login-Items funktionieren sonst nicht";
 "nicht erteilt – z. B. für Backups nötig" = "nicht erteilt – z. B. für Backups nötig";
 "nicht lesbar" = "nicht lesbar";
+"nicht lesbar, Festplattenvollzugriff fehlt" = "nicht lesbar, Festplattenvollzugriff fehlt";
 "nicht optimal" = "nicht optimal";
 "noch nicht geprüft" = "noch nicht geprüft";
 "unbekannt" = "unbekannt";

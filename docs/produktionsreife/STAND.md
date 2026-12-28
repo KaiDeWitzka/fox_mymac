@@ -19,6 +19,7 @@
 - **Nach v1.0.0 (Auftrag Kai, 2026-12-27):** Komplett-Scan repariert (#3); Englisch und Hilfe (#4); lokales Protokoll (#5); Vorabversionen im Release-Workflow (#6). **v1.1.0 veröffentlicht (2026-12-28).** Der Tag `v1.0.1-beta` ist verbraucht, weil er auf Version 1.0.0 zeigt. Danach: falsche Anzeigen bei Start-Objekten, Ruhezustand, Updates und Bildschirmsperre behoben (eigener PR), Tests laufen gegen echte macOS-Befehle. Lokaler Bau: Das Bauskript nimmt Xcode, wenn nur die Command Line Tools aktiv sind. Sprachumschalter in den Einstellungen der App. Speicher-Ansicht neu gegliedert, Komplett-Scan mit einer Passwortabfrage.
 - **Fortsetzungsschritte:** W10-PR mergen, CI watch; lokaler Nachtest je Welle durch Kai; danach Diagnose (D25–D29), dann Admin & C9.
 - **Protokoll (2026-12-28):** zusätzlich als eigener Eintrag in der Seitenleiste, mit Hilfethema.
+- **Backup (2026-12-28):** Diagnose prüft zuerst, ob das Time-Machine-Laufwerk verbunden ist, und fragt sonst nach; Übersicht zeigt den Backup-Stand.
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
 (siehe UEBERGABE 9.8).
