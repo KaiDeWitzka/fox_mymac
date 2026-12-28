@@ -91,27 +91,23 @@ final class UiV2ParsingTests: XCTestCase {
 
     func testLaunchctlStatus() {
         let running = """
-        {
-          "PID" : 4711,
-          "LastExitStatus" : 0,
-          "Label" : "com.example.a"
+        system/com.example.a = {
+        \tactive count = 7
+        \tstate = running
+        \tpid = 4711
+        \tlast exit code = 0
         }
         """
-        let status = LaunchAgentParsing.status(fromLaunchctl: running)
-        XCTAssertTrue(status.running)
-        XCTAssertEqual(status.pid, 4711)
-        XCTAssertEqual(status.lastExitStatus, 0)
+        XCTAssertEqual(LaunchAgentParsing.status(fromLaunchctl: running), .init(running: true, pid: 4711, lastExitStatus: 0))
 
         let notRunning = """
-        {
-          "LastExitStatus" : 78,
-          "Label" : "com.example.b"
+        gui/501/com.example.b = {
+        \tstate = not running
+        \tlast exit code = 78: EX_CONFIG
         }
         """
-        let status2 = LaunchAgentParsing.status(fromLaunchctl: notRunning)
-        XCTAssertFalse(status2.running)
-        XCTAssertNil(status2.pid)
-        XCTAssertEqual(status2.lastExitStatus, 78)
+        XCTAssertEqual(LaunchAgentParsing.status(fromLaunchctl: notRunning), .init(running: false, pid: nil, lastExitStatus: 78))
+        XCTAssertEqual(LaunchAgentParsing.status(fromLaunchctl: "\tlast exit code = (never exited)"), .init(running: false, pid: nil, lastExitStatus: nil))
     }
 
     func testCodeSignInfo() {

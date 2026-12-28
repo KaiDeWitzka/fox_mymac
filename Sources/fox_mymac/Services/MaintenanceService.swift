@@ -17,8 +17,8 @@ final class SleepService {
         statusMessage = String(localized: "Lese Ruhezustand …")
         let result = await Task.detached {
             (
-                ShellRunner.run("/usr/sbin/pmset", ["-g", "assertions"]).map(SleepParsing.activeBlockers(fromAssertions:)) ?? [],
-                ShellRunner.run("/usr/sbin/pmset", ["-g", "log"]).map { SleepParsing.recentEvents(fromLog: $0) } ?? []
+                ShellRunner.run(SleepParsing.pmsetPath, ["-g", "assertions"]).map(SleepParsing.activeBlockers(fromAssertions:)) ?? [],
+                ShellRunner.run(SleepParsing.pmsetPath, ["-g", "log"]).map { SleepParsing.recentEvents(fromLog: $0) } ?? []
             )
         }.value
         blockers = result.0

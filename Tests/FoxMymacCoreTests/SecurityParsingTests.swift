@@ -25,11 +25,15 @@ final class SecurityParsingTests: XCTestCase {
     }
 
     func testAutoUpdatesAndScreenLock() {
-        let defaultsOutput = "{\n    AutomaticCheckEnabled = 1;\n    AutomaticallyInstallAppUpdates = 1;\n}"
-        XCTAssertEqual(SecurityParsing.autoUpdates(from: defaultsOutput), .ok)
-        XCTAssertEqual(SecurityParsing.autoUpdates(from: "AutomaticCheckEnabled = 0"), .warn)
-        XCTAssertEqual(SecurityParsing.screenLock(from: "askForPassword = 1"), .ok)
-        XCTAssertEqual(SecurityParsing.screenLock(from: "askForPassword = 0"), .warn)
+        XCTAssertEqual(SecurityParsing.autoUpdates(from: "Automatic checking for updates is turned on"), .ok)
+        XCTAssertEqual(SecurityParsing.autoUpdates(from: "Automatic checking for updates is turned off"), .warn)
+        XCTAssertEqual(SecurityParsing.autoUpdates(from: ""), .info)
+        XCTAssertEqual(SecurityParsing.screenLock(from: "sysadminctl[2532:11552] screenLock delay is 300 seconds"), .ok)
+        XCTAssertEqual(SecurityParsing.screenLock(from: "sysadminctl[2532:11552] screenLock delay is immediate"), .ok)
+        XCTAssertEqual(SecurityParsing.screenLock(from: "sysadminctl[2532:11552] screenLock is off"), .warn)
+        XCTAssertEqual(SecurityParsing.screenLock(from: ""), .info)
+        XCTAssertTrue(SecurityParsing.screenLockText(from: "screenLock delay is 300 seconds").contains("5"))
+        XCTAssertEqual(SecurityParsing.screenLockText(from: "screenLock delay is immediate"), "Das Passwort wird sofort verlangt.")
     }
 
     func testProfileNames() {

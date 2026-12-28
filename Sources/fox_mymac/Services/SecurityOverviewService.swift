@@ -58,16 +58,17 @@ final class SecurityOverviewService {
             items.append(SecurityItem(title: "SIP (System Integrity Protection)", level: SecurityParsing.sip(from: out),
                                       detail: out.trimmingCharacters(in: .whitespacesAndNewlines), settingsURL: nil))
         }
-        if let out = ShellRunner.run("/usr/bin/defaults", ["read", "com.apple.SoftwareUpdate"]) {
-            noteUnrecognized(.autoUpdates, out)
-            items.append(SecurityItem(title: String(localized: "Automatische Updates"), level: SecurityParsing.autoUpdates(from: out),
-                                      detail: "AutomaticCheckEnabled", settingsURL: "x-apple.systempreferences:com.apple.SoftwareUpdate"))
-        }
-        if let out = ShellRunner.run("/usr/bin/defaults", ["read", "com.apple.screensaver"]) {
-            noteUnrecognized(.screenLock, out)
-            items.append(SecurityItem(title: String(localized: "Bildschirmsperre mit Passwort"), level: SecurityParsing.screenLock(from: out),
-                                      detail: "askForPassword", settingsURL: "x-apple.systempreferences:com.apple.preference.security?ScreenLock"))
-        }
+        let schedule = ShellRunner.run("/usr/sbin/softwareupdate", ["--schedule"]) ?? ""
+        noteUnrecognized(.autoUpdates, schedule)
+        let updates = SecurityParsing.autoUpdates(from: schedule)
+        items.append(SecurityItem(title: String(localized: "Automatische Updates"), level: updates,
+                                  detail: SecurityParsing.autoUpdatesText(updates), settingsURL: "x-apple.systempreferences:com.apple.SoftwareUpdate"))
+
+        // sysadminctl schreibt nach stderr, deshalb runWithStatus.
+        let lock = ShellRunner.runWithStatus("/usr/sbin/sysadminctl", ["-screenLock", "status"]).output ?? ""
+        noteUnrecognized(.screenLock, lock)
+        items.append(SecurityItem(title: String(localized: "Bildschirmsperre mit Passwort"), level: SecurityParsing.screenLock(from: lock),
+                                  detail: SecurityParsing.screenLockText(from: lock), settingsURL: "x-apple.systempreferences:com.apple.preference.security?ScreenLock"))
 
         let profiles = ShellRunner.run("/usr/bin/profiles", ["list"]).map(SecurityParsing.profileNames(from:)) ?? []
         let enrollment = ShellRunner.run("/usr/bin/profiles", ["status", "-type", "enrollment"]).map(SecurityParsing.enrollmentStatus(from:)) ?? ""
@@ -101,13 +102,8 @@ final class SecurityOverviewService {
                 let label = spec?.label ?? file.lastPathComponent
                 let program = spec?.program
                 let programExists = program.map { fm.fileExists(atPath: $0) }
-                let signedBy: String? = program.flatMap { path in
-                    guard programExists == true,
-                          let out = ShellRunner.run("/usr/bin/codesign", ["-dv", "--verbose=2", path], logging: .none) else { return nil }
-                    return LaunchAgentParsing.codeSignInfo(from: out).authority
-                }
-                let launchctl = ShellRunner.run("/bin/launchctl", ["print", "\(dir.domain)/\(label)"], logging: .none)
-                let status = launchctl.map(LaunchAgentParsing.status(fromLaunchctl:)) ?? LaunchAgentParsing.LaunchStatus(running: false, pid: nil, lastExitStatus: nil)
+                let signedBy = programExists == true ? program.flatMap(LaunchAgentParsing.signer(ofProgram:)) : nil
+                let status = LaunchAgentParsing.status(ofService: "\(dir.domain)/\(label)")
                 agents.append(LaunchAgentEntry(
                     label: label,
                     path: file.path,

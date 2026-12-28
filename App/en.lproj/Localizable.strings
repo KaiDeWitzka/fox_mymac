@@ -86,6 +86,8 @@
 "Chip" = "Chip";
 "DNS-Cache geleert" = "DNS cache flushed";
 "DNS-Cache leeren" = "Flush DNS cache";
+"Das Passwort wird nach %@ verlangt." = "The password is required after %@.";
+"Das Passwort wird sofort verlangt." = "The password is required immediately.";
 "Datenschutz & Sicherheit öffnen" = "Open Privacy & Security";
 "Datenschutz-Berechtigungen" = "Privacy permissions";
 "Datum: %@" = "Date: %@";
@@ -112,6 +114,7 @@
 "Erneut scannen" = "Scan again";
 "Erneut suchen" = "Search again";
 "Erweiterungen" = "Extensions";
+"Es wird kein Passwort verlangt." = "No password is required.";
 "Es wird nur gemessen (du -x), nichts gelöscht oder verschoben. Andere Benutzerkonten erscheinen nur als Summe." = "This only measures (du -x); nothing is deleted or moved. Other user accounts appear only as a total.";
 "Exit-Code %d" = "Exit code %d";
 "Fehler" = "Error";
@@ -310,7 +313,10 @@
 "läuft (PID %lld)" = "running (PID %lld)";
 "läuft nicht" = "not running";
 "macOS" = "macOS";
+"macOS hat keine eindeutige Auskunft gegeben." = "macOS gave no clear answer.";
 "macOS ist aktuell." = "macOS is up to date.";
+"macOS sucht automatisch nach Updates." = "macOS checks for updates automatically.";
+"macOS sucht nicht automatisch nach Updates." = "macOS does not check for updates automatically.";
 "nicht erteilt – Login-Items funktionieren sonst nicht" = "not granted – login items will not work";
 "nicht erteilt – z. B. für Backups nötig" = "not granted – needed for backups, for example";
 "nicht lesbar" = "not readable";

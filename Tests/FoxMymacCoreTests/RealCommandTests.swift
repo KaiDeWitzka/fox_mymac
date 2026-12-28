@@ -3,16 +3,16 @@ import XCTest
 
 /// Prüft die Parser gegen echte Ausgaben der Bordmittel statt gegen nachgebaute Beispiele.
 final class RealCommandTests: XCTestCase {
-    func testAppleProgrammGiltAlsSigniert() throws {
-        let output = try XCTUnwrap(ShellRunner.run("/usr/bin/codesign", ["-dv", "--verbose=2", "/bin/ls"]))
-        XCTAssertNotNil(LaunchAgentParsing.codeSignInfo(from: output).authority)
+    func testAppleProgrammGiltAlsSigniert() {
+        XCTAssertNotNil(LaunchAgentParsing.signer(ofProgram: "/bin/ls"))
+        XCTAssertNil(LaunchAgentParsing.signer(ofProgram: "/etc/hosts"))
     }
 
-    func testLaufenderDienstWirdErkannt() throws {
-        let output = try XCTUnwrap(ShellRunner.run("/bin/launchctl", ["print", "system/com.apple.logd"]))
-        let status = LaunchAgentParsing.status(fromLaunchctl: output)
+    func testLaufenderDienstWirdErkannt() {
+        let status = LaunchAgentParsing.status(ofService: "system/com.apple.logd")
         XCTAssertTrue(status.running)
         XCTAssertNotNil(status.pid)
+        XCTAssertFalse(LaunchAgentParsing.status(ofService: "system/com.example.gibt.es.nicht").running)
     }
 
     func testBlockerNenntDasProgramm() throws {
@@ -28,37 +28,36 @@ final class RealCommandTests: XCTestCase {
         XCTAssertFalse(blockers.contains("1"), "\(blockers)")
     }
 
-    /// Nur zur Bestandsaufnahme, wird mit dem Fix entfernt.
-    func testZeigeEchteAusgaben() {
-        let commands: [(String, [String])] = [
-            ("/usr/bin/sw_vers", []),
-            ("/usr/bin/codesign", ["-dv", "--verbose=2", "/bin/ls"]),
-            ("/bin/launchctl", ["print", "system/com.apple.logd"]),
-            ("/bin/launchctl", ["print", "system/com.apple.bootinstalld"]),
-            ("/usr/bin/pmset", ["-g", "assertions"]),
-            ("/usr/sbin/sysadminctl", ["-screenLock", "status"]),
-            ("/usr/bin/defaults", ["read", "com.apple.screensaver"]),
-            ("/usr/sbin/softwareupdate", ["--schedule"]),
-            ("/usr/bin/defaults", ["read", "com.apple.SoftwareUpdate"]),
-            ("/usr/bin/defaults", ["read", "/Library/Preferences/com.apple.SoftwareUpdate"]),
-            ("/usr/bin/fdesetup", ["status"]),
-            ("/usr/libexec/ApplicationFirewall/socketfilterfw", ["--getglobalstate"]),
-            ("/usr/sbin/spctl", ["--status"]),
-            ("/usr/bin/csrutil", ["status"]),
-            ("/usr/bin/systemextensionsctl", ["list"]),
-            ("/usr/bin/profiles", ["list"]),
-            ("/usr/bin/profiles", ["status", "-type", "enrollment"]),
-            ("/usr/bin/tmutil", ["latestbackup"]),
-            ("/usr/sbin/diskutil", ["info", "disk0"]),
-            ("/usr/sbin/diskutil", ["verifyVolume", "/"])
-        ]
-        for (path, arguments) in commands {
-            let result = ShellRunner.execute(path, arguments)
-            print("@@ \(path) \(arguments) exit \(result.exitStatus) \(String(format: "%.1f", result.seconds)) s")
-            for line in result.output.split(separator: "\n").prefix(70) { print("@o \(line)") }
-            for line in result.errorOutput.split(separator: "\n").prefix(30) { print("@e \(line)") }
+    func testUpdatesUndBildschirmsperreLiefernEineEindeutigeAuskunft() throws {
+        let schedule = try XCTUnwrap(ShellRunner.run("/usr/sbin/softwareupdate", ["--schedule"]))
+        XCTAssertTrue(SecurityCheck.autoUpdates.recognizes(schedule), schedule)
+        let lock = try XCTUnwrap(ShellRunner.runWithStatus("/usr/sbin/sysadminctl", ["-screenLock", "status"]).output)
+        XCTAssertTrue(SecurityCheck.screenLock.recognizes(lock), lock)
+    }
+
+    /// Ein falscher Pfad scheitert still: `pmset` lag schon immer unter /usr/bin, die App suchte in /usr/sbin.
+    func testAlleProgrammpfadeImQuelltextGibtEs() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let sources = try XCTUnwrap(FileManager.default.enumerator(at: root.appendingPathComponent("Sources"), includingPropertiesForKeys: nil))
+        let regex = try NSRegularExpression(pattern: #""(/(?:usr|bin|sbin|System/Library/Frameworks)/[A-Za-z0-9/._-]+)""#)
+        var paths = Set<String>()
+        for case let url as URL in sources where url.pathExtension == "swift" {
+            let text = try String(contentsOf: url, encoding: .utf8)
+            for match in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+                paths.insert(String(text[try XCTUnwrap(Range(match.range(at: 1), in: text))]))
+            }
         }
-        let log = ShellRunner.execute("/usr/bin/pmset", ["-g", "log"]).output
-        for line in log.split(separator: "\n").filter({ $0.contains("Sleep") || $0.contains("Wake") }).prefix(25) { print("@l \(line)") }
+        XCTAssertGreaterThan(paths.count, 10)
+        for path in paths.sorted() {
+            XCTAssertTrue(FileManager.default.isExecutableFile(atPath: path), "gibt es nicht: \(path)")
+        }
+    }
+
+    func testWartungsbefehleLaufenDurch() {
+        for command in [MaintenanceCommands.rebuildLaunchServices(), MaintenanceCommands.resetQuickLookCache()] {
+            let result = ShellRunner.execute(command.path, command.arguments)
+            XCTAssertEqual(result.exitStatus, 0, "\(command.arguments) \(result.output.prefix(1500)) \(result.errorOutput.prefix(1500))")
+        }
     }
 }

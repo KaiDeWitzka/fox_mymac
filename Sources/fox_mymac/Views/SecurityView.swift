@@ -192,7 +192,7 @@ struct SecurityView: View {
     private func protectionRow(_ item: SecurityItem) -> some View {
         HStack(spacing: 8) {
             Image(systemName: StatusSymbol.symbol(for: item.level))
-                .foregroundStyle(item.level == .ok ? FoxTheme.ok(scheme) : FoxTheme.warn(scheme))
+                .foregroundStyle(item.level == .ok ? FoxTheme.ok(scheme) : item.level == .info ? .secondary : FoxTheme.warn(scheme))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title).font(.body.bold())
