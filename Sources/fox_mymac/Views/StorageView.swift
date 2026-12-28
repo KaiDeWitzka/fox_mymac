@@ -47,7 +47,7 @@ struct StorageView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .frame(width: 180)
+                .fixedSize()
                 Spacer()
                 Button(scanner.isScanning ? "Scanne …" : "Erneut scannen") {
                     Task { await scanner.scan() }

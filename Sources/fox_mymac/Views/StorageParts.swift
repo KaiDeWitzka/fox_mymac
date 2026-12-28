@@ -65,24 +65,47 @@ struct FolderRows: View {
     var body: some View {
         let sorted = nodes.sorted { $0.kb > $1.kb }
         ForEach(sorted.prefix(Self.limit), id: \.path) { node in
-            if node.children.isEmpty {
-                row(node)
-            } else {
-                DisclosureGroup {
-                    FolderRows(nodes: node.children, total: node.kb * 1024).padding(.leading, 12)
-                } label: {
-                    row(node)
-                }
-            }
+            FolderRow(node: node, total: total)
         }
         if sorted.count > Self.limit {
             Text("… und \(sorted.count - Self.limit) weitere").foregroundStyle(.secondary)
         }
     }
+}
 
-    private func row(_ node: DuTreeNode) -> some View {
-        SizeRow(name: node.name, detail: FolderHint.text(for: node.path, ownHome: NSHomeDirectory()),
-                bytes: node.kb * 1024, total: total)
-            .help(node.path)
+/// Eigene Zeile statt `DisclosureGroup`: Die rückt Zeilen mit und ohne Inhalt verschieden ein, dann
+/// stehen Balken und Größen nicht untereinander.
+private struct FolderRow: View {
+    let node: DuTreeNode
+    let total: Int64
+    @State private var isOpen = false
+
+    var body: some View {
+        if node.children.isEmpty {
+            line
+        } else {
+            Button { isOpen.toggle() } label: { line.contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityValue(isOpen ? Text("aufgeklappt") : Text("zugeklappt"))
+            if isOpen {
+                VStack(alignment: .leading, spacing: 0) {
+                    FolderRows(nodes: node.children, total: node.kb * 1024)
+                }
+                .padding(.leading, 16)
+            }
+        }
+    }
+
+    private var line: some View {
+        HStack(spacing: 4) {
+            Image(systemName: isOpen ? "chevron.down" : "chevron.right")
+                .foregroundStyle(.secondary)
+                .frame(width: 14)
+                .opacity(node.children.isEmpty ? 0 : 1)
+                .accessibilityHidden(true)
+            SizeRow(name: node.name, detail: FolderHint.text(for: node.path, ownHome: NSHomeDirectory()),
+                    bytes: node.kb * 1024, total: total)
+        }
+        .help(node.path)
     }
 }

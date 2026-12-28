@@ -236,6 +236,7 @@
 "Scan fertig, aber nicht lesbar: %@" = "Scan fertig, aber nicht lesbar: %@";
 "Scan fertig." = "Scan fertig.";
 "Scan läuft. Je nach Laufwerk dauert das einige Minuten." = "Scan läuft. Je nach Laufwerk dauert das einige Minuten.";
+"Scanne %@ …" = "Scanne %@ …";
 "Scanne Home-Verzeichnis …" = "Scanne Home-Verzeichnis …";
 "Scanne …" = "Scanne …";
 "Schutz" = "Schutz";
@@ -311,6 +312,7 @@
 "Zwischenspeicher, die Apps bei Bedarf neu anlegen. Das Größte zuerst." = "Zwischenspeicher, die Apps bei Bedarf neu anlegen. Das Größte zuerst.";
 "alte Downloads" = "alte Downloads";
 "alte Log-Dateien" = "alte Log-Dateien";
+"aufgeklappt" = "aufgeklappt";
 "bei Anmeldung" = "bei Anmeldung";
 "bei Bedarf" = "bei Bedarf";
 "bei Dateiänderung" = "bei Dateiänderung";
@@ -344,6 +346,7 @@
 "unbekannt" = "unbekannt";
 "werden bei Bedarf neu aufgebaut" = "werden bei Bedarf neu aufgebaut";
 "wird nie von fox_mymac geleert – im Finder leeren" = "wird nie von fox_mymac geleert – im Finder leeren";
+"zugeklappt" = "zugeklappt";
 "Änderung" = "Änderung";
 "Übersicht" = "Übersicht";
 "ältestes Backup: %lld Tage" = "ältestes Backup: %lld Tage";

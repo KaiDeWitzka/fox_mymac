@@ -42,7 +42,9 @@ struct SpaceSuggestionsSection: View {
                     .padding(.vertical, 3)
                 }
             }
-            Text(analysis.statusMessage).foregroundStyle(.secondary)
+            if !analysis.statusMessage.isEmpty {
+                Text(analysis.statusMessage).foregroundStyle(.secondary)
+            }
         }
     }
 
