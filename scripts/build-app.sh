@@ -5,6 +5,20 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Ab dem macOS-27-SDK ist @State ein Makro. Das Plugin dazu (SwiftUIMacros) liefert nur Xcode mit, nicht
+# die Command Line Tools. Sind diese aktiv, baut das Skript mit einem installierten Xcode, ohne die
+# Systemeinstellung (xcode-select) zu aendern.
+if [ -z "${DEVELOPER_DIR:-}" ] && [[ "$(xcode-select -p 2>/dev/null || true)" == */CommandLineTools* ]]; then
+  for xcode in "${XCODE_APPS_DIR:-/Applications}"/Xcode*.app/Contents/Developer; do
+    if [ -d "$xcode" ]; then export DEVELOPER_DIR="$xcode"; break; fi
+  done
+  if [ -n "${DEVELOPER_DIR:-}" ]; then
+    echo "Command Line Tools sind aktiv, baue mit $DEVELOPER_DIR"
+  else
+    echo "Hinweis: Kein Xcode gefunden. Mit den Command Line Tools ab macOS 27 scheitert der Bau an SwiftUIMacros." >&2
+  fi
+fi
+
 swift build -c release
 
 # Plausibilitätscheck: ohne gültige Bundle-ID meldet macOS linkd/AppIntents-Fehler (Code=4097)

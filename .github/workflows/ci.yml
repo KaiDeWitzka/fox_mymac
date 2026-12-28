@@ -41,6 +41,8 @@ jobs:
           for falsch in v1.2.4-beta v1.2.3beta 1.2.3; do
             if bash scripts/check-release-tag.sh "$falsch" 1.2.3; then echo "$falsch wurde angenommen"; exit 1; fi
           done
+      - name: Xcode-Auswahl im Bauskript
+        run: bash scripts/test-build-toolchain.sh
       - name: Uebersetzungen vollstaendig
         run: |
           mkdir -p build/strings
