@@ -8,9 +8,8 @@ struct SpaceSuggestionsSection: View {
     @Binding var selection: SidebarItem
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        StorageCard(title: "Vorschläge zum Aufräumen", text: "Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts.") {
             HStack(spacing: 12) {
-                Text("Speicher analysieren").font(.headline)
                 TextField("Ziel in GB (optional)", text: $analysis.targetGB)
                     .frame(width: 140)
                     .textFieldStyle(.roundedBorder)
@@ -33,7 +32,7 @@ struct SpaceSuggestionsSection: View {
                 if analysis.targetBytes != nil {
                     let sum = list.reduce(0) { $0 + $1.estimatedBytes }
                     Text("Mit diesen \(list.count) Schritten etwa \(ByteCountFormatter.string(fromByteCount: sum, countStyle: .file)) frei.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 ForEach(list) { s in
                     VStack(alignment: .leading, spacing: 4) {
@@ -43,19 +42,21 @@ struct SpaceSuggestionsSection: View {
                     .padding(.vertical, 3)
                 }
             }
-            Text(analysis.statusMessage).foregroundStyle(.secondary)
+            if !analysis.statusMessage.isEmpty {
+                Text(analysis.statusMessage).foregroundStyle(.secondary)
+            }
         }
     }
 
     private func row(_ s: SpaceSuggestion) -> some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(s.title).font(.body.bold())
-                Text(s.reason).font(.caption).foregroundStyle(.secondary)
+                Text(s.title)
+                Text(s.reason).font(.callout).foregroundStyle(.secondary)
             }
             Spacer()
             if s.estimatedBytes > 0 {
-                Text(size(s.estimatedBytes)).font(.body.monospacedDigit())
+                Text(size(s.estimatedBytes)).monospacedDigit().frame(width: 80, alignment: .trailing)
             }
             // Ein reiner Hinweis (Schnappschüsse) hat nichts zu öffnen und bekommt keinen Knopf.
             if s.finderPath != nil || s.targetSection != nil {
@@ -89,7 +90,6 @@ struct SpaceSuggestionsSection: View {
             }
             .padding(.top, 4)
         }
-        .font(.callout)
     }
 
     private func open(_ s: SpaceSuggestion) {

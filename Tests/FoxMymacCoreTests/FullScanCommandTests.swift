@@ -38,11 +38,14 @@ final class FullScanCommandTests: XCTestCase {
         XCTAssertTrue(entries.contains { $0.path == root.path + "/Bilder" && $0.kb >= 64 }, file: file, line: line)
     }
 
-    func testDatenvolumeScanUeberstehtGesperrteOrdner() throws {
-        assertUsable(try entries(AdminCommands.osascriptAdmin(command: AdminCommands.fullScanDataVolume)))
-    }
+    func testEinAufrufMisstAlleLaufwerkeTrotzGesperrterOrdner() throws {
+        // Leerzeichen, Anführungszeichen und `;` im Laufwerksnamen dürfen nichts anderes auslösen.
+        let second = root.deletingLastPathComponent().appendingPathComponent("fox 'x'; \"y\" \(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: second.appendingPathComponent("Musik"), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: second) }
 
-    func testExternesLaufwerkUeberstehtGesperrteOrdner() throws {
-        assertUsable(try entries(AdminCommands.osascriptDu(volumePath: root.path)))
+        let all = try entries(AdminCommands.fullScan(volumes: [second.path]))
+        assertUsable(all)
+        XCTAssertEqual(Set(FullScanParsing.entries(all, under: second.path).map(\.path)), [second.path, second.path + "/Musik"])
     }
 }

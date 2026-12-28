@@ -8,22 +8,24 @@ public enum AdminCommands {
     /// E34: Spotlight-Index für das Startvolume neu aufbauen (dauert lange, belastet das System).
     public static let reindexSpotlight = "mdutil -E /"
 
-    /// A37: Komplett-Scan des Datenvolumes, nur messen. Ausgabe in KB, Tiefe 3, ein Volume (-x).
+    /// A37: Komplett-Scan, nur messen. Ausgabe in KB, Tiefe 3, je Laufwerk ein `du` (-x bleibt darauf).
+    /// Ein Aufruf für alle Laufwerke, damit macOS das Passwort nur einmal abfragt.
+    /// Externe Pfade kommen nur als argv an, nie in den Skripttext (`quoted form of`).
     /// `; true`: `du` meldet Exit-Code 1, sobald ein einziger Ordner nicht lesbar ist (auf jedem Mac
     /// der Fall). `do shell script` verwirft dann das ganze Ergebnis.
-    public static let fullScanDataVolume = "du -x -k -d 3 /System/Volumes/Data 2>/dev/null; true"
-
-    /// A37 osascript-Template für externe Laufwerke: Der Pfad kommt nur als argv an,
-    /// nie in den Skripttext (quoted form of item 1 of argv).
-    public static let duScriptTemplate = """
+    public static let fullScanScript = """
     on run argv
-        do shell script "du -x -k -d 3 " & quoted form of (item 1 of argv) & " 2>/dev/null; true" with administrator privileges without altering line endings
+        set scanCommand to "du -x -k -d 3 /System/Volumes/Data 2>/dev/null"
+        repeat with volumePath in argv
+            set scanCommand to scanCommand & "; du -x -k -d 3 " & quoted form of (contents of volumePath) & " 2>/dev/null"
+        end repeat
+        do shell script scanCommand & "; true" with administrator privileges without altering line endings
     end run
     """
 
-    /// osascript-Aufruf für einen gewählten Volume-Pfad (nur argv, siehe Template).
-    public static func osascriptDu(volumePath: String) -> (path: String, arguments: [String]) {
-        ("/usr/bin/osascript", ["-e", duScriptTemplate, volumePath])
+    /// osascript-Aufruf für das interne Laufwerk und die gewählten externen.
+    public static func fullScan(volumes: [String]) -> (path: String, arguments: [String]) {
+        ("/usr/bin/osascript", ["-e", fullScanScript] + volumes)
     }
 
     /// osascript-Aufruf mit Admin-Abfrage. Der Befehl ist eine Konstante aus diesem Enum.
