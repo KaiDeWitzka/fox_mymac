@@ -137,7 +137,7 @@
 "Gut zu wissen" = "Good to know";
 "Hilfe durchsuchen" = "Search help";
 "Hilfe zu diesem Bereich" = "Help for this section";
-"Hilft bei doppelten Einträgen unter „Öffnen mit“." = "Helps with duplicate entries under “Open With”.";
+"Hilft, wenn Programme unter „Öffnen mit“ fehlen." = "Helps when apps are missing under “Open With”.";
 "Hilft bei falschen oder fehlenden Vorschaubildern." = "Helps with wrong or missing preview images.";
 "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac." = "Helps when search results are missing. Takes a long time and slows down the Mac.";
 "Hilft, wenn Symbole oder Fenster hängen." = "Helps when icons or windows are stuck.";
@@ -167,8 +167,8 @@
 "Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
-"LaunchServices neu aufbauen" = "Rebuild LaunchServices";
-"LaunchServices neu aufgebaut" = "LaunchServices rebuilt";
+"Programme neu anmelden" = "Re-register apps";
+"Programme neu angemeldet" = "Apps re-registered";
 "Lese Ruhezustand …" = "Reading sleep state …";
 "Letzte Ruhe- und Aufwachzeiten" = "Recent sleep and wake times";
 "Letzter Exit-Code" = "Last exit code";

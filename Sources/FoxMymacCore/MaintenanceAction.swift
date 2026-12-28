@@ -10,7 +10,7 @@ public enum MaintenanceAction: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .finderDock: String(localized: "Finder, Dock und Menüleiste neu starten")
         case .quickLook: String(localized: "QuickLook-Cache zurücksetzen")
-        case .launchServices: String(localized: "LaunchServices neu aufbauen")
+        case .launchServices: String(localized: "Programme neu anmelden")
         case .flushDNS: String(localized: "DNS-Cache leeren")
         case .reindexSpotlight: String(localized: "Spotlight neu indizieren")
         }
@@ -20,7 +20,7 @@ public enum MaintenanceAction: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .finderDock: String(localized: "Hilft, wenn Symbole oder Fenster hängen.")
         case .quickLook: String(localized: "Hilft bei falschen oder fehlenden Vorschaubildern.")
-        case .launchServices: String(localized: "Hilft bei doppelten Einträgen unter „Öffnen mit“.")
+        case .launchServices: String(localized: "Hilft, wenn Programme unter „Öffnen mit“ fehlen.")
         case .flushDNS: String(localized: "Hilft, wenn Webseiten nach einer Änderung nicht gefunden werden.")
         case .reindexSpotlight: String(localized: "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac.")
         }

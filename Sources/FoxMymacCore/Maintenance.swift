@@ -41,9 +41,10 @@ public enum MaintenanceCommands {
     public static let qlmanagePath = "/usr/bin/qlmanage"
     public static let killallPath = "/usr/bin/killall"
 
-    /// E30: LaunchServices-Datenbank neu aufbauen (kill + re-register local/user).
-    public static func rebuildLaunchServices() -> (path: String, arguments: [String]) {
-        (lsregisterPath, ["-kill", "-r", "-domain", "local", "-domain", "user"])
+    /// E30: Programme bei LaunchServices neu anmelden. Den kompletten Neuaufbau (`-kill`) hat Apple entfernt;
+    /// macOS beendet den Befehl damit sofort mit Fehler.
+    public static func reregisterApps() -> (path: String, arguments: [String]) {
+        (lsregisterPath, ["-r", "-domain", "local", "-domain", "user"])
     }
 
     /// E31: QuickLook-Cache zurücksetzen.

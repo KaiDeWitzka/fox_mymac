@@ -137,7 +137,7 @@
 "Gut zu wissen" = "Gut zu wissen";
 "Hilfe durchsuchen" = "Hilfe durchsuchen";
 "Hilfe zu diesem Bereich" = "Hilfe zu diesem Bereich";
-"Hilft bei doppelten Einträgen unter „Öffnen mit“." = "Hilft bei doppelten Einträgen unter „Öffnen mit“.";
+"Hilft, wenn Programme unter „Öffnen mit“ fehlen." = "Hilft, wenn Programme unter „Öffnen mit“ fehlen.";
 "Hilft bei falschen oder fehlenden Vorschaubildern." = "Hilft bei falschen oder fehlenden Vorschaubildern.";
 "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac." = "Hilft bei fehlenden Suchtreffern. Dauert lange und belastet den Mac.";
 "Hilft, wenn Symbole oder Fenster hängen." = "Hilft, wenn Symbole oder Fenster hängen.";
@@ -167,8 +167,8 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
-"LaunchServices neu aufbauen" = "LaunchServices neu aufbauen";
-"LaunchServices neu aufgebaut" = "LaunchServices neu aufgebaut";
+"Programme neu anmelden" = "Programme neu anmelden";
+"Programme neu angemeldet" = "Programme neu angemeldet";
 "Lese Ruhezustand …" = "Lese Ruhezustand …";
 "Letzte Ruhe- und Aufwachzeiten" = "Letzte Ruhe- und Aufwachzeiten";
 "Letzter Exit-Code" = "Letzter Exit-Code";

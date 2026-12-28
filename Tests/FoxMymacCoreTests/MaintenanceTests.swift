@@ -38,10 +38,10 @@ final class SleepParsingTests: XCTestCase {
 
 final class MaintenanceCommandsTests: XCTestCase {
 
-    func testRebuildLaunchServicesUsesFixedArgs() {
-        let cmd = MaintenanceCommands.rebuildLaunchServices()
+    func testReregisterAppsUsesFixedArgs() {
+        let cmd = MaintenanceCommands.reregisterApps()
         XCTAssertTrue(cmd.path.hasSuffix("lsregister"))
-        XCTAssertEqual(cmd.arguments, ["-kill", "-r", "-domain", "local", "-domain", "user"])
+        XCTAssertEqual(cmd.arguments, ["-r", "-domain", "local", "-domain", "user"])
     }
 
     func testResetQuickLookCache() {

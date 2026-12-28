@@ -13,6 +13,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   hält den Mac wach“. Jetzt nennt sie die Programme und zeigt auch Aufwachzeiten.
 - Automatische Updates und Bildschirmsperre werden bei macOS direkt abgefragt. Bisher warnte die App
   auch bei richtiger Einstellung. Gibt macOS keine klare Auskunft, steht das da, statt einer Warnung.
+- Wartung: „LaunchServices neu aufbauen“ meldete Erfolg, obwohl Apple den Befehl entfernt hat. Die Aktion
+  heißt jetzt „Programme neu anmelden“, hilft bei fehlenden Einträgen unter „Öffnen mit“ und meldet Fehler.
 - Lokaler Bau: `scripts/build-app.sh` nutzt ein installiertes Xcode, wenn nur die Command Line Tools
   aktiv sind. Mit dem macOS-27-SDK brach der Bau sonst ab („SwiftUIMacros not found“).
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
