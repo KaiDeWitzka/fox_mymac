@@ -19,6 +19,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   aktiv sind. Mit dem macOS-27-SDK brach der Bau sonst ab („SwiftUIMacros not found“).
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
 
+### Hinzugefügt
+
+- Das Protokoll hat einen eigenen Eintrag in der Seitenleiste und ein Hilfethema.
+
 ### Geändert
 
 - Ein fertiges Release bricht ab, wenn sein Abschnitt in diesem Changelog fehlt.

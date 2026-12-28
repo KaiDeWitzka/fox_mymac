@@ -277,6 +277,29 @@
       ]
     },
     {
+      "id": "log",
+      "icon": "list.bullet.rectangle",
+      "title": "Protokoll",
+      "text": "Zeigt, welche Prüfungen und Änderungen fox_mymac ausgeführt hat und was schiefging. Es bleibt auf diesem Mac.",
+      "results": [
+        {
+          "term": "Zeichen vor dem Eintrag",
+          "meaning": "Einschaltzeichen: App gestartet. Haken: in Ordnung. „i“: Hinweis. Papierkorb: Änderung. Dreieck: Fehler."
+        },
+        {
+          "term": "Nur Fehler und Hinweise",
+          "meaning": "Blendet alles aus, was ohne Auffälligkeit durchlief."
+        },
+        {
+          "term": "Leere Liste",
+          "meaning": "Es gibt noch keine Einträge, oder sie sind älter als 14 Tage. Mit dem Filter: keine Fehler und Hinweise."
+        }
+      ],
+      "tips": [
+        "Fehler gefunden? Öffne in der Seitenleiste das Protokoll, kopiere es und füge es deiner Meldung auf der GitHub-Seite des Projekts bei. Lies es vorher kurz durch."
+      ]
+    },
+    {
       "id": "privacy",
       "icon": "lock.shield",
       "title": "Datenschutz & Rückgängig",
@@ -295,9 +318,7 @@
           "meaning": "Hält fest, welche Prüfungen liefen, wie lange sie dauerten und was schiefging. Dateinamen, Benutzername und Seriennummer stehen nicht darin. Es liegt unter ~/Library/Logs/fox_mymac, ist höchstens 1 MB groß und reicht 14 Tage zurück."
         }
       ],
-      "tips": [
-        "Fehler gefunden? Öffne im Hilfe-Menü das Protokoll, kopiere es und füge es deiner Meldung auf der GitHub-Seite des Projekts bei. Lies es vorher kurz durch."
-      ]
+      "tips": []
     }
   ]
 }

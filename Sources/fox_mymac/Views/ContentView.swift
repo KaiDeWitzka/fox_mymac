@@ -63,6 +63,8 @@ struct ContentView: View {
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
             case "diagnostics":
                 DiagnosticsView(service: diagnostics)
+            case "log":
+                LogView(showsTitle: true)
             default:
                 SystemInfoView(service: systemInfo)
             }

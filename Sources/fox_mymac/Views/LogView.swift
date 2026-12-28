@@ -1,10 +1,13 @@
 import SwiftUI
 import FoxMymacCore
 
-/// Protokollfenster (Hilfe-Menü): zeigt die lokale Protokolldatei. Verschickt wird nichts.
+/// Protokoll, als Bereich in der Seitenleiste und als eigenes Fenster (Hilfe-Menü): zeigt die lokale Protokolldatei. Verschickt wird nichts.
 struct LogView: View {
     static let windowID = "log"
     private static let visibleLimit = 500
+
+    /// In der Seitenleiste mit Überschrift; das eigene Fenster hat schon einen Titel.
+    var showsTitle = false
 
     @Environment(\.colorScheme) private var scheme
     @State private var entries: [LogEntry] = []
@@ -17,10 +20,13 @@ struct LogView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            if showsTitle {
+                Text("Protokoll").font(.largeTitle.bold())
+            }
+            // Keine feste Höhe: Sie würde das Fenster-Layout sprengen (siehe LogViewLayoutTests).
             Text("Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
 
             HStack {
                 Toggle("Nur Fehler und Hinweise", isOn: $onlyProblems)
@@ -34,11 +40,12 @@ struct LogView: View {
                     .disabled(entries.isEmpty)
             }
 
-            if visible.isEmpty {
-                ContentUnavailableView("Keine Einträge", systemImage: "doc.text")
-            } else {
-                List(Array(visible.enumerated()), id: \.offset) { _, entry in
-                    row(entry)
+            List(Array(visible.enumerated()), id: \.offset) { _, entry in
+                row(entry)
+            }
+            .overlay {
+                if visible.isEmpty {
+                    ContentUnavailableView("Keine Einträge", systemImage: "doc.text")
                 }
             }
         }
