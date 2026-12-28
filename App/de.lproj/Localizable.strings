@@ -177,13 +177,13 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
-"Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts.";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Neustart fehlgeschlagen. Beende die App und öffne sie wieder.";
 "Programme neu anmelden" = "Programme neu anmelden";
 "Programme neu angemeldet" = "Programme neu angemeldet";
 "Lese Ruhezustand …" = "Lese Ruhezustand …";
 "Letzte Ruhe- und Aufwachzeiten" = "Letzte Ruhe- und Aufwachzeiten";
 "Letzter Exit-Code" = "Letzter Exit-Code";
+"Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts.";
 "Letztes Backup" = "Letztes Backup";
 "Log-Dateien" = "Log-Dateien";
 "Log-Dateien älter als %lld Tage" = "Log-Dateien älter als %lld Tage";

@@ -177,13 +177,13 @@
 "Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
-"Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Measures everything, including outside your home folder. macOS asks once for the administrator password; nothing is deleted.";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Restart failed. Quit the app and open it again.";
 "Programme neu anmelden" = "Re-register apps";
 "Programme neu angemeldet" = "Apps re-registered";
 "Lese Ruhezustand …" = "Reading sleep state …";
 "Letzte Ruhe- und Aufwachzeiten" = "Recent sleep and wake times";
 "Letzter Exit-Code" = "Last exit code";
+"Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Measures everything, including outside your home folder. macOS asks once for the administrator password; nothing is deleted.";
 "Letztes Backup" = "Latest backup";
 "Log-Dateien" = "Log files";
 "Log-Dateien älter als %lld Tage" = "Log files older than %lld days";
