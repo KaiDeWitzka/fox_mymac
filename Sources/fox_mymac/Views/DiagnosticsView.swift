@@ -62,9 +62,16 @@ struct DiagnosticsView: View {
                 }
 
                 Group {
-                    Text("Backup").font(.headline)
-                    LabeledContent("Letztes Backup", value: service.backup?.text ?? String(localized: "noch nicht geprüft"))
-                    if service.backup == .needsAccess {
+                    Text("Letzte Backups").font(.headline)
+                    LabeledContent("Time Machine (dieser Mac)", value: service.backup?.text ?? String(localized: "noch nicht geprüft"))
+                    if case .found(let list) = service.deviceBackups, !list.isEmpty {
+                        ForEach(list) { device in
+                            LabeledContent("\(device.name) (\(device.kind), Finder)", value: device.dateText)
+                        }
+                    } else {
+                        LabeledContent("iPhone und iPad (Finder)", value: service.deviceBackups?.text ?? String(localized: "noch nicht geprüft"))
+                    }
+                    if service.backup == .needsAccess || service.deviceBackups == .needsAccess {
                         Link("Datenschutz & Sicherheit öffnen", destination: URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")!)
                     }
                 }

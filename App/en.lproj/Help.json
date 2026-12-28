@@ -251,6 +251,10 @@
           "meaning": "Number of reports per program. A few are normal, many in a short time suggest a problem with that program. “JetsamEvent” means memory was running low."
         },
         {
+          "term": "Last backups",
+          "meaning": "“Time Machine” backs up this Mac. “Finder” means iPhone and iPad backups stored on this Mac, with a date for each device. fox_mymac does not see iCloud backups."
+        },
+        {
           "term": "No backup found",
           "meaning": "The Time Machine drive is connected but holds no finished backup. fox_mymac does not detect other backup programs."
         },

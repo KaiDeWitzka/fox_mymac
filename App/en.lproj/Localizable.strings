@@ -3,6 +3,7 @@
 " (Ziel bereits belegt)" = " (destination already occupied)";
 " (nicht mehr im Papierkorb)" = " (no longer in the Trash)";
 " (und %lld weitere)" = " (and %lld more)";
+"%@ (%@, Finder)" = "%@ (%@, Finder)";
 "%@ ausführen" = "Run %@";
 "%@ auswählen" = "Select %@";
 "%@ entfernt." = "%@ removed.";
@@ -70,8 +71,9 @@
 "Automation (System Events)" = "Automation (System Events)";
 "Automation-Berechtigung nötig" = "Automation permission required";
 "Automatische Updates" = "Automatic updates";
-"Backup" = "Backup";
 "Backup-Laufwerk „%@“ ist nicht verbunden" = "Backup drive “%@” is not connected";
+"Backup: Time Machine" = "Backup: Time Machine";
+"Backup: iPhone und iPad" = "Backup: iPhone and iPad";
 "Benutzer" = "User";
 "Benutzerordner aller Konten" = "Home folders of all accounts";
 "Berechtigungen" = "Permissions";
@@ -93,6 +95,7 @@
 "Das Passwort wird sofort verlangt." = "The password is required immediately.";
 "Datenschutz & Sicherheit öffnen" = "Open Privacy & Security";
 "Datenschutz-Berechtigungen" = "Privacy permissions";
+"Datum unbekannt" = "date unknown";
 "Datum: %@" = "Date: %@";
 "Dein Benutzerordner" = "Your home folder";
 "Detail: %@" = "Detail: %@";
@@ -137,6 +140,7 @@
 "Ganzer Mac" = "Entire Mac";
 "Garantie-Status bei Apple prüfen" = "Check warranty status with Apple";
 "Gemeinsame Daten der Programme" = "Data shared by apps";
+"Gerät" = "Device";
 "Gilt nach einem Neustart der App." = "Takes effect after restarting the app.";
 "Grafik" = "Graphics";
 "Große, lange nicht geöffnete Dateien" = "Large files not opened for a long time";
@@ -180,6 +184,7 @@
 "Ladezyklen" = "Charge cycles";
 "Laufwerk nicht verbunden" = "Drive not connected";
 "Laufwerk nicht verbunden, letztes Backup: %@" = "Drive not connected, last backup: %@";
+"Letzte Backups" = "Last backups";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Restart failed. Quit the app and open it again.";
 "Ohne Laufwerk prüfen" = "Check Without Drive";
 "Programme neu anmelden" = "Re-register apps";
@@ -188,7 +193,6 @@
 "Letzte Ruhe- und Aufwachzeiten" = "Recent sleep and wake times";
 "Letzter Exit-Code" = "Last exit code";
 "Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Measures everything, including outside your home folder. macOS asks once for the administrator password; nothing is deleted.";
-"Letztes Backup" = "Latest backup";
 "Log-Dateien" = "Log files";
 "Log-Dateien älter als %lld Tage" = "Log files older than %lld days";
 "Log-Dateien öffnen" = "Open Log files";
@@ -281,6 +285,7 @@
 "Systeminfos aktualisieren" = "Refresh system info";
 "Systeminfos geladen." = "System info loaded.";
 "Team-ID" = "Team ID";
+"Time Machine (dieser Mac)" = "Time Machine (this Mac)";
 "Time Machine ist nicht eingerichtet" = "Time Machine is not set up";
 "Typ" = "Type";
 "Unbekannt" = "Unknown";
@@ -328,10 +333,12 @@
 "fox_mymac · nur lokal" = "fox_mymac · local only";
 "fox_mymac-Hilfe" = "fox_mymac Help";
 "fox_mymac-Protokoll" = "fox_mymac Log";
+"iPhone und iPad (Finder)" = "iPhone and iPad (Finder)";
 "iPhone-/iPad-Backups" = "iPhone/iPad backups";
 "iPhone-/iPad-Backups (älter als 180 Tage)" = "iPhone/iPad backups (older than 180 days)";
 "immer an" = "always on";
 "in Ordnung" = "OK";
+"kein Backup auf diesem Mac" = "no backup on this Mac";
 "kein Backup gefunden" = "no backup found";
 "keine Blocker" = "no blockers";
 "können Release-Builds enthalten – einzeln prüfen" = "may contain release builds – check one by one";
