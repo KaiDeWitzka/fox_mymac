@@ -97,6 +97,7 @@
 "Diagnose läuft …" = "Diagnose läuft …";
 "Die Einträge lassen sich nicht wiederherstellen." = "Die Einträge lassen sich nicht wiederherstellen.";
 "Die Hilfe ist nur im App-Paket enthalten." = "Die Hilfe ist nur im App-Paket enthalten.";
+"Die Sprache lässt sich nur im App-Paket umstellen." = "Die Sprache lässt sich nur im App-Paket umstellen.";
 "Diese Programme halten den Mac wach" = "Diese Programme halten den Mac wach";
 "Downloads" = "Downloads";
 "Downloads älter als %lld Tage" = "Downloads älter als %lld Tage";
@@ -130,6 +131,7 @@
 "Ganzen Mac scannen …" = "Ganzen Mac scannen …";
 "Ganzen Mac scannen?" = "Ganzen Mac scannen?";
 "Garantie-Status bei Apple prüfen" = "Garantie-Status bei Apple prüfen";
+"Gilt nach einem Neustart der App." = "Gilt nach einem Neustart der App.";
 "Grafik" = "Grafik";
 "Große, lange nicht geöffnete Dateien" = "Große, lange nicht geöffnete Dateien";
 "Größe: %@" = "Größe: %@";
@@ -150,6 +152,7 @@
 "In den Papierkorb" = "In den Papierkorb";
 "In den Papierkorb legen" = "In den Papierkorb legen";
 "Installer bereits installierter Apps" = "Installer bereits installierter Apps";
+"Jetzt neu starten" = "Jetzt neu starten";
 "Jetzt scannen (Admin-Passwort erforderlich)" = "Jetzt scannen (Admin-Passwort erforderlich)";
 "Kann weg" = "Kann weg";
 "Kapazität" = "Kapazität";
@@ -167,6 +170,7 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
+"Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Neustart fehlgeschlagen. Beende die App und öffne sie wieder.";
 "Programme neu anmelden" = "Programme neu anmelden";
 "Programme neu angemeldet" = "Programme neu angemeldet";
 "Lese Ruhezustand …" = "Lese Ruhezustand …";
@@ -241,6 +245,7 @@
 "Speicher-Analyse" = "Speicher-Analyse";
 "Spotlight neu indizieren" = "Spotlight neu indizieren";
 "Spotlight-Neuaufbau gestartet (dauert)" = "Spotlight-Neuaufbau gestartet (dauert)";
+"Sprache" = "Sprache";
 "Start" = "Start";
 "Start & Sicherheit" = "Start & Sicherheit";
 "Start-Objekte" = "Start-Objekte";
@@ -278,6 +283,7 @@
 "Weg nach Neustart" = "Weg nach Neustart";
 "Wenig Speicherplatz frei" = "Wenig Speicherplatz frei";
 "Widerrufen: Papierkorb" = "Widerrufen: Papierkorb";
+"Wie macOS" = "Wie macOS";
 "Wiederherstellen nicht möglich: %@" = "Wiederherstellen nicht möglich: %@";
 "Wird geprüft …" = "Wird geprüft …";
 "Wähle links ein Thema." = "Wähle links ein Thema.";

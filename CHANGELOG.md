@@ -26,6 +26,7 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 ### Geändert
 
 - Ein fertiges Release bricht ab, wenn sein Abschnitt in diesem Changelog fehlt.
+- Die Sprache lässt sich in der App umstellen: fox_mymac → Einstellungen (wie macOS, Deutsch, Englisch).
 
 ## [1.1.0] – 2026-12-28
 

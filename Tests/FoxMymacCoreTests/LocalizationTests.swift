@@ -53,4 +53,23 @@ final class LocalizationTests: XCTestCase {
         XCTAssertTrue(AIPrompt.localizedExplain(language: "en").contains("Answer in English"))
         XCTAssertTrue(AIPrompt.localizedSummary(language: "de").contains("auf Deutsch"))
     }
+
+    func testSprachwahlGiltNurFuerDieApp() throws {
+        let domain = "dev.fox.foxmymac.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: domain))
+        defer { defaults.removePersistentDomain(forName: domain) }
+
+        // Die Sprachen des Macs sind über `defaults` sichtbar, zählen aber nicht als eigene Wahl.
+        XCTAssertNotNil(defaults.array(forKey: LanguageChoice.key))
+        XCTAssertEqual(LanguageChoice.load(domain: domain, from: defaults), .system)
+
+        for choice in [LanguageChoice.en, .de, .system] {
+            choice.save(to: defaults)
+            XCTAssertEqual(LanguageChoice.load(domain: domain, from: defaults), choice)
+        }
+
+        // So trägt macOS die Wahl unter „Sprache & Region“ ein.
+        defaults.set(["en-DE", "de-DE"], forKey: LanguageChoice.key)
+        XCTAssertEqual(LanguageChoice.load(domain: domain, from: defaults), .en)
+    }
 }
