@@ -129,6 +129,7 @@
 "Fehler" = "Fehler";
 "Fertig." = "Fertig.";
 "Festplattengesundheit" = "Festplattengesundheit";
+"Gib fox_mymac Festplattenvollzugriff und starte die App neu. Steht sie dort schon, entferne sie mit „–“ und füge sie neu hinzu." = "Gib fox_mymac Festplattenvollzugriff und starte die App neu. Steht sie dort schon, entferne sie mit „–“ und füge sie neu hinzu.";
 "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen)." = "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen).";
 "Filter" = "Filter";
 "Finder, Dock und Menüleiste neu gestartet." = "Finder, Dock und Menüleiste neu gestartet.";
@@ -314,6 +315,7 @@
 "Xcode-Abfälle (DerivedData, DeviceSupport)" = "Xcode-Abfälle (DerivedData, DeviceSupport)";
 "Xcode-Archive" = "Xcode-Archive";
 "Xcode-Archives" = "Xcode-Archives";
+"macOS verweigert den Zugriff auf dieses Laufwerk." = "macOS verweigert den Zugriff auf dieses Laufwerk.";
 "Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt." = "Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt.";
 "Zeitplan" = "Zeitplan";
 "Ziel in GB (optional)" = "Ziel in GB (optional)";

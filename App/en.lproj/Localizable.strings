@@ -129,6 +129,7 @@
 "Fehler" = "Error";
 "Fertig." = "Done.";
 "Festplattengesundheit" = "Disk health";
+"Gib fox_mymac Festplattenvollzugriff und starte die App neu. Steht sie dort schon, entferne sie mit „–“ und füge sie neu hinzu." = "Give fox_mymac Full Disk Access and restart the app. If it is already listed, remove it with “–” and add it again.";
 "Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen)." = "Full Disk Access is missing – the scan will be incomplete (protected folders are left out).";
 "Filter" = "Filter";
 "Finder, Dock und Menüleiste neu gestartet." = "Finder, Dock and menu bar restarted.";
@@ -314,6 +315,7 @@
 "Xcode-Abfälle (DerivedData, DeviceSupport)" = "Xcode junk (DerivedData, DeviceSupport)";
 "Xcode-Archive" = "Xcode archives";
 "Xcode-Archives" = "Xcode archives";
+"macOS verweigert den Zugriff auf dieses Laufwerk." = "macOS denies access to this drive.";
 "Zeigt, was fox_mymac geprüft und geändert hat. Das Protokoll bleibt auf diesem Mac, Namen und Kennungen sind durch „…“ ersetzt." = "Shows what fox_mymac has checked and changed. The log stays on this Mac; names and identifiers are replaced by “…”.";
 "Zeitplan" = "Scheduled";
 "Ziel in GB (optional)" = "Target in GB (optional)";

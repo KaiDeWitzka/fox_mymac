@@ -37,8 +37,18 @@ struct FullScanSection: View {
                 ForEach(service.availableVolumes, id: \.self) { volume in
                     Toggle(URL(fileURLWithPath: volume).lastPathComponent, isOn: Binding(
                         get: { service.selectedVolumes.contains(volume) },
-                        set: { if $0 { service.selectedVolumes.insert(volume) } else { service.selectedVolumes.remove(volume) } }
+                        set: { service.select(volume, $0) }
                     ))
+                    if service.deniedVolumes.contains(volume) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("macOS verweigert den Zugriff auf dieses Laufwerk.", systemImage: "exclamationmark.triangle")
+                                .foregroundStyle(FoxTheme.warn(scheme))
+                            Text("Gib fox_mymac Festplattenvollzugriff und starte die App neu. Steht sie dort schon, entferne sie mit „–“ und füge sie neu hinzu.")
+                                .foregroundStyle(.secondary)
+                            Link("Datenschutz & Sicherheit öffnen", destination: URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")!)
+                        }
+                        .padding(.leading, 20)
+                    }
                 }
             }
 

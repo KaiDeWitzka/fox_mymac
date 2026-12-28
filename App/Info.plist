@@ -29,6 +29,8 @@
 	<string>14.0</string>
 	<key>LSUIElement</key>
 	<false/>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>fox_mymac misst, was auf dem gewählten Laufwerk Platz belegt. Gelöscht wird nichts.</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>fox_mymac verwaltet Login-Items über System Events (Automation-Berechtigung nötig).</string>
 </dict>

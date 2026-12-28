@@ -75,6 +75,10 @@
           "meaning": "Von anderen Konten siehst du nur die Gesamtgröße, nie einzelne Ordner."
         },
         {
+          "term": "macOS verweigert den Zugriff",
+          "meaning": "Meist fehlt der Festplattenvollzugriff, bei Time-Machine-Laufwerken ist er nötig. Verschlüsselung stört nicht, sobald das Laufwerk entsperrt ist und im Finder erscheint. Nach jeder neuen Version musst du die Freigabe neu erteilen."
+        },
+        {
           "term": "Festplattenvollzugriff fehlt",
           "meaning": "Ohne diese Freigabe fehlen geschützte Ordner. Die Summe ist dann kleiner als der belegte Platz."
         }

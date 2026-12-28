@@ -19,6 +19,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   aktiv sind. Mit dem macOS-27-SDK brach der Bau sonst ab („SwiftUIMacros not found“).
 - Backup: „kein Backup gefunden“ stand auch da, wenn nur das Laufwerk fehlte oder der Zugriff. Die App
   unterscheidet das jetzt. Fehlt das Laufwerk, fragt die Diagnose vorher nach; die Übersicht zeigt das Ergebnis.
+- Festplattenvollzugriff: Die Prüfung hing am Ordner von Apple Mail und lag ohne ihn falsch. Verweigert macOS
+  ein externes Laufwerk, sagt die App das schon bei der Auswahl und nennt den Weg zur Freigabe.
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
 
 ### Hinzugefügt
