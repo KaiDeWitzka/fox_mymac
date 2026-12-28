@@ -84,7 +84,7 @@
         }
       ],
       "tips": [
-        "The full scan asks once for the administrator password, even with several drives, takes several minutes depending on the drive, and deletes nothing.",
+        "The full scan asks once for the administrator password for the internal drive. External drives are measured afterwards without it. It takes several minutes depending on the drive, and deletes nothing.",
         "After granting Full Disk Access, restart fox_mymac.",
         "Values can differ from Finder because macOS counts purgeable space differently."
       ]

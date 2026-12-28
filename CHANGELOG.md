@@ -23,6 +23,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   unterscheidet das jetzt. Fehlt das Laufwerk, fragt die Diagnose vorher nach; die Übersicht zeigt das Ergebnis.
 - Festplattenvollzugriff: Die Prüfung hing am Ordner von Apple Mail und lag ohne ihn falsch. Verweigert macOS
   ein externes Laufwerk, sagt die App das schon bei der Auswahl und nennt den Weg zur Freigabe.
+- Komplett-Scan: Externe Laufwerke blieben „nicht lesbar“, weil Admin-Befehle den Festplattenvollzugriff der
+  App nicht erben. Die App misst sie jetzt selbst und nennt sonst den Grund.
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
 
 ### Hinzugefügt

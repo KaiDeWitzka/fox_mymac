@@ -38,14 +38,20 @@ final class FullScanCommandTests: XCTestCase {
         XCTAssertTrue(entries.contains { $0.path == root.path + "/Bilder" && $0.kb >= 64 }, file: file, line: line)
     }
 
-    func testEinAufrufMisstAlleLaufwerkeTrotzGesperrterOrdner() throws {
-        // Leerzeichen, Anführungszeichen und `;` im Laufwerksnamen dürfen nichts anderes auslösen.
-        let second = root.deletingLastPathComponent().appendingPathComponent("fox 'x'; \"y\" \(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: second.appendingPathComponent("Musik"), withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: second) }
+    func testDatenvolumeScanUeberstehtGesperrteOrdner() throws {
+        assertUsable(try entries(AdminCommands.osascriptAdmin(command: AdminCommands.fullScanDataVolume)))
+    }
 
-        let all = try entries(AdminCommands.fullScan(volumes: [second.path]))
-        assertUsable(all)
-        XCTAssertEqual(Set(FullScanParsing.entries(all, under: second.path).map(\.path)), [second.path, second.path + "/Musik"])
+    func testExternesLaufwerkMitSonderzeichenUndGesperrtemOrdner() throws {
+        let volume = root.appendingPathComponent("Fotos 'ü'; \"y\"")
+        try FileManager.default.createDirectory(at: volume.appendingPathComponent("Musik/zu"), withIntermediateDirectories: true)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: volume.path + "/Musik/zu")
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: volume.path + "/Musik/zu") }
+
+        let call = AdminCommands.duExternal(volume: volume.path)
+        let result = ShellRunner.execute(call.path, call.arguments)
+        let tree = try XCTUnwrap(FullScanParsing.tree(from: FullScanParsing.parseDu(result.output), root: volume.path))
+        XCTAssertEqual(tree.children.map(\.name), ["Musik"])
+        XCTAssertEqual(FullScanParsing.failureReason(fromDuErrors: result.errorOutput), "Permission denied")
     }
 }

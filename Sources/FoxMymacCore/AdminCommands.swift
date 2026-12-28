@@ -8,24 +8,15 @@ public enum AdminCommands {
     /// E34: Spotlight-Index für das Startvolume neu aufbauen (dauert lange, belastet das System).
     public static let reindexSpotlight = "mdutil -E /"
 
-    /// A37: Komplett-Scan, nur messen. Ausgabe in KB, Tiefe 3, je Laufwerk ein `du` (-x bleibt darauf).
-    /// Ein Aufruf für alle Laufwerke, damit macOS das Passwort nur einmal abfragt.
-    /// Externe Pfade kommen nur als argv an, nie in den Skripttext (`quoted form of`).
+    /// A37: Komplett-Scan des internen Laufwerks, nur messen. Ausgabe in KB, Tiefe 3, ein Volume (-x).
     /// `; true`: `du` meldet Exit-Code 1, sobald ein einziger Ordner nicht lesbar ist (auf jedem Mac
     /// der Fall). `do shell script` verwirft dann das ganze Ergebnis.
-    public static let fullScanScript = """
-    on run argv
-        set scanCommand to "du -x -k -d 3 /System/Volumes/Data 2>/dev/null"
-        repeat with volumePath in argv
-            set scanCommand to scanCommand & "; du -x -k -d 3 " & quoted form of (contents of volumePath) & " 2>/dev/null"
-        end repeat
-        do shell script scanCommand & "; true" with administrator privileges without altering line endings
-    end run
-    """
+    public static let fullScanDataVolume = "du -x -k -d 3 /System/Volumes/Data 2>/dev/null; true"
 
-    /// osascript-Aufruf für das interne Laufwerk und die gewählten externen.
-    public static func fullScan(volumes: [String]) -> (path: String, arguments: [String]) {
-        ("/usr/bin/osascript", ["-e", fullScanScript] + volumes)
+    /// Externe Laufwerke misst die App selbst, ohne Admin: Befehle über osascript mit Admin-Rechten
+    /// erben den Festplattenvollzugriff der App nicht, macOS verweigert ihnen externe Laufwerke.
+    public static func duExternal(volume: String) -> (path: String, arguments: [String]) {
+        ("/usr/bin/du", ["-x", "-k", "-d", "3", volume])
     }
 
     /// osascript-Aufruf mit Admin-Abfrage. Der Befehl ist eine Konstante aus diesem Enum.
