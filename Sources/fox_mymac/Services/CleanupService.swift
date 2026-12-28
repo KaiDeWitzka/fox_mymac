@@ -64,7 +64,10 @@ final class CleanupService {
                 let values = try? item.resourceValues(forKeys: [.contentModificationDateKey])
                 found.append(LogFileEntry(
                     path: item.path,
-                    name: item.lastPathComponent,
+                    // Backup-Ordner heißen wie die Gerätekennung; Name und Datum sagen, welches Backup es ist.
+                    name: root.path == DeviceBackups.defaultRoot
+                        ? DeviceBackups.read(folder: item.path).map { "\($0.name), \($0.dateText)" } ?? item.lastPathComponent
+                        : item.lastPathComponent,
                     sizeBytes: DirectorySizer.size(at: item),
                     modified: values?.contentModificationDate ?? .distantPast
                 ))
