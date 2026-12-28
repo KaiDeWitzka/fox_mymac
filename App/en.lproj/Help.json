@@ -32,7 +32,7 @@
       "results": [
         {
           "term": "Condition: not checked yet",
-          "meaning": "The overview has no value for this. Backup and battery are in the “Diagnostics” section."
+          "meaning": "There is no value for this yet. “Check everything” also checks the backup, the battery is in the “Diagnostics” section."
         },
         {
           "term": "Low free storage",
@@ -248,7 +248,11 @@
         },
         {
           "term": "No backup found",
-          "meaning": "Time Machine reports no backup. fox_mymac does not detect other backup programs."
+          "meaning": "The Time Machine drive is connected but holds no finished backup. fox_mymac does not detect other backup programs."
+        },
+        {
+          "term": "Drive not connected",
+          "meaning": "Time Machine is set up, but the drive is not connected right now. The date of the last backup is shown only if fox_mymac has Full Disk Access."
         },
         {
           "term": "Charge cycles and capacity",

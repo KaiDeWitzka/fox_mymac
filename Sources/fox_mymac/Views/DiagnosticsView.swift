@@ -13,10 +13,23 @@ struct DiagnosticsView: View {
                         .font(.largeTitle.bold())
                     Spacer()
                     Button("Aktualisieren") {
-                        Task { await service.load() }
+                        Task { await service.start() }
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(service.isLoading)
+                }
+
+                if service.waitsForDrive, case .notConnected(let drive, _) = service.backup {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Backup-Laufwerk „\(drive)“ ist nicht verbunden", systemImage: "externaldrive.badge.questionmark")
+                            .font(.headline)
+                        Text("Schließ es an, damit die Diagnose auch das Backup prüfen kann. Alles andere geht ohne.")
+                            .foregroundStyle(.secondary)
+                        HStack {
+                            Button("Erneut suchen") { Task { await service.retryDrive() } }
+                            Button("Ohne Laufwerk prüfen") { Task { await service.load() } }
+                        }
+                    }
                 }
 
                 if service.isLoading && service.smartStatus.isEmpty {
@@ -50,7 +63,10 @@ struct DiagnosticsView: View {
 
                 Group {
                     Text("Backup").font(.headline)
-                    LabeledContent("Letztes Backup", value: service.latestBackup)
+                    LabeledContent("Letztes Backup", value: service.backup?.text ?? String(localized: "noch nicht geprüft"))
+                    if service.backup == .needsAccess {
+                        Link("Datenschutz & Sicherheit öffnen", destination: URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")!)
+                    }
                 }
 
                 if service.hasBattery {
@@ -74,8 +90,8 @@ struct DiagnosticsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .onAppear {
-            if service.smartStatus.isEmpty && !service.isLoading {
-                Task { await service.load() }
+            if service.smartStatus.isEmpty && !service.isLoading && !service.waitsForDrive {
+                Task { await service.start() }
             }
         }
     }

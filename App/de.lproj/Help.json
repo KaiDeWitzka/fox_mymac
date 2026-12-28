@@ -32,7 +32,7 @@
       "results": [
         {
           "term": "Zustand: noch nicht geprüft",
-          "meaning": "Dazu gibt es in der Übersicht keinen Wert. Backup und Akku stehen im Bereich „Diagnose“."
+          "meaning": "Dazu gibt es noch keinen Wert. Das Backup prüft „Alles prüfen“ mit, der Akku steht im Bereich „Diagnose“."
         },
         {
           "term": "Wenig Speicherplatz frei",
@@ -248,7 +248,11 @@
         },
         {
           "term": "Kein Backup gefunden",
-          "meaning": "Time Machine meldet kein Backup. Andere Backup-Programme erkennt fox_mymac nicht."
+          "meaning": "Das Time-Machine-Laufwerk ist verbunden, enthält aber kein fertiges Backup. Andere Backup-Programme erkennt fox_mymac nicht."
+        },
+        {
+          "term": "Laufwerk nicht verbunden",
+          "meaning": "Time Machine ist eingerichtet, das Laufwerk fehlt gerade. Das Datum des letzten Backups steht nur dabei, wenn fox_mymac Festplattenvollzugriff hat."
         },
         {
           "term": "Ladezyklen und Kapazität",

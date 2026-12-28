@@ -37,13 +37,6 @@ public enum DiagnosticsParsing {
             .sorted { $0.count > $1.count }
     }
 
-    /// D27: `tmutil latestbackup` – Pfad oder leer wenn kein Backup.
-    public static func latestBackupPath(fromTmutil output: String) -> String? {
-        let line = output.split(separator: "\n").map { String($0).trimmingCharacters(in: .whitespaces) }.first ?? ""
-        guard !line.isEmpty, !line.contains("No backup"), !line.contains("No destination") else { return nil }
-        return line
-    }
-
     /// D29: Akku-Daten aus `system_profiler SPPowerDataType -json`.
     public static func batteryInfo(fromProfilerJSON json: String) -> (cycles: Int, health: String, conditionPercent: Int)? {
         guard let items = SystemOutputParsing.itemsArray(fromProfilerJSON: json),

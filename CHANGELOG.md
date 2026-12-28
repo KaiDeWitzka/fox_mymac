@@ -17,6 +17,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
   heißt jetzt „Programme neu anmelden“, hilft bei fehlenden Einträgen unter „Öffnen mit“ und meldet Fehler.
 - Lokaler Bau: `scripts/build-app.sh` nutzt ein installiertes Xcode, wenn nur die Command Line Tools
   aktiv sind. Mit dem macOS-27-SDK brach der Bau sonst ab („SwiftUIMacros not found“).
+- Backup: „kein Backup gefunden“ stand auch da, wenn nur das Laufwerk fehlte oder der Zugriff. Die App
+  unterscheidet das jetzt. Fehlt das Laufwerk, fragt die Diagnose vorher nach; die Übersicht zeigt das Ergebnis.
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
 
 ### Hinzugefügt
