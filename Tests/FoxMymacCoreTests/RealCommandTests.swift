@@ -60,4 +60,11 @@ final class RealCommandTests: XCTestCase {
             XCTAssertEqual(result.exitStatus, 0, "\(command.arguments) \(result.output.prefix(1500)) \(result.errorOutput.prefix(1500))")
         }
     }
+
+    /// Auf dem CI-Runner ist kein Time-Machine-Ziel eingerichtet; verstanden werden muss die Antwort trotzdem.
+    func testZieleVonTimeMachineWerdenVerstanden() throws {
+        let output = try XCTUnwrap(ShellRunner.runWithStatus(BackupParsing.tmutilPath, ["destinationinfo", "-X"]).output)
+        XCTAssertNotNil(BackupParsing.destinations(from: output), output)
+        XCTAssertNotEqual(BackupParsing.check(), .unknown)
+    }
 }

@@ -28,11 +28,6 @@ final class DiagnosticsParsingTests: XCTestCase {
         XCTAssertEqual(summary.first { $0.app == "panic" }?.count, 1)
     }
 
-    func testLatestBackupPath() {
-        XCTAssertEqual(DiagnosticsParsing.latestBackupPath(fromTmutil: "/Volumes/Backup/Backups.backupdb/Mac/2026-12-18-120000\n"), "/Volumes/Backup/Backups.backupdb/Mac/2026-12-18-120000")
-        XCTAssertNil(DiagnosticsParsing.latestBackupPath(fromTmutil: "No backup."))
-    }
-
     func testBatteryInfo() {
         let json = """
         [{"_items":[{"_name":"SPPowerDataType","sppower_battery_cycle_count":412,"sppower_battery_health":"Good","sppower_full_charge_capacity":4800,"sppower_max_capacity":5088}]}]

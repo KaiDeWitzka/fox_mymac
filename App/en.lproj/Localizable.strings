@@ -71,6 +71,7 @@
 "Automation-Berechtigung nötig" = "Automation permission required";
 "Automatische Updates" = "Automatic updates";
 "Backup" = "Backup";
+"Backup-Laufwerk „%@“ ist nicht verbunden" = "Backup drive “%@” is not connected";
 "Benutzer" = "User";
 "Berechtigungen" = "Permissions";
 "Berechtigungen werden geprüft …" = "Checking permissions …";
@@ -170,7 +171,10 @@
 "Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
+"Laufwerk nicht verbunden" = "Drive not connected";
+"Laufwerk nicht verbunden, letztes Backup: %@" = "Drive not connected, last backup: %@";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Restart failed. Quit the app and open it again.";
+"Ohne Laufwerk prüfen" = "Check Without Drive";
 "Programme neu anmelden" = "Re-register apps";
 "Programme neu angemeldet" = "Apps re-registered";
 "Lese Ruhezustand …" = "Reading sleep state …";
@@ -230,6 +234,7 @@
 "Scanne %@ …" = "Scanning %@ …";
 "Scanne Home-Verzeichnis …" = "Scanning home folder …";
 "Scanne …" = "Scanning …";
+"Schließ es an, damit die Diagnose auch das Backup prüfen kann. Alles andere geht ohne." = "Connect it so that diagnostics can check the backup as well. Everything else works without it.";
 "Schutz" = "Protection";
 "Schutzfunktionen" = "Protection features";
 "Seriennummer" = "Serial number";
@@ -267,6 +272,7 @@
 "Systeminfos aktualisieren" = "Refresh system info";
 "Systeminfos geladen." = "System info loaded.";
 "Team-ID" = "Team ID";
+"Time Machine ist nicht eingerichtet" = "Time Machine is not set up";
 "Typ" = "Type";
 "Unbekannt" = "Unknown";
 "Update-Prüfung fehlgeschlagen." = "Update check failed.";
@@ -327,6 +333,7 @@
 "nicht erteilt – Login-Items funktionieren sonst nicht" = "not granted – login items will not work";
 "nicht erteilt – z. B. für Backups nötig" = "not granted – needed for backups, for example";
 "nicht lesbar" = "not readable";
+"nicht lesbar, Festplattenvollzugriff fehlt" = "not readable, Full Disk Access is missing";
 "nicht optimal" = "not optimal";
 "noch nicht geprüft" = "not checked yet";
 "unbekannt" = "unknown";
