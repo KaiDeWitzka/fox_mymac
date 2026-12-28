@@ -177,7 +177,7 @@ struct DashboardView: View {
             Text("Zustand").font(.headline)
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 8) {
                 stateRow(String(localized: "Speicher"), systemInfo.info.volumeTotal > 0 ? String(localized: "\(systemInfo.info.volumeFreeText) frei von \(systemInfo.info.volumeTotalText)") : String(localized: "noch nicht geprüft"), section: "storage", ok: true)
-                stateRow(String(localized: "Sicherheit"), String(localized: "\(security.items.filter { $0.level != .ok }.count) Warnung(en)"), section: "security", ok: security.items.allSatisfy { $0.level == .ok })
+                stateRow(String(localized: "Sicherheit"), String(localized: "\(security.items.filter { $0.level == .warn || $0.level == .off }.count) Warnung(en)"), section: "security", ok: security.items.allSatisfy { $0.level == .ok })
                 stateRow(String(localized: "Ruhezustand"), sleep.blockers.isEmpty ? String(localized: "keine Blocker") : String(localized: "\(sleep.blockers.count) Blocker"), section: "maintenance", ok: sleep.blockers.isEmpty)
                 stateRow(String(localized: "Backup"), String(localized: "noch nicht geprüft"), section: nil, ok: false)
                 stateRow(String(localized: "Akku"), String(localized: "noch nicht geprüft"), section: nil, ok: false)

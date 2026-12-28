@@ -3,29 +3,33 @@ import Foundation
 /// Reine Parser für `pmset -g assertions` und `pmset -g log` (B19, nur lesend).
 public enum SleepParsing {
 
-    /// Aktive Sleep-Blocker aus `pmset -g assertions`: nur Assertion-Zeilen mit Wert 1,
-    /// Prozessname ist das letzte Token der Zeile.
+    public static let pmsetPath = "/usr/bin/pmset"
+
+    /// Programme, die den Ruhezustand verhindern, aus dem Abschnitt „Listed by owning process“:
+    /// `pid 99(name): [0x…] 00:02:22 PreventUserIdleSystemSleep named: "…"`.
+    /// Dass macOS selbst (powerd) bei eingeschaltetem Bildschirm wach bleibt, ist kein Blocker.
     public static func activeBlockers(fromAssertions output: String) -> [String] {
-        guard let regex = try? NSRegularExpression(pattern: "PreventUserIdle(?:System|Display)Sleep\\s+(\\d)") else { return [] }
+        let pattern = #"^\s*pid \d+\((.+?)\): \[.*?\] \S+ (?:PreventUserIdleSystemSleep|PreventUserIdleDisplaySleep|PreventSystemSleep|NoIdleSleepAssertion|NoDisplaySleepAssertion) named: "(.*)""#
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.anchorsMatchLines]) else { return [] }
         var blockers: [String] = []
-        for line in output.split(separator: "\n") {
-            let s = String(line)
-            guard let match = regex.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
-                  match.numberOfRanges > 1,
-                  let valueRange = Range(match.range(at: 1), in: s),
-                  s[valueRange] == "1",
-                  let owner = s.split(separator: " ").last, !owner.isEmpty else { continue }
-            blockers.append(String(owner))
+        for match in regex.matches(in: output, range: NSRange(output.startIndex..., in: output)) {
+            guard let nameRange = Range(match.range(at: 1), in: output),
+                  let reasonRange = Range(match.range(at: 2), in: output) else { continue }
+            let name = String(output[nameRange])
+            if name == "powerd" && output[reasonRange].contains("while display is on") { continue }
+            if !blockers.contains(name) { blockers.append(name) }
         }
-        return Array(NSOrderedSet(array: blockers).compactMap { $0 as? String })
+        return blockers
     }
 
-    /// Die letzten `maxEntries` Sleep-/Wake-Zeilen aus `pmset -g log`.
+    /// Die letzten `maxEntries` Ruhe- und Aufwachzeiten aus `pmset -g log`. Die Art steht dort in der
+    /// Spalte nach Datum, Uhrzeit und Zeitzone.
     public static func recentEvents(fromLog output: String, maxEntries: Int = 30) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: #"^\S+ \S+ [+-]\d{4} (?:Sleep|Wake|DarkWake)\s(?!Requests)"#) else { return [] }
         let events = output.split(separator: "\n").compactMap { line -> String? in
             let s = String(line).trimmingCharacters(in: .whitespaces)
-            guard s.contains("Entering Sleep") || s.contains("Wake reason") || s.contains("Entering DarkWake") else { return nil }
-            return s
+            guard regex.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil else { return nil }
+            return s.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
         }
         return Array(events.suffix(maxEntries))
     }

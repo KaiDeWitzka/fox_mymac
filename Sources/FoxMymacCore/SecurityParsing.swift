@@ -18,8 +18,8 @@ public enum SecurityCheck: String, CaseIterable, Sendable {
         case .firewall: ["State = 0", "State = 1", "State = 2"]
         case .gatekeeper: ["assessments enabled", "assessments disabled"]
         case .sip: ["status: enabled", "status: disabled"]
-        case .autoUpdates: ["AutomaticCheckEnabled = "]
-        case .screenLock: ["askForPassword = "]
+        case .autoUpdates: ["turned on", "turned off"]
+        case .screenLock: ["screenLock delay is", "screenLock is off"]
         }
         return expected.contains { output.contains($0) }
     }
@@ -33,9 +33,10 @@ public enum SecurityParsing {
         output.contains("FileVault is On") ? .ok : .off
     }
 
-    /// `socketfilterfw --getglobalstate` – „State = 1“ (an) vs. „State = 0“ (aus).
+    /// `socketfilterfw --getglobalstate` – „State = 1“ (an), „State = 2“ (blockiert alles Eingehende)
+    /// oder „State = 0“ (aus).
     public static func firewall(from output: String) -> SecurityLevel {
-        if output.contains("State = 1") { return .ok }
+        if output.contains("State = 1") || output.contains("State = 2") { return .ok }
         if output.contains("State = 0") { return .off }
         return .info
     }
@@ -52,14 +53,40 @@ public enum SecurityParsing {
         return .warn
     }
 
-    /// `defaults read com.apple.SoftwareUpdate` – automatische Updates an?
+    /// `softwareupdate --schedule` – „Automatic checking for updates is turned on“.
+    /// Die Einstellungsdatei taugt nicht: Der Schlüssel fehlt dort, solange niemand ihn geändert hat.
     public static func autoUpdates(from output: String) -> SecurityLevel {
-        output.contains("AutomaticCheckEnabled = 1") ? .ok : .warn
+        if output.contains("turned on") { return .ok }
+        return output.contains("turned off") ? .warn : .info
     }
 
-    /// `defaults read com.apple.screensaver` – Passwort bei Bildschirmsperre?
+    public static func autoUpdatesText(_ level: SecurityLevel) -> String {
+        switch level {
+        case .ok: String(localized: "macOS sucht automatisch nach Updates.")
+        case .warn, .off: String(localized: "macOS sucht nicht automatisch nach Updates.")
+        case .info: String(localized: "macOS hat keine eindeutige Auskunft gegeben.")
+        }
+    }
+
+    /// `sysadminctl -screenLock status` – „screenLock delay is 300 seconds“, „screenLock delay is
+    /// immediate“ oder „screenLock is off“. `askForPassword` gibt es in aktuellen Versionen nicht mehr.
     public static func screenLock(from output: String) -> SecurityLevel {
-        output.contains("askForPassword = 1") ? .ok : .warn
+        if output.contains("screenLock delay is") { return .ok }
+        return output.contains("screenLock is off") ? .warn : .info
+    }
+
+    public static func screenLockText(from output: String) -> String {
+        switch screenLock(from: output) {
+        case .ok:
+            guard let range = output.range(of: #"delay is \d+"#, options: .regularExpression),
+                  let seconds = Int(output[range].dropFirst("delay is ".count)), seconds > 0 else {
+                return String(localized: "Das Passwort wird sofort verlangt.")
+            }
+            let delay = Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
+            return String(localized: "Das Passwort wird nach \(delay) verlangt.")
+        case .warn, .off: return String(localized: "Es wird kein Passwort verlangt.")
+        case .info: return String(localized: "macOS hat keine eindeutige Auskunft gegeben.")
+        }
     }
 
     /// `profiles list` – Profilnamen aus nummerierten Zeilen („  1) <name>“).

@@ -207,16 +207,28 @@ public enum LaunchAgentParsing {
         }
     }
 
-    /// `launchctl print gui/<uid>/<label>` bzw. `system/<label>`: PID und LastExitStatus.
+    /// `launchctl print <domain>/<label>`: Zeilen „pid = 86“ und „last exit code = 78: EX_CONFIG“.
+    /// Ohne PID läuft der Dienst nicht; „(never exited)“ ergibt keinen Exit-Code.
     public static func status(fromLaunchctl output: String) -> LaunchStatus {
         func intValue(_ key: String) -> Int? {
-            guard let regex = try? NSRegularExpression(pattern: "\"\(key)\"\\s*:\\s*(-?\\d+)"),
+            guard let regex = try? NSRegularExpression(pattern: "^\\s*\(key) = (-?\\d+)", options: [.anchorsMatchLines]),
                   let match = regex.firstMatch(in: output, range: NSRange(output.startIndex..., in: output)),
                   let range = Range(match.range(at: 1), in: output) else { return nil }
             return Int(output[range])
         }
-        let pid = intValue("PID")
-        return LaunchStatus(running: pid != nil, pid: pid, lastExitStatus: intValue("LastExitStatus"))
+        let pid = intValue("pid")
+        return LaunchStatus(running: pid != nil, pid: pid, lastExitStatus: intValue("last exit code"))
+    }
+
+    public static func status(ofService target: String) -> LaunchStatus {
+        let result = ShellRunner.execute("/bin/launchctl", ["print", target])
+        return status(fromLaunchctl: result.exitStatus == 0 ? result.output : "")
+    }
+
+    /// Wer das Programm signiert hat. `codesign` schreibt seine Auskunft nach stderr, nicht nach stdout.
+    public static func signer(ofProgram path: String) -> String? {
+        let result = ShellRunner.execute("/usr/bin/codesign", ["-dv", "--verbose=2", path])
+        return result.exitStatus == 0 ? codeSignInfo(from: result.errorOutput).authority : nil
     }
 
     /// `codesign -dv --verbose=2 <programm>`: Team-ID und Authority.

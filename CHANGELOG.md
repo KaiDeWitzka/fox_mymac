@@ -5,6 +5,22 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ## [Unreleased]
 
+### Behoben
+
+- Start-Objekte: Signatur, laufende Dienste und Exit-Codes werden richtig gelesen. Bisher galten alle
+  Programme als „Nicht signiert“ und „läuft nicht“.
+- Ruhezustand: Die App rief `pmset` unter einem falschen Pfad auf und meldete deshalb immer „Nichts
+  hält den Mac wach“. Jetzt nennt sie die Programme und zeigt auch Aufwachzeiten.
+- Automatische Updates und Bildschirmsperre werden bei macOS direkt abgefragt. Bisher warnte die App
+  auch bei richtiger Einstellung. Gibt macOS keine klare Auskunft, steht das da, statt einer Warnung.
+- Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
+
+### Geändert
+
+- Ein fertiges Release bricht ab, wenn sein Abschnitt in diesem Changelog fehlt.
+
+## [1.1.0] – 2026-12-28
+
 ### Hinzugefügt
 
 - Englische Oberfläche. Die App folgt der Systemsprache; andere Sprachen sehen Englisch. Pro App

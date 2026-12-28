@@ -28,6 +28,9 @@ jobs:
         run: |
           kind="$(bash scripts/check-release-tag.sh "$GITHUB_REF_NAME" "$(plutil -extract CFBundleShortVersionString raw App/Info.plist)")"
           echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          if [ "$kind" = release ] && ! grep -qF "## [${GITHUB_REF_NAME#v}]" CHANGELOG.md; then
+            echo "In CHANGELOG.md fehlt der Abschnitt [${GITHUB_REF_NAME#v}]"; exit 1
+          fi
       - name: Tests
         run: swift test
       - name: App-Paket und DMG bauen
