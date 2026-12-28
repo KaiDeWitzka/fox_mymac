@@ -137,6 +137,7 @@
 "Ganzer Mac" = "Entire Mac";
 "Garantie-Status bei Apple prüfen" = "Check warranty status with Apple";
 "Gemeinsame Daten der Programme" = "Data shared by apps";
+"Gib fox_mymac Festplattenvollzugriff und starte die App neu. Steht sie dort schon, entferne sie mit „–“ und füge sie neu hinzu." = "Give fox_mymac Full Disk Access and restart the app. If it is already listed, remove it with “–” and add it again.";
 "Gilt nach einem Neustart der App." = "Takes effect after restarting the app.";
 "Grafik" = "Graphics";
 "Große, lange nicht geöffnete Dateien" = "Large files not opened for a long time";
@@ -344,6 +345,7 @@
 "macOS ist aktuell." = "macOS is up to date.";
 "macOS sucht automatisch nach Updates." = "macOS checks for updates automatically.";
 "macOS sucht nicht automatisch nach Updates." = "macOS does not check for updates automatically.";
+"macOS verweigert den Zugriff auf dieses Laufwerk." = "macOS denies access to this drive.";
 "nicht erteilt – Login-Items funktionieren sonst nicht" = "not granted – login items will not work";
 "nicht erteilt – z. B. für Backups nötig" = "not granted – needed for backups, for example";
 "nicht lesbar" = "not readable";

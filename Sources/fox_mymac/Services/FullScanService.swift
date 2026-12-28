@@ -21,6 +21,8 @@ final class FullScanService {
     var availableVolumes: [String] = []
     var selectedVolumes: Set<String> = []
     var fdaGranted = false
+    /// Gewählte Laufwerke, die macOS der App verweigert.
+    var deniedVolumes: Set<String> = []
     /// Der letzte Scan ist gescheitert; die Ansicht bietet dann das Protokoll an.
     var hasFailed = false
 
@@ -29,7 +31,7 @@ final class FullScanService {
     private var cancelled = false
 
     func checkFDA() {
-        fdaGranted = FileManager.default.isReadableFile(atPath: NSHomeDirectory() + "/Library/Mail")
+        fdaGranted = DiskAccess.hasFullAccess()
     }
 
     func loadVolumes() {
@@ -37,6 +39,17 @@ final class FullScanService {
         availableVolumes = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil, options: [.skipHiddenVolumes])?
             .map(\.path)
             .filter { $0.hasPrefix("/Volumes/") } ?? []
+    }
+
+    /// Wählt ein Laufwerk und prüft gleich den Zugriff, damit das vor dem Scan auffällt.
+    func select(_ volume: String, _ isOn: Bool) {
+        if isOn { selectedVolumes.insert(volume) } else { selectedVolumes.remove(volume) }
+        deniedVolumes.remove(volume)
+        guard isOn else { return }
+        Task {
+            let denied = await Task.detached { DiskAccess.isDenied(volume: volume) }.value
+            if denied && selectedVolumes.contains(volume) { deniedVolumes.insert(volume) }
+        }
     }
 
     func startScan() async {
@@ -87,15 +100,19 @@ final class FullScanService {
             results.append(VolumeScan(name: String(localized: "Dieser Mac"), isInternal: true, tree: tree))
         }
         var unread: [String] = []
+        var denied: Set<String> = []
         for volume in volumes {
             let name = URL(fileURLWithPath: volume).lastPathComponent
             if let tree = FullScanParsing.tree(from: FullScanParsing.entries(entries, under: volume), root: volume) {
                 results.append(VolumeScan(name: name, isInternal: false, tree: tree))
             } else {
                 unread.append(name)
+                if await Task.detached(operation: { DiskAccess.isDenied(volume: volume) }).value { denied.insert(volume) }
             }
         }
+        deniedVolumes = denied
         hasFailed = !unread.isEmpty
+        if !unread.isEmpty { AppLog.shared.note("full scan: \(unread.count) external volume(s) without result, \(denied.count) denied by macOS") }
         statusMessage = unread.isEmpty
             ? String(localized: "Scan fertig.")
             : String(localized: "Scan fertig, aber nicht lesbar: \(unread.joined(separator: ", "))")

@@ -34,7 +34,7 @@ final class PermissionService {
         let fm = FileManager.default
         let home = NSHomeDirectory()
 
-        let fda = fm.isReadableFile(atPath: home + "/Library/Mail")
+        let fda = DiskAccess.hasFullAccess()
         let downloads = (try? fm.contentsOfDirectory(atPath: home + "/Downloads")) != nil
         let automation = ShellRunner.runWithStatus("/usr/bin/osascript", ["-e", "tell application \"System Events\" to count of processes"], label: "automation check")
         let automationOK = PermissionParsing.automationGranted(fromOsascriptOutput: automation.output, exitStatus: automation.exitStatus)

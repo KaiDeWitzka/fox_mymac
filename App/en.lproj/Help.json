@@ -75,6 +75,10 @@
           "meaning": "For other accounts you see only the total size, never individual folders."
         },
         {
+          "term": "macOS denies access",
+          "meaning": "Usually Full Disk Access is missing; Time Machine drives require it. Encryption is not a problem once the drive is unlocked and appears in Finder. After each new version you have to grant the permission again."
+        },
+        {
           "term": "Full Disk Access is missing",
           "meaning": "Without this permission, protected folders are missing. The total is then smaller than the space in use."
         }
