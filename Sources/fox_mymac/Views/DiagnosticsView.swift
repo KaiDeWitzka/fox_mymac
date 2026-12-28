@@ -82,7 +82,9 @@ struct DiagnosticsView: View {
                         if let battery = service.battery {
                             LabeledContent("Ladezyklen", value: "\(battery.cycles)")
                             LabeledContent("Zustand", value: battery.health)
-                            LabeledContent("Kapazität", value: "\(battery.conditionPercent) %")
+                            if let percent = battery.conditionPercent {
+                                LabeledContent("Kapazität", value: "\(percent) %")
+                            }
                         }
                     }
                 }

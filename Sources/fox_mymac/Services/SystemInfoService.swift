@@ -93,7 +93,8 @@ final class SystemInfoService {
         if let json = runSystemProfiler("SPDisplaysDataType"),
            let gpus = SystemOutputParsing.itemsArray(fromProfilerJSON: json),
            let gpu = gpus.first {
-            let chip = gpu["_name"] as? String ?? ""
+            // `_name` ist bei Apple-Chips nur ein interner Schlüssel.
+            let chip = gpu["sppci_model"] as? String ?? ""
             let vram = gpu["sppci_vram"] as? String ?? ""
             result.gpu = vram.isEmpty ? chip : "\(chip) (\(vram))"
         }

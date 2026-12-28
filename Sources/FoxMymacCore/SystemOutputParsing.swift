@@ -5,9 +5,8 @@ import Foundation
 /// Beispielausgaben geprüft werden können.
 public enum SystemOutputParsing {
 
-    /// Extrahiert `_items` aus dem JSON von `system_profiler <dataType> -json`.
-    /// Top-Level ist je nach macOS-Version ein Array ([{"_items": …}]) oder ein
-    /// Dictionary ({"<dataType>": [{"_items": …}]}).
+    /// Einträge aus dem JSON von `system_profiler <dataType> -json`. macOS liefert sie direkt unter dem
+    /// Namen: {"<dataType>": [{…}, {…}]}. Nur das XML-Format verschachtelt sie unter `_items`.
     public static func itemsArray(fromProfilerJSON json: String) -> [[String: Any]]? {
         guard let data = json.data(using: .utf8),
               let obj = try? JSONSerialization.jsonObject(with: data) else { return nil }
@@ -17,9 +16,8 @@ public enum SystemOutputParsing {
         if let dict = obj as? [String: Any] {
             if let items = dict["_items"] as? [[String: Any]] { return items }
             for value in dict.values {
-                if let arr = value as? [[String: Any]],
-                   let items = arr.first?["_items"] as? [[String: Any]] {
-                    return items
+                if let arr = value as? [[String: Any]] {
+                    return arr.first?["_items"] as? [[String: Any]] ?? arr
                 }
             }
         }

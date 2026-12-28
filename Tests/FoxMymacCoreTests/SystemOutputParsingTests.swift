@@ -18,6 +18,13 @@ final class SystemOutputParsingTests: XCTestCase {
         XCTAssertEqual(items?.first?["serial_number"] as? String, "ABC123")
     }
 
+    /// Regression: So sieht die echte Ausgabe aus; die App verstand sie nicht und fragte alles doppelt ab.
+    func testItemsArrayOhneVerschachtelung() {
+        let json = #"{"SPHardwareDataType":[{"_name":"hardware_overview","serial_number":"SERIAL0001","model_name":"Mac mini"}]}"#
+        let items = SystemOutputParsing.itemsArray(fromProfilerJSON: json)
+        XCTAssertEqual(items?.first?["model_name"] as? String, "Mac mini")
+    }
+
     func testItemsArrayRejectsGarbage() {
         XCTAssertNil(SystemOutputParsing.itemsArray(fromProfilerJSON: "kein json"))
     }

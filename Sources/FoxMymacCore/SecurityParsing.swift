@@ -114,13 +114,12 @@ public enum SecurityParsing {
     }
 
     /// Neuester XProtect-Eintrag aus `system_profiler SPInstallHistoryDataType -json`.
-    public static func xprotectLastUpdate(from installHistoryJSON: String) -> String? {
-        guard let items = SystemOutputParsing.itemsArray(fromProfilerJSON: installHistoryJSON) else { return nil }
-        let dates = items.compactMap { item -> String? in
-            guard let name = item["displayName"] as? String, name.contains("XProtect") else { return nil }
-            return item["installDate"] as? String
-        }
-        return dates.max()
+    public static func xprotectLastUpdate(from installHistoryJSON: String) -> Date? {
+        let formatter = ISO8601DateFormatter()
+        return SystemOutputParsing.itemsArray(fromProfilerJSON: installHistoryJSON)?
+            .filter { ($0["_name"] as? String)?.contains("XProtect") == true }
+            .compactMap { ($0["install_date"] as? String).flatMap(formatter.date(from:)) }
+            .max()
     }
 
     /// Label aus einer LaunchAgent-/Daemon-plist.
