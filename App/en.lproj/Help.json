@@ -277,6 +277,29 @@
       ]
     },
     {
+      "id": "log",
+      "icon": "list.bullet.rectangle",
+      "title": "App log",
+      "text": "Shows which checks and changes fox_mymac has made and what went wrong. It stays on this Mac.",
+      "results": [
+        {
+          "term": "Symbol in front of an entry",
+          "meaning": "Power symbol: app started. Checkmark: OK. “i”: note. Trash: change. Triangle: error."
+        },
+        {
+          "term": "Errors and notes only",
+          "meaning": "Hides everything that finished without anything unusual."
+        },
+        {
+          "term": "Empty list",
+          "meaning": "There are no entries yet, or they are older than 14 days. With the filter on: no errors or notes."
+        }
+      ],
+      "tips": [
+        "Found a bug? Open the app log in the sidebar, copy it and attach it to your report on the project’s GitHub page. Read it through briefly first."
+      ]
+    },
+    {
       "id": "privacy",
       "icon": "lock.shield",
       "title": "Privacy & undo",
@@ -295,9 +318,7 @@
           "meaning": "Records which checks ran, how long they took and what went wrong. It contains no file names, user name or serial number. It is stored in ~/Library/Logs/fox_mymac, is at most 1 MB in size and goes back 14 days."
         }
       ],
-      "tips": [
-        "Found a bug? Open the log from the Help menu, copy it and attach it to your report on the project’s GitHub page. Read it through briefly first."
-      ]
+      "tips": []
     }
   ]
 }

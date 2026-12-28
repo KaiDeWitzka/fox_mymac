@@ -46,7 +46,8 @@ public enum SidebarModel {
             SidebarItem(id: "security", title: String(localized: "Sicherheit"), systemImage: "checkmark.shield", group: .startSecurity),
             SidebarItem(id: "maintenance", title: String(localized: "Ruhezustand & Wartung"), systemImage: "moon.zzz", group: .system),
             SidebarItem(id: "diagnostics", title: String(localized: "Diagnose"), systemImage: "waveform.path.ecg", group: .system),
-            SidebarItem(id: "system", title: String(localized: "Systeminfo"), systemImage: "cpu", group: .system)
+            SidebarItem(id: "system", title: String(localized: "Systeminfo"), systemImage: "cpu", group: .system),
+            SidebarItem(id: "log", title: String(localized: "Protokoll"), systemImage: "list.bullet.rectangle", group: .system)
         ]
     }
 
