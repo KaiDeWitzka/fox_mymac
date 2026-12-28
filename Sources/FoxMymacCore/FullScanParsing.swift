@@ -59,9 +59,9 @@ public enum FullScanParsing {
         }
     }
 
-    /// Einträge eines Laufwerks aus der gemeinsamen Ausgabe aller Laufwerke.
-    public static func entries(_ entries: [DuEntry], under root: String) -> [DuEntry] {
-        entries.filter { $0.path == root || $0.path.hasPrefix(root + "/") }
+    /// Grund aus der Fehlerausgabe von `du`, ohne Pfad, z. B. „Operation not permitted“.
+    public static func failureReason(fromDuErrors errors: String) -> String? {
+        errors.split(separator: "\n").first.flatMap { $0.components(separatedBy: ": ").last }
     }
 
     /// Baut einen Baum (max. Tiefe 3 relativ zum Scan-Root) aus flachen du-Einträgen.

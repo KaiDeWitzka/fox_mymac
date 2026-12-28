@@ -123,20 +123,18 @@ final class FullScanParsingTests: XCTestCase {
         XCTAssertFalse(FullScanParsing.isAllowedVolume("/System/Volumes/Data", mountedVolumes: mounted))  // nicht /Volumes
     }
 
-    /// Regression: Je Laufwerk lief ein eigener Admin-Aufruf, macOS fragte jedes Mal nach dem Passwort.
-    func testEinAdminAufrufFuerAlleLaufwerke() {
-        let call = AdminCommands.fullScan(volumes: ["/Volumes/USB Disk", "/Volumes/B"])
-        XCTAssertEqual(call.path, "/usr/bin/osascript")
-        XCTAssertEqual(call.arguments, ["-e", AdminCommands.fullScanScript, "/Volumes/USB Disk", "/Volumes/B"])  // Pfade nur als argv
-        XCTAssertEqual(call.arguments[1].components(separatedBy: "with administrator privileges").count, 2)
-        XCTAssertTrue(call.arguments[1].contains("quoted form of"))
+    /// Regression: Externe Laufwerke liefen über osascript mit Admin-Rechten. Das erbt den Vollzugriff der
+    /// App nicht und lieferte nichts. Ein zweiter Admin-Aufruf hieße außerdem: noch einmal das Passwort.
+    func testExterneLaufwerkeOhneAdmin() {
+        let call = AdminCommands.duExternal(volume: "/Volumes/USB Disk")
+        XCTAssertEqual(call.path, "/usr/bin/du")
+        XCTAssertEqual(call.arguments, ["-x", "-k", "-d", "3", "/Volumes/USB Disk"])
+        XCTAssertFalse(AdminCommands.fullScanDataVolume.contains("/Volumes/USB"))
     }
 
-    func testGemeinsameAusgabeWirdNachLaufwerkGetrennt() {
-        let all = [DuEntry(kb: 9, path: "/System/Volumes/Data"), DuEntry(kb: 5, path: "/Volumes/A/x"),
-                   DuEntry(kb: 6, path: "/Volumes/A"), DuEntry(kb: 7, path: "/Volumes/A 2")]
-        XCTAssertEqual(FullScanParsing.entries(all, under: "/Volumes/A").map(\.kb), [5, 6])
-        XCTAssertNil(FullScanParsing.tree(from: FullScanParsing.entries(all, under: "/Volumes/B"), root: "/Volumes/B"))
+    func testGrundOhnePfad() {
+        XCTAssertEqual(FullScanParsing.failureReason(fromDuErrors: "du: /Volumes/A: B/x: Operation not permitted\ndu: y: Permission denied\n"), "Operation not permitted")
+        XCTAssertNil(FullScanParsing.failureReason(fromDuErrors: ""))
     }
 
     func testOrdnerWerdenErklaert() {

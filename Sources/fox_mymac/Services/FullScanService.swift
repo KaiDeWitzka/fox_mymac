@@ -69,7 +69,7 @@ final class FullScanService {
 
         let handle = handle
         let result = await Task.detached(operation: {
-            Self.runScan(command: AdminCommands.fullScan(volumes: volumes), handle: handle)
+            Self.runScan(command: AdminCommands.osascriptAdmin(command: AdminCommands.fullScanDataVolume), handle: handle)
         }).value
         if cancelled {
             statusMessage = String(localized: "Scan abgebrochen.")
@@ -95,27 +95,48 @@ final class FullScanService {
             return
         }
         let root = "/System/Volumes/Data"
-        let own = FullScanParsing.aggregateOtherUsers(FullScanParsing.entries(entries, under: root), ownHome: root + NSHomeDirectory())
+        let own = FullScanParsing.aggregateOtherUsers(entries, ownHome: root + NSHomeDirectory())
         if let tree = FullScanParsing.tree(from: own, root: root) {
             results.append(VolumeScan(name: String(localized: "Dieser Mac"), isInternal: true, tree: tree))
         }
         var unread: [String] = []
-        var denied: Set<String> = []
         for volume in volumes {
             let name = URL(fileURLWithPath: volume).lastPathComponent
-            if let tree = FullScanParsing.tree(from: FullScanParsing.entries(entries, under: volume), root: volume) {
+            statusMessage = String(localized: "Scanne \(name) …")
+            let scan = await Task.detached(operation: { Self.scanExternal(volume, handle: handle) }).value
+            if cancelled {
+                statusMessage = String(localized: "Scan abgebrochen.")
+                return
+            }
+            if let tree = scan.tree {
                 results.append(VolumeScan(name: name, isInternal: false, tree: tree))
             } else {
-                unread.append(name)
-                if await Task.detached(operation: { DiskAccess.isDenied(volume: volume) }).value { denied.insert(volume) }
+                unread.append(scan.reason.map { "\(name) (\($0))" } ?? name)
+                if await Task.detached(operation: { DiskAccess.isDenied(volume: volume) }).value { deniedVolumes.insert(volume) }
             }
         }
-        deniedVolumes = denied
         hasFailed = !unread.isEmpty
-        if !unread.isEmpty { AppLog.shared.note("full scan: \(unread.count) external volume(s) without result, \(denied.count) denied by macOS") }
         statusMessage = unread.isEmpty
             ? String(localized: "Scan fertig.")
             : String(localized: "Scan fertig, aber nicht lesbar: \(unread.joined(separator: ", "))")
+    }
+
+    /// Misst ein externes Laufwerk als normaler Benutzer. `du` meldet schon bei einem gesperrten Ordner
+    /// Exit-Code 1; gescheitert ist der Scan nur ohne Messwerte.
+    nonisolated private static func scanExternal(_ volume: String, handle: ScanProcessHandle) -> (tree: DuTreeNode?, reason: String?) {
+        let command = AdminCommands.duExternal(volume: volume)
+        let result = ShellRunner.execute(command.path, command.arguments, onStart: { handle.set($0) })
+        handle.set(nil)
+        let tree = FullScanParsing.tree(from: FullScanParsing.parseDu(result.output), root: volume)
+        let reason = FullScanParsing.failureReason(fromDuErrors: result.errorOutput)
+        let unreadable = result.errorOutput.split(separator: "\n").count
+        let seconds = String(format: "%.0f", result.seconds)
+        if tree == nil {
+            AppLog.shared.command("external volume scan", exitStatus: result.exitStatus, seconds: result.seconds, error: reason ?? "no output")
+        } else {
+            AppLog.shared.summary("external volume scan: \(seconds) s, \(unreadable) folders not readable\(reason.map { " (\($0))" } ?? "")")
+        }
+        return (tree, reason)
     }
 
     /// Beendet osascript und verwirft das Ergebnis. Hinweis: Ein bereits mit Admin-Rechten
