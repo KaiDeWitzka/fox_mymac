@@ -19,22 +19,8 @@ struct StorageView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                header
-
-                if scanner.isScanning {
-                    ProgressView(scanner.statusMessage)
-                } else {
-                    Text(scanner.statusMessage)
-                        .foregroundStyle(.secondary)
-                }
-
-                // Kein List: In einer ScrollView bekommt es keine eigene Höhe.
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(entries) { entry in
-                        row(entry)
-                        Divider()
-                    }
-                }
+                Text("Speicher").font(.largeTitle.bold())
+                folders
 
                 SpaceSuggestionsSection(analysis: spaceAnalysis, ai: ai, selection: $selection)
 
@@ -50,10 +36,10 @@ struct StorageView: View {
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(showCaches ? "App-Caches" : "Größte Ordner im Home-Verzeichnis")
-                .font(.largeTitle.bold())
+    private var folders: some View {
+        StorageCard(title: showCaches ? "Caches deiner Apps" : "Dein Benutzerordner",
+                    text: showCaches ? "Zwischenspeicher, die Apps bei Bedarf neu anlegen. Das Größte zuerst."
+                        : "Alles auf der obersten Ebene, das Größte zuerst. Versteckte Ordner wie „Library“ zeigt nur der Scan des ganzen Macs.") {
             HStack {
                 Picker("Ansicht", selection: $showCaches) {
                     Text("Home").tag(false)
@@ -69,21 +55,24 @@ struct StorageView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(scanner.isScanning)
             }
+
+            if scanner.isScanning {
+                ProgressView(scanner.statusMessage)
+            } else {
+                Text(scanner.statusMessage).foregroundStyle(.secondary)
+            }
+
+            // Kein List: In einer ScrollView bekommt es keine eigene Höhe.
+            let total = entries.reduce(0) { $0 + $1.sizeBytes }
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(entries) { row($0, total: total) }
+            }
         }
     }
 
-    private func row(_ entry: StorageEntry) -> some View {
+    private func row(_ entry: StorageEntry, total: Int64) -> some View {
         HStack {
-            VStack(alignment: .leading) {
-                Text(entry.name).font(.headline)
-                Text(entry.path)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            }
-            Spacer()
-            Text(entry.sizeText).font(.body.monospacedDigit())
+            SizeRow(name: entry.name, bytes: entry.sizeBytes, total: total).help(entry.path)
             if entry.isCache {
                 Button(role: .destructive) {
                     undo.record(scanner.deleteCache(entry))
@@ -95,6 +84,5 @@ struct StorageView: View {
                 .accessibilityLabel("Cache \(entry.name) in den Papierkorb legen")
             }
         }
-        .padding(.vertical, 6)
     }
 }

@@ -8,19 +8,12 @@ struct FullScanSection: View {
     @State private var showConfirm = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Ganzen Mac scannen").font(.headline)
-            Text("Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts.")
-                .font(.caption).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            if !service.fdaGranted && service.tree == nil {
+        StorageCard(title: "Ganzer Mac", text: "Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts.") {
+            if !service.fdaGranted {
                 Label("Festplattenvollzugriff fehlt – Scan läuft sonst unvollständig (geschützte Ordner fehlen).",
                       systemImage: "exclamationmark.triangle")
-                    .font(.caption)
                     .foregroundStyle(FoxTheme.warn(scheme))
                 Link("Datenschutz & Sicherheit öffnen", destination: URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles")!)
-                    .font(.caption)
             }
 
             HStack(spacing: 12) {
@@ -38,7 +31,9 @@ struct FullScanSection: View {
                     .disabled(service.isScanning)
             }
 
-            if service.includeExternals && !service.availableVolumes.isEmpty {
+            if service.includeExternals && service.availableVolumes.isEmpty {
+                Text("Kein externes Laufwerk verbunden.").foregroundStyle(.secondary)
+            } else if service.includeExternals {
                 ForEach(service.availableVolumes, id: \.self) { volume in
                     Toggle(URL(fileURLWithPath: volume).lastPathComponent, isOn: Binding(
                         get: { service.selectedVolumes.contains(volume) },
@@ -47,23 +42,30 @@ struct FullScanSection: View {
                 }
             }
 
-            if let tree = service.tree {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 4) {
-                        DuTreeView(node: tree, depth: 0)
-                    }
-                }
-                .frame(maxHeight: 320)
-            }
-            ForEach(service.volumeResults, id: \.name) { result in
-                if let t = result.tree {
-                    Text(result.name).font(.subheadline.bold())
-                    DuTreeView(node: t, depth: 0)
+            if !service.statusMessage.isEmpty {
+                HStack {
+                    if service.isScanning { ProgressView().controlSize(.small) }
+                    Text(service.statusMessage).foregroundStyle(.secondary)
+                    if service.hasFailed { LogButton() }
                 }
             }
 
-            Text(service.statusMessage).foregroundStyle(.secondary)
-            if service.hasFailed { LogButton() }
+            ForEach(service.results) { result in
+                Divider()
+                HStack {
+                    Label(result.name, systemImage: result.isInternal ? "internaldrive" : "externaldrive")
+                        .font(.headline)
+                    Spacer()
+                    Text("belegt: \(ByteSize.text(result.tree.kb * 1024))").font(.headline)
+                }
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    FolderRows(nodes: result.tree.children, total: result.tree.kb * 1024)
+                }
+            }
+        }
+        .onAppear {
+            service.checkFDA()
+            service.loadVolumes()
         }
         .confirmationDialog("Ganzen Mac scannen?", isPresented: $showConfirm, titleVisibility: .visible) {
             Button("Jetzt scannen (Admin-Passwort erforderlich)", role: .destructive) {
@@ -72,26 +74,6 @@ struct FullScanSection: View {
             Button("Abbrechen", role: .cancel) {}
         } message: {
             Text("Es wird nur gemessen (du -x), nichts gelöscht oder verschoben. Andere Benutzerkonten erscheinen nur als Summe.")
-        }
-    }
-}
-
-private struct DuTreeView: View {
-    let node: DuTreeNode
-    let depth: Int
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                Text(String(repeating: "  ", count: depth) + node.name)
-                    .lineLimit(1)
-                Spacer()
-                Text(ByteCountFormatter.string(fromByteCount: node.kb * 1024, countStyle: .file))
-                    .font(.caption.monospacedDigit())
-            }
-            ForEach(node.children.sorted { $0.kb > $1.kb }, id: \.path) { child in
-                DuTreeView(node: child, depth: depth + 1)
-            }
         }
     }
 }

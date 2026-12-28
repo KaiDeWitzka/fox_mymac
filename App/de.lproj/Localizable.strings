@@ -46,6 +46,7 @@
 "Aktualisieren" = "Aktualisieren";
 "Aktuell keine Sleep-Blocker." = "Aktuell keine Sleep-Blocker.";
 "Alle" = "Alle";
+"Alles auf der obersten Ebene, das Größte zuerst. Versteckte Ordner wie „Library“ zeigt nur der Scan des ganzen Macs." = "Alles auf der obersten Ebene, das Größte zuerst. Versteckte Ordner wie „Library“ zeigt nur der Scan des ganzen Macs.";
 "Alles prüfen" = "Alles prüfen";
 "Alte Build-Daten, gefahrlos weg" = "Alte Build-Daten, gefahrlos weg";
 "Alte Downloads (älter als 90 Tage)" = "Alte Downloads (älter als 90 Tage)";
@@ -55,7 +56,6 @@
 "Ansicht" = "Ansicht";
 "Anzeigen" = "Anzeigen";
 "App hinzufügen" = "App hinzufügen";
-"App-Caches" = "App-Caches";
 "App-Pfad" = "App-Pfad";
 "Apple Intelligence nicht verfügbar: %@" = "Apple Intelligence nicht verfügbar: %@";
 "Arbeitsspeicher" = "Arbeitsspeicher";
@@ -72,6 +72,7 @@
 "Automatische Updates" = "Automatische Updates";
 "Backup" = "Backup";
 "Benutzer" = "Benutzer";
+"Benutzerordner aller Konten" = "Benutzerordner aller Konten";
 "Berechtigungen" = "Berechtigungen";
 "Berechtigungen werden geprüft …" = "Berechtigungen werden geprüft …";
 "Berechtigungsprüfung abgeschlossen." = "Berechtigungsprüfung abgeschlossen.";
@@ -83,6 +84,7 @@
 "Cache %@ in den Papierkorb legen" = "Cache %@ in den Papierkorb legen";
 "Cache in den Papierkorb legen" = "Cache in den Papierkorb legen";
 "Caches" = "Caches";
+"Caches deiner Apps" = "Caches deiner Apps";
 "Chip" = "Chip";
 "DNS-Cache geleert" = "DNS-Cache geleert";
 "DNS-Cache leeren" = "DNS-Cache leeren";
@@ -91,6 +93,7 @@
 "Datenschutz & Sicherheit öffnen" = "Datenschutz & Sicherheit öffnen";
 "Datenschutz-Berechtigungen" = "Datenschutz-Berechtigungen";
 "Datum: %@" = "Datum: %@";
+"Dein Benutzerordner" = "Dein Benutzerordner";
 "Detail: %@" = "Detail: %@";
 "Diagnose" = "Diagnose";
 "Diagnose abgeschlossen." = "Diagnose abgeschlossen.";
@@ -99,6 +102,7 @@
 "Die Hilfe ist nur im App-Paket enthalten." = "Die Hilfe ist nur im App-Paket enthalten.";
 "Die Sprache lässt sich nur im App-Paket umstellen." = "Die Sprache lässt sich nur im App-Paket umstellen.";
 "Diese Programme halten den Mac wach" = "Diese Programme halten den Mac wach";
+"Dieser Mac" = "Dieser Mac";
 "Downloads" = "Downloads";
 "Downloads älter als %lld Tage" = "Downloads älter als %lld Tage";
 "Downloads öffnen" = "Downloads öffnen";
@@ -127,15 +131,15 @@
 "Finder, Dock und Menüleiste neu starten" = "Finder, Dock und Menüleiste neu starten";
 "Fragt nach dem Admin-Passwort" = "Fragt nach dem Admin-Passwort";
 "Fundstellen anzeigen (%lld)" = "Fundstellen anzeigen (%lld)";
-"Ganzen Mac scannen" = "Ganzen Mac scannen";
 "Ganzen Mac scannen …" = "Ganzen Mac scannen …";
 "Ganzen Mac scannen?" = "Ganzen Mac scannen?";
+"Ganzer Mac" = "Ganzer Mac";
 "Garantie-Status bei Apple prüfen" = "Garantie-Status bei Apple prüfen";
+"Gemeinsame Daten der Programme" = "Gemeinsame Daten der Programme";
 "Gilt nach einem Neustart der App." = "Gilt nach einem Neustart der App.";
 "Grafik" = "Grafik";
 "Große, lange nicht geöffnete Dateien" = "Große, lange nicht geöffnete Dateien";
 "Größe: %@" = "Größe: %@";
-"Größte Ordner im Home-Verzeichnis" = "Größte Ordner im Home-Verzeichnis";
 "Gut zu wissen" = "Gut zu wissen";
 "Hilfe durchsuchen" = "Hilfe durchsuchen";
 "Hilfe zu diesem Bereich" = "Hilfe zu diesem Bereich";
@@ -147,11 +151,13 @@
 "Hinweis" = "Hinweis";
 "Hinweis schließen" = "Hinweis schließen";
 "Home" = "Home";
+"Homebrew und andere Werkzeuge" = "Homebrew und andere Werkzeuge";
 "Im Finder zeigen" = "Im Finder zeigen";
 "In Ordnung (%lld)" = "In Ordnung (%lld)";
 "In den Papierkorb" = "In den Papierkorb";
 "In den Papierkorb legen" = "In den Papierkorb legen";
 "Installer bereits installierter Apps" = "Installer bereits installierter Apps";
+"Installierte Programme" = "Installierte Programme";
 "Jetzt neu starten" = "Jetzt neu starten";
 "Jetzt scannen (Admin-Passwort erforderlich)" = "Jetzt scannen (Admin-Passwort erforderlich)";
 "Kann weg" = "Kann weg";
@@ -159,6 +165,7 @@
 "Kategorie" = "Kategorie";
 "Kein Start-Objekt ausgewählt." = "Kein Start-Objekt ausgewählt.";
 "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "Kein Zugriff: Bitte in Systemeinstellungen → Datenschutz & Sicherheit → Automation dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren.";
+"Kein externes Laufwerk verbunden." = "Kein externes Laufwerk verbunden.";
 "Keine Absturzberichte gefunden." = "Keine Absturzberichte gefunden.";
 "Keine Antwort möglich." = "Keine Antwort möglich.";
 "Keine Einträge" = "Keine Einträge";
@@ -170,6 +177,7 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
+"Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts." = "Misst alles, auch außerhalb deines Benutzerordners. macOS fragt einmal nach dem Admin-Passwort, gelöscht wird nichts.";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Neustart fehlgeschlagen. Beende die App und öffne sie wieder.";
 "Programme neu anmelden" = "Programme neu anmelden";
 "Programme neu angemeldet" = "Programme neu angemeldet";
@@ -186,7 +194,6 @@
 "Lokale Time-Machine-Schnappschüsse" = "Lokale Time-Machine-Schnappschüsse";
 "Löschen" = "Löschen";
 "Löschen …" = "Löschen …";
-"Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts." = "Misst das gesamte Datenvolume (auch außerhalb deines Benutzerordners). Dafür wird ein Admin-Passwort abgefragt; gelöscht wird nichts.";
 "Mit Hinweis" = "Mit Hinweis";
 "Mit diesen %lld Schritten etwa %@ frei." = "Mit diesen %lld Schritten etwa %@ frei.";
 "Modell" = "Modell";
@@ -214,6 +221,7 @@
 "Protokoll" = "Protokoll";
 "Protokoll löschen?" = "Protokoll löschen?";
 "Protokoll öffnen" = "Protokoll öffnen";
+"Protokolle und temporäre Dateien des Systems" = "Protokolle und temporäre Dateien des Systems";
 "Prozessor" = "Prozessor";
 "QuickLook-Cache zurückgesetzt" = "QuickLook-Cache zurückgesetzt";
 "QuickLook-Cache zurücksetzen" = "QuickLook-Cache zurücksetzen";
@@ -225,9 +233,9 @@
 "Scan abgebrochen: Kein Admin-Passwort eingegeben." = "Scan abgebrochen: Kein Admin-Passwort eingegeben.";
 "Scan fehlgeschlagen: %@" = "Scan fehlgeschlagen: %@";
 "Scan fehlgeschlagen: Es kamen keine Messwerte zurück." = "Scan fehlgeschlagen: Es kamen keine Messwerte zurück.";
-"Scan fertig (inkl. externe Laufwerke)." = "Scan fertig (inkl. externe Laufwerke).";
-"Scan fertig: %lld Einträge." = "Scan fertig: %lld Einträge.";
-"Scanne %@ …" = "Scanne %@ …";
+"Scan fertig, aber nicht lesbar: %@" = "Scan fertig, aber nicht lesbar: %@";
+"Scan fertig." = "Scan fertig.";
+"Scan läuft. Je nach Laufwerk dauert das einige Minuten." = "Scan läuft. Je nach Laufwerk dauert das einige Minuten.";
 "Scanne Home-Verzeichnis …" = "Scanne Home-Verzeichnis …";
 "Scanne …" = "Scanne …";
 "Schutz" = "Schutz";
@@ -240,7 +248,6 @@
 "Signatur: %@" = "Signatur: %@";
 "Signiert von" = "Signiert von";
 "Speicher" = "Speicher";
-"Speicher analysieren" = "Speicher analysieren";
 "Speicher wird analysiert …" = "Speicher wird analysiert …";
 "Speicher-Analyse" = "Speicher-Analyse";
 "Spotlight neu indizieren" = "Spotlight neu indizieren";
@@ -259,6 +266,7 @@
 "Suche alte Log-Dateien …" = "Suche alte Log-Dateien …";
 "Suche nach Updates …" = "Suche nach Updates …";
 "Suche …" = "Suche …";
+"Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts." = "Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts.";
 "System" = "System";
 "System-Daemon" = "System-Daemon";
 "Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren.";
@@ -276,6 +284,8 @@
 "Verwaist: Programm fehlt" = "Verwaist: Programm fehlt";
 "Vollzugriff Festplatte" = "Vollzugriff Festplatte";
 "Volume" = "Volume";
+"Von macOS nachgeladene Bestandteile" = "Von macOS nachgeladene Bestandteile";
+"Vorschläge zum Aufräumen" = "Vorschläge zum Aufräumen";
 "Vorschläge zusammenfassen (lokale KI)" = "Vorschläge zusammenfassen (lokale KI)";
 "Wartet auf Freigabe" = "Wartet auf Freigabe";
 "Wartung" = "Wartung";
@@ -298,11 +308,13 @@
 "Ziel in GB, optional" = "Ziel in GB, optional";
 "Zuletzt geprüft: %@" = "Zuletzt geprüft: %@";
 "Zustand" = "Zustand";
+"Zwischenspeicher, die Apps bei Bedarf neu anlegen. Das Größte zuerst." = "Zwischenspeicher, die Apps bei Bedarf neu anlegen. Das Größte zuerst.";
 "alte Downloads" = "alte Downloads";
 "alte Log-Dateien" = "alte Log-Dateien";
 "bei Anmeldung" = "bei Anmeldung";
 "bei Bedarf" = "bei Bedarf";
 "bei Dateiänderung" = "bei Dateiänderung";
+"belegt: %@" = "belegt: %@";
 "erteilt" = "erteilt";
 "erteilt – nötig für Login-Items" = "erteilt – nötig für Login-Items";
 "fox_mymac · nur lokal" = "fox_mymac · nur lokal";

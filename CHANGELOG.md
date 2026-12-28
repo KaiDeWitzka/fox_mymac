@@ -27,6 +27,10 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 - Ein fertiges Release bricht ab, wenn sein Abschnitt in diesem Changelog fehlt.
 - Die Sprache lässt sich in der App umstellen: fox_mymac → Einstellungen (wie macOS, Deutsch, Englisch).
+- Speicher: Drei klar getrennte Abschnitte mit einheitlicher Schrift, Anteilsbalken und Erklärungen zu den
+  Systemordnern. Der Komplett-Scan zeigt jedes Laufwerk für sich, Unterordner lassen sich aufklappen.
+- Der Komplett-Scan fragt nur noch einmal nach dem Admin-Passwort, auch mit externen Laufwerken. Lässt sich
+  ein Laufwerk nicht lesen, sagt die App das.
 
 ## [1.1.0] – 2026-12-28
 

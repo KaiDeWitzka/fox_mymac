@@ -123,13 +123,26 @@ final class FullScanParsingTests: XCTestCase {
         XCTAssertFalse(FullScanParsing.isAllowedVolume("/System/Volumes/Data", mountedVolumes: mounted))  // nicht /Volumes
     }
 
-    func testFullScanCommandIsConstantWithoutInterpolation() {
-        XCTAssertEqual(AdminCommands.fullScanDataVolume, "du -x -k -d 3 /System/Volumes/Data 2>/dev/null; true")
-        let call = AdminCommands.osascriptDu(volumePath: "/Volumes/USB Disk")
+    /// Regression: Je Laufwerk lief ein eigener Admin-Aufruf, macOS fragte jedes Mal nach dem Passwort.
+    func testEinAdminAufrufFuerAlleLaufwerke() {
+        let call = AdminCommands.fullScan(volumes: ["/Volumes/USB Disk", "/Volumes/B"])
         XCTAssertEqual(call.path, "/usr/bin/osascript")
-        XCTAssertEqual(call.arguments.last, "/Volumes/USB Disk")                       // Pfad nur als argv
-        XCTAssertFalse(call.arguments[1].contains("/Volumes/USB Disk"))                  // nie im Skripttext
-        XCTAssertTrue(call.arguments[1].contains("quoted form of (item 1 of argv)"))
-        XCTAssertTrue(call.arguments[1].contains("with administrator privileges"))
+        XCTAssertEqual(call.arguments, ["-e", AdminCommands.fullScanScript, "/Volumes/USB Disk", "/Volumes/B"])  // Pfade nur als argv
+        XCTAssertEqual(call.arguments[1].components(separatedBy: "with administrator privileges").count, 2)
+        XCTAssertTrue(call.arguments[1].contains("quoted form of"))
+    }
+
+    func testGemeinsameAusgabeWirdNachLaufwerkGetrennt() {
+        let all = [DuEntry(kb: 9, path: "/System/Volumes/Data"), DuEntry(kb: 5, path: "/Volumes/A/x"),
+                   DuEntry(kb: 6, path: "/Volumes/A"), DuEntry(kb: 7, path: "/Volumes/A 2")]
+        XCTAssertEqual(FullScanParsing.entries(all, under: "/Volumes/A").map(\.kb), [5, 6])
+        XCTAssertNil(FullScanParsing.tree(from: FullScanParsing.entries(all, under: "/Volumes/B"), root: "/Volumes/B"))
+    }
+
+    func testOrdnerWerdenErklaert() {
+        let home = "/Users/beispiel"
+        XCTAssertEqual(FolderHint.text(for: "/System/Volumes/Data/Users/beispiel", ownHome: home), "Dein Benutzerordner")
+        XCTAssertNotNil(FolderHint.text(for: "/System/Volumes/Data/private", ownHome: home))
+        XCTAssertNil(FolderHint.text(for: "/Volumes/A/private", ownHome: home))
     }
 }

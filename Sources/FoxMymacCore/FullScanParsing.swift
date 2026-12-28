@@ -59,6 +59,11 @@ public enum FullScanParsing {
         }
     }
 
+    /// Einträge eines Laufwerks aus der gemeinsamen Ausgabe aller Laufwerke.
+    public static func entries(_ entries: [DuEntry], under root: String) -> [DuEntry] {
+        entries.filter { $0.path == root || $0.path.hasPrefix(root + "/") }
+    }
+
     /// Baut einen Baum (max. Tiefe 3 relativ zum Scan-Root) aus flachen du-Einträgen.
     /// du gibt Unterordner vor dem Elternordner aus; jeder Knoten bekommt deshalb die Größe aus
     /// seinem eigenen Eintrag, nicht aus der ersten Zeile.

@@ -2,17 +2,24 @@ import Foundation
 import Observation
 import FoxMymacCore
 
+/// Ergebnis für ein Laufwerk.
+struct VolumeScan: Identifiable {
+    let name: String
+    let isInternal: Bool
+    let tree: DuTreeNode
+    var id: String { tree.path }
+}
+
 /// A37: Komplett-Scan, nur messen. Admin nur für den du-Befehl, Ergebnis nur im Speicher.
 @MainActor
 @Observable
 final class FullScanService {
     var isScanning = false
     var statusMessage = ""
-    var tree: DuTreeNode?
+    var results: [VolumeScan] = []
     var includeExternals = false
     var availableVolumes: [String] = []
     var selectedVolumes: Set<String> = []
-    var volumeResults: [(name: String, tree: DuTreeNode?)] = []
     var fdaGranted = false
     /// Der letzte Scan ist gescheitert; die Ansicht bietet dann das Protokoll an.
     var hasFailed = false
@@ -38,14 +45,18 @@ final class FullScanService {
         isScanning = true
         cancelled = false
         hasFailed = false
-        tree = nil
         if !fdaGranted { AppLog.shared.note("full scan: Full Disk Access missing, result will be incomplete") }
-        volumeResults = []
+        results = []
+        statusMessage = String(localized: "Scan läuft. Je nach Laufwerk dauert das einige Minuten.")
+        let mounted = availableVolumes
+        let volumes = includeExternals
+            ? selectedVolumes.sorted().filter { FullScanParsing.isAllowedVolume($0, mountedVolumes: mounted) }
+            : []
         defer { isScanning = false }
 
         let handle = handle
         let result = await Task.detached(operation: {
-            Self.runScan(command: AdminCommands.osascriptAdmin(command: AdminCommands.fullScanDataVolume), handle: handle)
+            Self.runScan(command: AdminCommands.fullScan(volumes: volumes), handle: handle)
         }).value
         if cancelled {
             statusMessage = String(localized: "Scan abgebrochen.")
@@ -70,25 +81,24 @@ final class FullScanService {
             statusMessage = String(localized: "Scan fehlgeschlagen: Es kamen keine Messwerte zurück.")
             return
         }
-        let ownHome = "/System/Volumes/Data/Users/" + NSHomeDirectory().split(separator: "/").last.map(String.init)!
-        let aggregated = FullScanParsing.aggregateOtherUsers(entries, ownHome: ownHome)
-        tree = FullScanParsing.tree(from: aggregated, root: "/System/Volumes/Data", maxDepth: 3)
-        statusMessage = String(localized: "Scan fertig: \(aggregated.count) Einträge.")
-
-        if includeExternals {
-            let mounted = availableVolumes
-            for volume in selectedVolumes where FullScanParsing.isAllowedVolume(volume, mountedVolumes: mounted) {
-                if cancelled { break }
-                statusMessage = String(localized: "Scanne \(volume) …")
-                let call = AdminCommands.osascriptDu(volumePath: volume)
-                let out = await Task.detached(operation: { Self.runScan(command: call, handle: handle) }).value
-                if !cancelled, case .success(let out) = out {
-                    volumeResults.append((URL(fileURLWithPath: volume).lastPathComponent,
-                                           FullScanParsing.tree(from: FullScanParsing.parseDu(out), root: volume, maxDepth: 3)))
-                }
-            }
-            statusMessage = cancelled ? String(localized: "Scan abgebrochen.") : String(localized: "Scan fertig (inkl. externe Laufwerke).")
+        let root = "/System/Volumes/Data"
+        let own = FullScanParsing.aggregateOtherUsers(FullScanParsing.entries(entries, under: root), ownHome: root + NSHomeDirectory())
+        if let tree = FullScanParsing.tree(from: own, root: root) {
+            results.append(VolumeScan(name: String(localized: "Dieser Mac"), isInternal: true, tree: tree))
         }
+        var unread: [String] = []
+        for volume in volumes {
+            let name = URL(fileURLWithPath: volume).lastPathComponent
+            if let tree = FullScanParsing.tree(from: FullScanParsing.entries(entries, under: volume), root: volume) {
+                results.append(VolumeScan(name: name, isInternal: false, tree: tree))
+            } else {
+                unread.append(name)
+            }
+        }
+        hasFailed = !unread.isEmpty
+        statusMessage = unread.isEmpty
+            ? String(localized: "Scan fertig.")
+            : String(localized: "Scan fertig, aber nicht lesbar: \(unread.joined(separator: ", "))")
     }
 
     /// Beendet osascript und verwirft das Ergebnis. Hinweis: Ein bereits mit Admin-Rechten
