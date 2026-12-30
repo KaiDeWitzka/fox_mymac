@@ -396,3 +396,7 @@
 "Prozess" = "Prozess";
 "KI-Modelldateien" = "KI-Modelldateien";
 "Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst." = "Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst.";
+"Lokale Time-Machine-Snapshots (nur lesend)" = "Lokale Time-Machine-Snapshots (nur lesend)";
+"Snapshots aktualisieren" = "Snapshots aktualisieren";
+"Keine lokalen Snapshots vorhanden." = "Keine lokalen Snapshots vorhanden.";
+"%lld lokale Snapshots – sie können Speicher binden, obwohl der Finder Platz anzeigt. Löschen nur über Time Machine bzw. später per Admin." = "%lld lokale Snapshots – sie können Speicher binden, obwohl der Finder Platz anzeigt. Löschen nur über Time Machine bzw. später per Admin.";

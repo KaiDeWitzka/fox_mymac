@@ -22,6 +22,7 @@
 - **W18 (laufend, Branch `vibe/w18-d28-dd12cc`) – D28 Systembericht exportieren:** ReportBuilder in FoxMymacCore (Markdown: System D13 + Sicherheits-Check C21, Seriennummer standardmaessig weggelassen) mit 4 Tests; Export-Button + Seriennummer-Schalter + fileExporter in der Uebersicht.
 - **W19 (laufend, Branch `vibe/w19-b20-dd12cc`) – B20 Ressourcenfresser:** ResourceParsing in FoxMymacCore (ps-Parser, Top-nach-CPU) mit 2 Tests; ResourceService nur lesend via ps; Tabelle in der Diagnose-Ansicht.
 - **W21 (laufend, Branch `vibe/w21-a18-dd12cc`) – A18 grosse Modelldateien:** neue Cleanup-Kategorie a18-models (~/.lmstudio/models, ~/.cache/huggingface/hub), Einzelauswahl, Papierkorb via SafeDeleter mit Rueckfrage/Undo; Root-Test deckt Pfade ab.
+- **W20 (laufend, Branch `vibe/w20-a17-dd12cc`) – A17 lokale TM-Snapshots:** SnapshotParsing in FoxMymacCore (tmutil listlocalsnapshots parsen, Datum aus Namen) mit 2 Tests; SnapshotService nur lesend; Liste in der Diagnose-Ansicht mit Erklaerung.
 - **Protokoll (2026-12-28):** zusätzlich als eigener Eintrag in der Seitenleiste, mit Hilfethema.
 - **Backup (2026-12-28):** Diagnose prüft zuerst, ob das Time-Machine-Laufwerk verbunden ist, und fragt sonst nach; Übersicht zeigt den Backup-Stand. iPhone-/iPad-Backups aus dem Finder stehen getrennt daneben, je Gerät mit Datum.
 - **Sparziel je Laufwerk (Go von Kai, 2026-12-30):** Vorschläge nach Risiko geordnet und ohne Doppelzählung; danach Auswahl externer Laufwerke (`ExternalDrives`), ohne Time-Machine- und Netzlaufwerke, nur lesend.
