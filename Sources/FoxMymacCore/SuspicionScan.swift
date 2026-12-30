@@ -33,9 +33,8 @@ public enum SuspicionScan {
 
     /// D30: aktive cron-Zeilen (keine Kommentare, keine Leerzeilen).
     public static func parseCrontab(_ output: String) -> [String] {
-        output.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+        output.split(separator: "\n").map { String($0.trimmingCharacters(in: .whitespaces)) }
             .filter { !$0.isEmpty && !$0.hasPrefix("#") }
-            .map(String.init)
     }
 
     /// D31: Quarantäne-Attribut vorhanden?
