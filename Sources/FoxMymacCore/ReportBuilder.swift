@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - D28: Systembericht exportieren (Text/Markdown für Support-Fälle)
 
-public struct ReportInput: Equatable, Sendable {
+public struct ReportInput: Sendable {
     public var modelName: String
     public var modelIdentifier: String
     public var chip: String
