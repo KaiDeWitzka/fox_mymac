@@ -67,12 +67,12 @@
           "meaning": "If you enter a target, the list shows only as many steps as you need. Safe items come first, then those you should check."
         },
         {
-          "term": "Drive",
-          "meaning": "The target applies to the selected drive. On external drives, fox_mymac looks for their trash, installers and disk images, and large files unchanged for a year. Time Machine and network drives are not available. Space is only freed once you empty the trash."
-        },
-        {
           "term": "Local Time Machine snapshots",
           "meaning": "Backups on the internal drive. macOS deletes them itself when space is needed."
+        },
+        {
+          "term": "Drive",
+          "meaning": "The target applies to the selected drive. On external drives, fox_mymac looks for their trash, installers and disk images, and large files unchanged for a year. Time Machine and network drives are not available. Space is only freed once you empty the trash."
         },
         {
           "term": "Total, other user account",
