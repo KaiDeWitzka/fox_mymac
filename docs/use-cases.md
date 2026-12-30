@@ -59,6 +59,10 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | umgesetzt (W11) |
 | D28 | Systembericht exportieren | lesen + Export | nein | niedrig | neu |
 | D29 | Akku-Zustand | lesen | nein | mittel | umgesetzt (W11) |
+| D30 | cron-Jobs & periodische Skripte (Persistence) | lesen | nein | mittel | geplant (W17, Design: docs/design/verdachts-check.md) |
+| D31 | Quarantäne-Attribute auf Downloads | lesen | nein | niedrig | geplant (W17, Design: docs/design/verdachts-check.md) |
+| D32 | unsignierte/auffällige Login-Items & LaunchAgents | lesen | nein | mittel | geplant (W17, Design: docs/design/verdachts-check.md) |
+| D33 | Verdachts-Übersicht als Befunde | lesen | nein | niedrig | geplant (W17, Design: docs/design/verdachts-check.md) |
 | E30 | Programme neu anmelden (LaunchServices) | Aktion | nein | mittel | umgesetzt (W6) |
 | E31 | QuickLook-Cache zurücksetzen | Aktion | nein | mittel | umgesetzt (W6) |
 | E32 | Finder, Dock, Menüleiste neu starten | Aktion | nein | mittel | umgesetzt (W6) |
