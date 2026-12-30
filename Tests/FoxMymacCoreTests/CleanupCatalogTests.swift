@@ -7,7 +7,7 @@ final class CleanupCatalogTests: XCTestCase {
 
     func testCategoriesHaveExpectedIDs() {
         let cats = CleanupCatalog.categories(home: home)
-        XCTAssertEqual(cats.map(\.id), ["a14-xcode", "a14-archives", "a15-caches", "a16-backups"])
+        XCTAssertEqual(cats.map(\.id), ["a14-xcode", "a14-archives", "a15-caches", "a16-backups", "a18-models"])
     }
 
     func testAllRootsAreAllowed() {
@@ -28,11 +28,16 @@ final class CleanupCatalogTests: XCTestCase {
         }
     }
 
-    // Regression (W7-Funde): ~/.cache als Ganzes ist zu breit (Modelle, fremde Caches).
-    func testCatalogOffersNoBareDotCacheAndNoModels() {
-        let roots = CleanupCatalog.categories(home: home).flatMap(\.roots)
+    // Regression (W7-Funde): ~/.cache als Ganzes ist zu breit. A18 erlaubt nur den
+    // expliziten huggingface-hub-Ordner als eigene Einzelauswahl-Kategorie.
+    func testCatalogOffersNoBareDotCacheAndModelsOnlyAsA18() {
+        let cats = CleanupCatalog.categories(home: home)
+        let roots = cats.flatMap(\.roots)
         XCTAssertFalse(roots.contains(home + "/.cache"), "~/.cache als Ganzes angeboten")
-        XCTAssertFalse(roots.contains { $0.contains("huggingface") }, "Modell-Cache angeboten")
+        let modelRoots = cats.filter { $0.id == "a18-models" }.flatMap(\.roots)
+        XCTAssertTrue(modelRoots.allSatisfy { $0.contains("huggingface") || $0.contains(".lmstudio") }, "fremder Modell-Pfad: \(modelRoots)")
+        XCTAssertFalse(roots.contains { $0.contains("huggingface") && !modelRoots.contains($0) }, "huggingface außerhalb von a18-models angeboten")
+        XCTAssertTrue(cats.first { $0.id == "a18-models" }?.singleSelection == true, "a18-models muss Einzelauswahl sein")
     }
 
     // Regression (W7-Funde): Archive enthalten Release-Builds; nur einzeln und mit Warnung.

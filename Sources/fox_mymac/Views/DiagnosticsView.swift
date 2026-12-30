@@ -4,6 +4,7 @@ import FoxMymacCore
 struct DiagnosticsView: View {
     @Bindable var service: DiagnosticsService
     @Bindable var resources: ResourceService
+    @Bindable var snapshots: SnapshotService
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -17,6 +18,7 @@ struct DiagnosticsView: View {
                         Task {
                             await service.start()
                             await resources.load()
+                            await snapshots.load()
                         }
                     }
                     .buttonStyle(.borderedProminent)
@@ -44,6 +46,28 @@ struct DiagnosticsView: View {
                         .frame(maxHeight: 260)
                     }
                     Text(resources.statusMessage).font(.caption).foregroundStyle(.secondary)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text("Lokale Time-Machine-Snapshots (nur lesend)").font(.headline)
+                        Spacer()
+                        Button("Snapshots aktualisieren") { Task { await snapshots.load() } }
+                            .buttonStyle(.bordered)
+                            .disabled(snapshots.isLoading)
+                    }
+                    if !snapshots.snapshots.isEmpty {
+                        ForEach(snapshots.snapshots) { snap in
+                            HStack {
+                                Image(systemName: "clock.arrow.circlepath")
+                                Text(snap.date?.formatted(date: .abbreviated, time: .shortened) ?? snap.id)
+                                Spacer()
+                            }
+                            .font(.caption)
+                        }
+                        .frame(maxHeight: 140)
+                    }
+                    Text(snapshots.statusMessage).font(.caption).foregroundStyle(.secondary)
                 }
 
                 if service.waitsForDrive, case .notConnected(let drive, _) = service.backup {
