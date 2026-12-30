@@ -57,7 +57,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | D25 | Festplattengesundheit | lesen | nein | mittel | umgesetzt (W11) |
 | D26 | Absturzübersicht | lesen | nein | mittel | umgesetzt (W11) |
 | D27 | Backup-Stand (Time Machine) | lesen | nein | mittel | umgesetzt (W11) |
-| D28 | Systembericht exportieren | lesen + Export | nein | niedrig | neu |
+| D28 | Systembericht exportieren | lesen + Export | nein | niedrig | umgesetzt (W18) |
 | D29 | Akku-Zustand | lesen | nein | mittel | umgesetzt (W11) |
 | D30 | cron-Jobs & periodische Skripte (Persistence) | lesen | nein | mittel | umgesetzt (W17) |
 | D31 | Quarantäne-Attribute auf Downloads | lesen | nein | niedrig | umgesetzt (W17) |
