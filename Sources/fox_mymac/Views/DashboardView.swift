@@ -11,6 +11,7 @@ struct DashboardView: View {
     @Bindable var diagnostics: DiagnosticsService
     @Bindable var spaceAnalysis: SpaceAnalysisService
     @Bindable var ai: AIService
+    @Bindable var suspicion: SuspicionService
     @Binding var selection: SidebarItem
     @Environment(\.colorScheme) private var scheme
 

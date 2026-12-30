@@ -4,6 +4,7 @@ import FoxMymacCore
 struct SecurityView: View {
     @Bindable var service: SecurityOverviewService
     @Bindable var permissions: PermissionService
+    @Bindable var suspicion: SuspicionService
     @Environment(\.colorScheme) private var scheme
     @State private var segment: Segment = .all
     @State private var selectedExtensionID: String?
@@ -16,6 +17,7 @@ struct SecurityView: View {
         case extensions = "Erweiterungen"
         case agents = "Start-Objekte"
         case permissions = "Berechtigungen"
+        case suspicion = "Verdacht"
 
         /// Text für die Oberfläche in der Sprache der App.
         var title: String {
@@ -25,6 +27,7 @@ struct SecurityView: View {
             case .extensions: String(localized: "Erweiterungen")
             case .agents: String(localized: "Start-Objekte")
             case .permissions: String(localized: "Berechtigungen")
+            case .suspicion: String(localized: "Verdacht")
             }
         }
     }
@@ -124,6 +127,7 @@ struct SecurityView: View {
                 Task {
                     await service.load()
                     await permissions.load()
+                    await suspicion.load(launchAgents: service.launchAgents)
                 }
             }
         }
