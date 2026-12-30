@@ -10,6 +10,7 @@ struct SettingsView: View {
 
     @State private var choice = domain.map { LanguageChoice.load(domain: $0) } ?? .system
     @State private var restartFailed = false
+    @State private var hidden = HiddenSettingsService()
 
     var body: some View {
         Form {
@@ -37,7 +38,34 @@ struct SettingsView: View {
             LabeledContent("Version") {
                 Text(verbatim: AppVersion.current).textSelection(.enabled)
             }
+
+            Section("Versteckte Einstellungen") {
+                Text("Änderungen wirken nach einem Neustart von Finder/Dock (siehe Wartung). Ursprungswerte werden gespeichert und lassen sich einzeln oder alle zurücksetzen.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ForEach($hidden.rows) { $row in
+                    HStack {
+                        Toggle(row.setting.title, isOn: Binding(
+                            get: { row.applied },
+                            set: { on in if on { hidden.apply(row) } else { hidden.reset(row) } }
+                        ))
+                        Spacer()
+                        if hidden.originalsKeys.contains(row.id) {
+                            Button("Zurücksetzen") { hidden.reset(row) }
+                                .buttonStyle(.bordered)
+                                .font(.caption)
+                        }
+                    }
+                }
+                HStack {
+                    Button("Alle zurücksetzen") { hidden.resetAll() }
+                        .buttonStyle(.bordered)
+                    Spacer()
+                    Text(hidden.statusMessage).font(.caption).foregroundStyle(.secondary)
+                }
+            }
         }
+        .onAppear { hidden.load() }
         .formStyle(.grouped)
         .frame(width: 460, height: 230)
     }
