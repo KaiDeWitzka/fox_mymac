@@ -31,6 +31,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Hinzugefügt
 
+- Sparziel je Laufwerk: Die Vorschläge zum Aufräumen gibt es auch für externe Laufwerke, mit eigenem GB-Ziel.
+  Time-Machine-Laufwerke bleiben außen vor, gelöscht wird nichts von selbst.
 - Backups: Diagnose und Übersicht zeigen Time Machine und die Finder-Backups von iPhone und iPad getrennt,
   je Gerät mit Datum. Unter „Abfälle“ stehen Gerätename und Datum statt der Kennung.
 - Einstellungen und Protokoll nennen neben der Version den Commit, aus dem die App gebaut wurde.

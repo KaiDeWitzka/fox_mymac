@@ -14,6 +14,7 @@
 "%@ von %@ verfügbar" = "%@ of %@ available";
 "%@ – Befehl fehlgeschlagen." = "%@ – command failed.";
 "%@ – abgebrochen oder fehlgeschlagen." = "%@ – cancelled or failed.";
+"%@, %@ frei" = "%@, %@ free";
 "%lld Blocker" = "%lld blocker(s)";
 "%lld Dateien älter als %lld Tage gefunden." = "%lld files older than %lld days found.";
 "%lld Dateien älter als %lld Tage im Downloads-Ordner." = "%lld files older than %lld days in the Downloads folder.";
@@ -32,10 +33,12 @@
 "%lld lokale Snapshots – nur ein Hinweis, macOS räumt sie selbst auf" = "%lld local snapshots – for information only, macOS removes them itself";
 "%lld wiederhergestellt, %lld nicht: %@" = "%lld restored, %lld not: %@";
 "%lld×, zuletzt %@" = "%lld×, most recently %@";
+".dmg, .pkg, .iso und .xip, meist erneut ladbar" = ".dmg, .pkg, .iso and .xip, usually available to download again";
 ".dmg/.pkg in Downloads, App liegt in /Applications" = ".dmg/.pkg in Downloads, app is in /Applications";
 "1 Objekt in den Papierkorb gelegt." = "1 item moved to the Trash.";
 "1 Objekt wiederhergestellt." = "1 item restored.";
 "> 1 GB und letzter Zugriff vor über 365 Tagen" = "> 1 GB and last opened over 365 days ago";
+"> 1 GB und seit über 365 Tagen unverändert" = "> 1 GB and unchanged for more than 365 days";
 "> 200 MB alte Logs" = "> 200 MB of old logs";
 "Abbrechen" = "Cancel";
 "Abfälle" = "Junk";
@@ -52,6 +55,7 @@
 "Alte Build-Daten, gefahrlos weg" = "Old build data, safe to remove";
 "Alte Downloads (älter als 90 Tage)" = "Old downloads (older than 90 days)";
 "Alte Log-Dateien" = "Old log files";
+"Analyse abgebrochen." = "Analysis cancelled.";
 "Analysiere …" = "Analyzing …";
 "Analysieren" = "Analyze";
 "Ansicht" = "View";
@@ -145,6 +149,7 @@
 "Gerät" = "Device";
 "Gilt nach einem Neustart der App." = "Takes effect after restarting the app.";
 "Grafik" = "Graphics";
+"Große, lange nicht geänderte Dateien" = "Large files not changed for a long time";
 "Große, lange nicht geöffnete Dateien" = "Large files not opened for a long time";
 "Größe: %@" = "Size: %@";
 "Gut zu wissen" = "Good to know";
@@ -164,6 +169,7 @@
 "In den Papierkorb" = "Move to Trash";
 "In den Papierkorb legen" = "Move to the Trash";
 "Installer bereits installierter Apps" = "Installers of apps already installed";
+"Installer und Abbilder" = "Installers and disk images";
 "Installierte Programme" = "Installed apps";
 "Jetzt neu starten" = "Restart Now";
 "Jetzt scannen (Admin-Passwort erforderlich)" = "Scan now (administrator password required)";
@@ -184,11 +190,14 @@
 "Kopieren" = "Copy";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Charge cycles";
+"Laufwerk" = "Drive";
 "Laufwerk nicht verbunden" = "Drive not connected";
 "Laufwerk nicht verbunden, letztes Backup: %@" = "Drive not connected, last backup: %@";
 "Letzte Backups" = "Last backups";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Restart failed. Quit the app and open it again.";
+"Nicht zur Auswahl: %@. Auf Time-Machine-Laufwerken kann Löschen von Hand die Backups beschädigen." = "Not available: %@. Deleting by hand on Time Machine drives can damage the backups.";
 "Ohne Laufwerk prüfen" = "Check Without Drive";
+"Papierkorb dieses Laufwerks" = "Trash on this drive";
 "Programme neu anmelden" = "Re-register apps";
 "Programme neu angemeldet" = "Apps re-registered";
 "Lese Ruhezustand …" = "Reading sleep state …";
@@ -278,7 +287,7 @@
 "Suche alte Log-Dateien …" = "Searching old log files …";
 "Suche nach Updates …" = "Checking for updates …";
 "Suche …" = "Searching …";
-"Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts." = "Looks in your home folder for files you can usually do without. Nothing is deleted here.";
+"Sucht im Benutzerordner oder auf einem externen Laufwerk nach Dateien, die oft entbehrlich sind. Gelöscht wird hier nichts." = "Looks in your home folder or on an external drive for files you can often do without. Nothing is deleted here.";
 "System" = "System";
 "System-Daemon" = "System daemon";
 "Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "System Settings → Privacy & Security → Automation → allow this tool and tick “System Events”, then refresh.";

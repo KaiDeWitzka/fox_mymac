@@ -11,6 +11,18 @@ final class SpaceAnalysisService {
     var planned: [SpaceSuggestion] { SpaceAnalysis.plan(suggestions, targetBytes: targetBytes).selected }
     var targetGB = ""
     var isAnalyzing = false
+    /// Externe Laufwerke zur Auswahl; Time-Machine-Laufwerke stehen nur mit Namen in `backupDrives`.
+    var drives: [ExternalDrive] = []
+    var backupDrives: [String] = []
+    /// Pfad des gewählten Laufwerks, `nil` = eigener Benutzerordner. Ergebnisse gelten nur dafür.
+    var selectedDrive: String? {
+        didSet {
+            guard selectedDrive != oldValue else { return }
+            suggestions = []
+            statusMessage = ""
+        }
+    }
+    private var measuring: Task<[SpaceSuggestion], Never>?
     var statusMessage = ""
 
     var targetBytes: Int64? {
@@ -18,16 +30,40 @@ final class SpaceAnalysisService {
         return gb * SpaceAnalysis.gb
     }
 
+    func loadDrives() async {
+        let found = await Task.detached { ExternalDrives.available() }.value
+        drives = found.usable
+        backupDrives = found.backups
+        // Während der Messung bleibt die Auswahl stehen; `analyze` meldet dann, dass nichts lesbar war.
+        if !isAnalyzing, let path = selectedDrive, !drives.contains(where: { $0.path == path }) { selectedDrive = nil }
+    }
+
+    func cancel() { measuring?.cancel() }
+
     func analyze() async {
         guard !isAnalyzing else { return }
         isAnalyzing = true
         statusMessage = String(localized: "Speicher wird analysiert …")
         defer { isAnalyzing = false }
 
-        let input = await Task.detached {
-            Self.measure()
-        }.value
-        suggestions = SpaceAnalysis.suggestions(from: input)
+        let drive = drives.first { $0.path == selectedDrive }
+        if let drive, await Task.detached(operation: { DiskAccess.isDenied(volume: drive.path) }).value {
+            suggestions = []
+            statusMessage = String(localized: "macOS verweigert den Zugriff auf dieses Laufwerk.")
+            return
+        }
+        let task = Task.detached { () -> [SpaceSuggestion] in
+            if let drive { return ExternalDrives.suggestions(for: drive, isCancelled: { Task.isCancelled }) }
+            return SpaceAnalysis.suggestions(from: Self.measure())
+        }
+        measuring = task
+        let found = await task.value
+        measuring = nil
+        if task.isCancelled {
+            statusMessage = String(localized: "Analyse abgebrochen.")
+            return
+        }
+        suggestions = found
         let sum = suggestions.reduce(0) { $0 + $1.estimatedBytes }
         statusMessage = suggestions.isEmpty
             ? String(localized: "Keine Vorschläge.")
