@@ -113,9 +113,8 @@ public final class AppLog: @unchecked Sendable {
         self.redactor = redactor
         lastCleanup = .distantPast
         lock.unlock()
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let system = ProcessInfo.processInfo.operatingSystemVersion
-        add(.start, "fox_mymac \(version), macOS \(system.majorVersion).\(system.minorVersion).\(system.patchVersion), \(AppLanguage.current)")
+        add(.start, "fox_mymac \(AppVersion.current), macOS \(system.majorVersion).\(system.minorVersion).\(system.patchVersion), \(AppLanguage.current)")
     }
 
     public func stop() {

@@ -29,6 +29,10 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp ".build/release/fox_mymac" "$APP/Contents/MacOS/fox_mymac"
 cp "App/Info.plist" "$APP/Contents/Info.plist"
+# Commit eintragen ("+" = mit nicht committeten Aenderungen), damit sich Bauten derselben Version unterscheiden.
+COMMIT="$(git rev-parse --short=7 HEAD 2>/dev/null || true)"
+if [ -n "$COMMIT" ] && [ -n "$(git status --porcelain --untracked-files=no)" ]; then COMMIT="$COMMIT+"; fi
+plutil -replace FoxCommit -string "$COMMIT" "$APP/Contents/Info.plist"
 cp "App/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 # Texte und Hilfe je Sprache; ohne sie zeigt die App nur die deutschen Texte aus dem Code.
 cp -R App/de.lproj App/en.lproj "$APP/Contents/Resources/"
@@ -39,4 +43,4 @@ plutil -lint App/*.lproj/*.strings
 # ueber Datenschutz & Sicherheit -> "Dennoch oeffnen" starten. Keine Apple-Notarisierung.
 codesign --force --sign - --identifier dev.fox.foxmymac "$APP"
 codesign --verify --strict --verbose=2 "$APP"
-echo "App-Paket gebaut: $APP"
+echo "App-Paket gebaut: $APP (Commit ${COMMIT:-unbekannt})"
