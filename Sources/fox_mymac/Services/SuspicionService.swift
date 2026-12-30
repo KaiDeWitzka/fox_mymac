@@ -26,11 +26,11 @@ final class SuspicionService {
     }
 
     nonisolated private static func measure(launchAgents: [LaunchAgentEntry]) -> [Suspicion] {
-        // D30: User-Crontab + System-Periodic (nur auflisten)
+        // User-Crontab + System-Periodic (nur auflisten)
         let crontab = ShellRunner.run("/usr/bin/crontab", ["-l"]) ?? ""
         let cronEntries = SuspicionScan.parseCrontab(crontab)
 
-        // D31: Quarantäne-Attribute in ~/Downloads (begrenzt auf 300 Dateien)
+        // Quarantäne-Attribute in ~/Downloads (begrenzt auf 300 Dateien)
         var quarantined: [(name: String, path: String)] = []
         let downloads = NSHomeDirectory() + "/Downloads"
         if let files = try? FileManager.default.contentsOfDirectory(atPath: downloads).prefix(300) {
@@ -43,7 +43,7 @@ final class SuspicionService {
             }
         }
 
-        // D32: unsignierte Start-Agents (codesign pro Programm, nur lesend)
+        // unsignierte Start-Agents (codesign pro Programm, nur lesend)
         var unsigned: [(name: String, path: String)] = []
         for agent in launchAgents {
             guard let program = agent.program, agent.programExists == true else { continue }

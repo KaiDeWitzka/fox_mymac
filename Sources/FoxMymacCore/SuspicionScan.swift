@@ -1,6 +1,6 @@
 import Foundation
 
-// MARK: - W17: Verdachts-Check D30–D33 (nur lesend, keine Netzanfragen)
+// MARK: - W17: Verdachts-Check (nur lesend, keine Netzanfragen)
 
 public struct Suspicion: Identifiable, Equatable, Sendable {
     public let id: String
@@ -9,7 +9,7 @@ public struct Suspicion: Identifiable, Equatable, Sendable {
     public let severity: FindingSeverity
     /// Datei/Ordner zum Anzeigen im Finder.
     public let path: String?
-    /// D30/D31/D32
+    /// Quelle: cron / quarantine / signature
     public let source: String
 
     public init(id: String, title: String, detail: String, severity: FindingSeverity, path: String?, source: String) {
@@ -31,18 +31,18 @@ public enum SignatureLevel: String, Sendable {
 
 public enum SuspicionScan {
 
-    /// D30: aktive cron-Zeilen (keine Kommentare, keine Leerzeilen).
+    /// aktive cron-Zeilen (keine Kommentare, keine Leerzeilen).
     public static func parseCrontab(_ output: String) -> [String] {
         output.split(separator: "\n").map { String($0.trimmingCharacters(in: .whitespaces)) }
             .filter { !$0.isEmpty && !$0.hasPrefix("#") }
     }
 
-    /// D31: Quarantäne-Attribut vorhanden?
+    /// Quarantäne-Attribut vorhanden?
     public static func isQuarantined(xattrOutput: String) -> Bool {
         xattrOutput.contains("com.apple.quarantine")
     }
 
-    /// D32: Signatur-Stufe aus `codesign -dv` Ausgabe + Exit-Code.
+    /// Signatur-Stufe aus `codesign -dv` Ausgabe + Exit-Code.
     public static func signatureLevel(codesignOutput: String, exitStatus: Int32) -> SignatureLevel {
         if exitStatus != 0 { return .error }
         if codesignOutput.contains("Authority=") { return .signed }
@@ -60,17 +60,17 @@ public enum SuspicionScan {
         for entry in cronEntries {
             result.append(Suspicion(id: "d30-\(entry.hashValue)", title: "Cron-Job: \(entry)",
                 detail: "Eingerichteter periodischer Task – prüfen, ob bekannt",
-                severity: .needsYou, path: nil, source: "D30"))
+                severity: .needsYou, path: nil, source: "cron"))
         }
         for item in quarantinedDownloads {
             result.append(Suspicion(id: "d31-\(item.path)", title: "Download mit Quarantäne: \(item.name)",
                 detail: "Aus dem Netz geladen und noch nicht von Gatekeeper geprüft",
-                severity: .needsYou, path: item.path, source: "D31"))
+                severity: .needsYou, path: item.path, source: "quarantine"))
         }
         for agent in unsignedAgents {
             result.append(Suspicion(id: "d32-\(agent.path)", title: "Unsignierter Start-Agent: \(agent.name)",
                 detail: "Kein Entwickler-Signatur – Verdacht, kein Beweis",
-                severity: .needsYou, path: agent.path, source: "D32"))
+                severity: .needsYou, path: agent.path, source: "signature"))
         }
         return result
     }

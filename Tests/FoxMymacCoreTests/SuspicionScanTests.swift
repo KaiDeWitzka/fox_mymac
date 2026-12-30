@@ -29,8 +29,8 @@ final class SuspicionScanTests: XCTestCase {
             unsignedAgents: [("helper", "/Users/k/Library/LaunchAgents/helper")]
         )
         XCTAssertEqual(s.count, 3)
-        XCTAssertEqual(Set(s.map(\.source)), ["D30", "D31", "D32"])
+        XCTAssertEqual(Set(s.map(\.source)), ["cron", "quarantine", "signature"])
         XCTAssertTrue(s.allSatisfy { $0.severity == .needsYou })
-        XCTAssertEqual(s.first { $0.source == "D31" }?.path, "/Users/k/Downloads/a.dmg")
+        XCTAssertEqual(s.first { $0.source == "quarantine" }?.path, "/Users/k/Downloads/a.dmg")
     }
 }
