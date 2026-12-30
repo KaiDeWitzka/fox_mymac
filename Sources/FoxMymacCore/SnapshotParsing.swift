@@ -29,8 +29,9 @@ public enum SnapshotParsing {
         guard let range = name.range(of: #"\d{4}-\d{2}-\d{2}-\d{6}"#, options: .regularExpression) else { return nil }
         let parts = String(name[range]).split(separator: "-").map(String.init)
         guard parts.count == 4,
-              let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]),
-              let time = parts[3], time.count == 6 else { return nil }
+              let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]) else { return nil }
+        let time = parts[3]
+        guard time.count == 6 else { return nil }
         var comps = DateComponents()
         comps.year = y; comps.month = m; comps.day = d
         comps.hour = Int(time.prefix(2)); comps.minute = Int(time.dropFirst(2).prefix(2)); comps.second = Int(time.dropFirst(4))
