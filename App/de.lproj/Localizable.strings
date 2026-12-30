@@ -394,6 +394,8 @@
 "% CPU" = "% CPU";
 "RAM" = "RAM";
 "Prozess" = "Prozess";
+"KI-Modelldateien" = "KI-Modelldateien";
+"Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst." = "Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst.";
 "Lokale Time-Machine-Snapshots (nur lesend)" = "Lokale Time-Machine-Snapshots (nur lesend)";
 "Snapshots aktualisieren" = "Snapshots aktualisieren";
 "Keine lokalen Snapshots vorhanden." = "Keine lokalen Snapshots vorhanden.";
