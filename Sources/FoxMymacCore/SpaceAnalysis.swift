@@ -154,11 +154,11 @@ public enum SpaceAnalysis {
         for index in result.indices {
             result[index].items = (input.items[result[index].id] ?? []).sorted { $0.bytes > $1.bytes }
         }
-        return sorted(result)
+        return byRisk(result)
     }
 
     /// Erst Unbedenkliches, dann was man prüfen muss; innerhalb davon das Größte zuerst.
-    static func sorted(_ suggestions: [SpaceSuggestion]) -> [SpaceSuggestion] {
+    static func byRisk(_ suggestions: [SpaceSuggestion]) -> [SpaceSuggestion] {
         suggestions.sorted {
             $0.needsReview == $1.needsReview ? $0.estimatedBytes > $1.estimatedBytes : $1.needsReview
         }
@@ -190,7 +190,7 @@ public enum SpaceAnalysis {
 
     /// Mit Ziel: so viele Schritte, bis es erreicht ist, Unbedenkliches zuerst. Ohne Ziel: alle.
     public static func plan(_ suggestions: [SpaceSuggestion], targetBytes: Int64?) -> (selected: [SpaceSuggestion], rest: [SpaceSuggestion]) {
-        let sorted = sorted(suggestions)
+        let sorted = byRisk(suggestions)
         guard let target = targetBytes, target > 0 else { return (sorted, []) }
         var selected: [SpaceSuggestion] = []
         var sum: Int64 = 0
