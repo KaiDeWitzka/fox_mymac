@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import FoxMymacCore
 
-/// W17: Verdachts-Check D30–D33 – nur lesend, keine Netzanfragen.
+/// W17: Verdachts-Check – nur lesend, keine Netzanfragen.
 @MainActor
 @Observable
 final class SuspicionService {
