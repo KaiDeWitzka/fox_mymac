@@ -78,6 +78,7 @@ kannst du dort nachlesen und mit `swift build` selbst bauen.
 
 Zwischenstände: Die CI legt bei jedem PR und jedem Merge auf `main` ein DMG und ein ZIP als Artefakt ab
 (**Actions** → Lauf „CI“ → **Artifacts**, 14 Tage, GitHub-Anmeldung nötig).
+Dependabot schlägt neue Versionen der GitHub Actions monatlich in einem gemeinsamen PR vor.
 
 ### Warum die Warnung? (und was ein Developer-Account ändern würde)
 

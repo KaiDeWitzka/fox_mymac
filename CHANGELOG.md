@@ -40,6 +40,7 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 ### Geändert
 
+- CI (W18): Dependabot schlägt neue Versionen der GitHub Actions monatlich in einem gemeinsamen PR vor. Bestehende SHA-Pins bleiben erhalten; Kai prüft und merged.
 - Ein fertiges Release bricht ab, wenn sein Abschnitt in diesem Changelog fehlt.
 - Die Sprache lässt sich in der App umstellen: fox_mymac → Einstellungen (wie macOS, Deutsch, Englisch).
 - Speicher: Drei klar getrennte Abschnitte mit einheitlicher Schrift, Anteilsbalken und Erklärungen zu den
