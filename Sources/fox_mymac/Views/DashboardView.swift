@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import FoxMymacCore
 
 struct DashboardView: View {
@@ -16,6 +17,9 @@ struct DashboardView: View {
     @Environment(\.colorScheme) private var scheme
 
     @State private var lastChecked: Date?
+    @State private var showExport = false
+    @State private var omitSerial = true
+    @State private var exportText = ""
 
     private var findings: [Finding] {
         var built = Findings.build(
@@ -47,6 +51,27 @@ struct DashboardView: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
+                    Toggle("Seriennummer weglassen", isOn: $omitSerial)
+                        .toggleStyle(.checkbox)
+                        .font(.caption)
+                    Button("Bericht exportieren") {
+                        exportText = ReportBuilder.build(ReportInput(
+                            modelName: systemInfo.info.modelName,
+                            modelIdentifier: systemInfo.info.modelIdentifier,
+                            chip: systemInfo.info.chip,
+                            cpuCores: systemInfo.info.cpuCores,
+                            ramBytes: systemInfo.info.ramBytes,
+                            gpu: systemInfo.info.gpu,
+                            serial: systemInfo.info.serial,
+                            osVersion: systemInfo.info.osVersion,
+                            volumeTotal: systemInfo.info.volumeTotal,
+                            volumeFree: systemInfo.info.volumeFree,
+                            pendingUpdates: systemInfo.info.pendingUpdates,
+                            securityLevels: security.items.map { ($0.title, $0.level.rawValue) }
+                        ), omitSerial: omitSerial)
+                        showExport = true
+                    }
+                    .buttonStyle(.bordered)
                     Button("Alles prüfen") {
                         Task {
                             await systemInfo.load()
@@ -119,6 +144,12 @@ struct DashboardView: View {
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .fileExporter(isPresented: $showExport,
+                      document: TextReportDocument(text: exportText),
+                      contentType: .plainText,
+                      defaultFilename: "fox_mymac-bericht.md") { result in
+            if case .failure(let error) = result { AppLog.shared.note("Bericht-Export fehlgeschlagen: \(error.localizedDescription)") }
         }
         .onAppear {
             Task {
@@ -210,5 +241,18 @@ struct DashboardView: View {
                 Text("")
             }
         }
+    }
+}
+
+struct TextReportDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.plainText] }
+    var text: String
+    init(text: String) { self.text = text }
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
+        text = String(decoding: data, as: UTF8.self)
+    }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: Data(text.utf8))
     }
 }

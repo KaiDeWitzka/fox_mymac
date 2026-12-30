@@ -379,3 +379,9 @@
 "Übersicht" = "Overview";
 "ältestes Backup: %lld Tage" = "oldest backup: %lld days";
 "… und %lld weitere" = "… and %lld more";
+"Verdacht" = "Suspicion";
+"Verdachts-Check läuft …" = "Running suspicion check …";
+"Keine Auffälligkeiten gefunden." = "No suspicious entries found.";
+"%lld verdächtige Einträge – nur lesend, nichts wurde geändert." = "%lld suspicious entries – read-only, nothing was changed.";
+"Bericht exportieren" = "Export report";
+"Seriennummer weglassen" = "Omit serial number";

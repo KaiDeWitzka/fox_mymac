@@ -379,3 +379,9 @@
 "Übersicht" = "Übersicht";
 "ältestes Backup: %lld Tage" = "ältestes Backup: %lld Tage";
 "… und %lld weitere" = "… und %lld weitere";
+"Verdacht" = "Verdacht";
+"Verdachts-Check läuft …" = "Verdachts-Check läuft …";
+"Keine Auffälligkeiten gefunden." = "Keine Auffälligkeiten gefunden.";
+"%lld verdächtige Einträge – nur lesend, nichts wurde geändert." = "%lld verdächtige Einträge – nur lesend, nichts wurde geändert.";
+"Bericht exportieren" = "Bericht exportieren";
+"Seriennummer weglassen" = "Seriennummer weglassen";
