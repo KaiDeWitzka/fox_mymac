@@ -64,7 +64,7 @@
         },
         {
           "term": "Ziel in GB",
-          "meaning": "Gibst du ein Ziel ein, zeigt die Liste nur die größten Schritte, mit denen du es erreichst."
+          "meaning": "Gibst du ein Ziel ein, zeigt die Liste nur so viele Schritte, wie du dafür brauchst. Unbedenkliches kommt zuerst, dann das, was du vorher ansehen solltest."
         },
         {
           "term": "Lokale Time-Machine-Schnappschüsse",

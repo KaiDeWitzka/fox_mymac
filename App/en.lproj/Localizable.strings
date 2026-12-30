@@ -93,6 +93,7 @@
 "DNS-Cache leeren" = "Flush DNS cache";
 "Das Passwort wird nach %@ verlangt." = "The password is required after %@.";
 "Das Passwort wird sofort verlangt." = "The password is required immediately.";
+"Das reicht nicht für dein Ziel, es fehlen etwa %@." = "That is not enough for your target; about %@ is missing.";
 "Datenschutz & Sicherheit öffnen" = "Open Privacy & Security";
 "Datenschutz-Berechtigungen" = "Privacy permissions";
 "Datum unbekannt" = "date unknown";
@@ -289,6 +290,7 @@
 "Time Machine (dieser Mac)" = "Time Machine (this Mac)";
 "Time Machine ist nicht eingerichtet" = "Time Machine is not set up";
 "Typ" = "Type";
+"Unbedenklich" = "Safe to remove";
 "Unbekannt" = "Unknown";
 "Update-Prüfung fehlgeschlagen." = "Update check failed.";
 "Verfügbare Updates:" = "Available updates:";
@@ -298,6 +300,7 @@
 "Vollzugriff Festplatte" = "Full Disk Access";
 "Volume" = "Volume";
 "Von macOS nachgeladene Bestandteile" = "Components downloaded by macOS";
+"Vorher ansehen" = "Check first";
 "Vorschläge zum Aufräumen" = "Cleanup suggestions";
 "Vorschläge zusammenfassen (lokale KI)" = "Summarize suggestions (local AI)";
 "Wartet auf Freigabe" = "Waiting for approval";

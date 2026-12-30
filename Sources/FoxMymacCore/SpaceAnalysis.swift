@@ -26,10 +26,12 @@ public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
     public let actionTitle: String
     /// Pfad für „Im Finder zeigen“.
     public let finderPath: String?
+    /// `true`: Darunter kann Wichtiges sein, vor dem Löschen ansehen. `false`: entbehrlich oder schon gelöscht.
+    public let needsReview: Bool
     /// Woraus sich die Ersparnis zusammensetzt, größte zuerst.
     public var items: [SpaceItem] = []
 
-    public init(id: String, title: String, reason: String, estimatedBytes: Int64, targetSection: String?, actionTitle: String, finderPath: String? = nil) {
+    public init(id: String, title: String, reason: String, estimatedBytes: Int64, targetSection: String?, actionTitle: String, finderPath: String? = nil, needsReview: Bool = false) {
         self.id = id
         self.title = title
         self.reason = reason
@@ -37,6 +39,7 @@ public struct SpaceSuggestion: Identifiable, Equatable, Sendable {
         self.targetSection = targetSection
         self.actionTitle = actionTitle
         self.finderPath = finderPath
+        self.needsReview = needsReview
     }
 }
 
@@ -73,6 +76,7 @@ public struct SpaceAnalysisInput: Equatable, Sendable {
 public enum SpaceAnalysis {
     public static let gb: Int64 = 1_000_000_000
     public static let mb: Int64 = 1_000_000
+    public static let oldBackupDays = 180
 
     /// Fest geregelte Ausschlüsse für „große, lange nicht geöffnete Dateien“.
     /// Diese Liste entscheidet in FoxMymacCore, nie die KI oder die UI.
@@ -105,22 +109,22 @@ public enum SpaceAnalysis {
         if input.archiveBytes > gb {
             result.append(SpaceSuggestion(id: "a36-archives", title: String(localized: "Xcode-Archives"),
                 reason: String(localized: "können Release-Builds enthalten – einzeln prüfen"), estimatedBytes: input.archiveBytes,
-                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen (mit Warnung)")))
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen (mit Warnung)"), needsReview: true))
         }
         if input.cacheBytes > 500 * mb {
             result.append(SpaceSuggestion(id: "a36-caches", title: String(localized: "Paketmanager- und Programm-Caches"),
                 reason: String(localized: "werden bei Bedarf neu aufgebaut"), estimatedBytes: input.cacheBytes,
                 targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen")))
         }
-        if input.oldestBackupAgeDays > 180 {
+        if input.oldestBackupAgeDays > oldBackupDays {
             result.append(SpaceSuggestion(id: "a36-backups", title: String(localized: "iPhone-/iPad-Backups (älter als 180 Tage)"),
                 reason: String(localized: "ältestes Backup: \(input.oldestBackupAgeDays) Tage"), estimatedBytes: input.backupBytes,
-                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen")))
+                targetSection: "cleanup", actionTitle: String(localized: "Aufräumen öffnen"), needsReview: true))
         }
         if input.oldDownloadsBytes > 500 * mb {
             result.append(SpaceSuggestion(id: "a36-downloads", title: String(localized: "Alte Downloads (älter als 90 Tage)"),
                 reason: String(localized: "Downloads-Ordner entrümpeln"), estimatedBytes: input.oldDownloadsBytes,
-                targetSection: "downloads", actionTitle: String(localized: "Downloads öffnen")))
+                targetSection: "downloads", actionTitle: String(localized: "Downloads öffnen"), needsReview: true))
         }
         if input.installerBytes > 0 {
             result.append(SpaceSuggestion(id: "a36-installer", title: String(localized: "Installer bereits installierter Apps"),
@@ -130,7 +134,7 @@ public enum SpaceAnalysis {
         if input.bigOldFilesBytes > gb {
             result.append(SpaceSuggestion(id: "a36-bigold", title: String(localized: "Große, lange nicht geöffnete Dateien"),
                 reason: String(localized: "> 1 GB und letzter Zugriff vor über 365 Tagen"), estimatedBytes: input.bigOldFilesBytes,
-                targetSection: nil, actionTitle: String(localized: "Im Finder zeigen"), finderPath: NSHomeDirectory()))
+                targetSection: nil, actionTitle: String(localized: "Im Finder zeigen"), finderPath: NSHomeDirectory(), needsReview: true))
         }
         if input.trashBytes > gb {
             result.append(SpaceSuggestion(id: "a36-trash", title: String(localized: "Papierkorb"),
@@ -150,7 +154,30 @@ public enum SpaceAnalysis {
         for index in result.indices {
             result[index].items = (input.items[result[index].id] ?? []).sorted { $0.bytes > $1.bytes }
         }
-        return result.sorted { $0.estimatedBytes > $1.estimatedBytes }
+        return byRisk(result)
+    }
+
+    /// Erst Unbedenkliches, dann was man prüfen muss; innerhalb davon das Größte zuerst.
+    static func byRisk(_ suggestions: [SpaceSuggestion]) -> [SpaceSuggestion] {
+        suggestions.sorted {
+            $0.needsReview == $1.needsReview ? $0.estimatedBytes > $1.estimatedBytes : $1.needsReview
+        }
+    }
+
+    /// Eine Datei zählt nur im ersten passenden Vorschlag: Ein alter Installer in „Downloads“ stand sonst
+    /// in zwei oder drei Listen, und der Plan versprach mehr, als frei wird.
+    public static func withoutDuplicates(_ input: SpaceAnalysisInput) -> SpaceAnalysisInput {
+        var result = input
+        var seen = Set<String>()
+        func claim(_ id: String) -> Int64 {
+            let kept = (input.items[id] ?? []).filter { seen.insert($0.path).inserted }
+            result.items[id] = kept
+            return kept.reduce(0) { $0 + $1.bytes }
+        }
+        result.installerBytes = claim("a36-installer")
+        result.oldDownloadsBytes = claim("a36-downloads")
+        result.bigOldFilesBytes = claim("a36-bigold")
+        return result
     }
 
     /// Zählt Schnappschüsse in der Ausgabe von `tmutil listlocalsnapshots /`; die Kopfzeile
@@ -161,14 +188,13 @@ public enum SpaceAnalysis {
             .count
     }
 
-    /// Mit Ziel: kleinste Anzahl Schritte (größte Ersparnis zuerst), die das Ziel erreicht.
-    /// Ohne Ziel: alle, nach Ersparnis sortiert.
+    /// Mit Ziel: so viele Schritte, bis es erreicht ist, Unbedenkliches zuerst. Ohne Ziel: alle.
     public static func plan(_ suggestions: [SpaceSuggestion], targetBytes: Int64?) -> (selected: [SpaceSuggestion], rest: [SpaceSuggestion]) {
-        let sorted = suggestions.sorted { $0.estimatedBytes > $1.estimatedBytes }
+        let sorted = byRisk(suggestions)
         guard let target = targetBytes, target > 0 else { return (sorted, []) }
         var selected: [SpaceSuggestion] = []
         var sum: Int64 = 0
-        for s in sorted {
+        for s in sorted where s.estimatedBytes > 0 {
             guard sum < target else { break }
             selected.append(s)
             sum += s.estimatedBytes

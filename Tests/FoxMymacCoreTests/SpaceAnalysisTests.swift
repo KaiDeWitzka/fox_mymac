@@ -89,6 +89,34 @@ final class SpaceAnalysisTests: XCTestCase {
         XCTAssertEqual(p.rest.map(\.id), ["c"])
     }
 
+    /// Regression: Der Plan nahm immer das Größte zuerst, auch wenn darunter Wichtiges sein kann.
+    func testPlanNimmtUnbedenklichesZuerst() {
+        let s = SpaceAnalysis.suggestions(from: input {
+            $0.archiveBytes = 30 * SpaceAnalysis.gb
+            $0.cacheBytes = 4 * SpaceAnalysis.gb
+            $0.xcodeBytes = 6 * SpaceAnalysis.gb
+            $0.localSnapshotsCount = 1
+        })
+        XCTAssertEqual(SpaceAnalysis.plan(s, targetBytes: 9 * SpaceAnalysis.gb).selected.map(\.id), ["a36-xcode", "a36-caches"])
+        XCTAssertEqual(SpaceAnalysis.plan(s, targetBytes: 11 * SpaceAnalysis.gb).selected.map(\.id), ["a36-xcode", "a36-caches", "a36-archives"])
+    }
+
+    /// Regression: Ein alter, großer Installer zählte dreimal.
+    func testJedeDateiZaehltNurEinmal() {
+        let dmg = SpaceItem(path: "/Users/x/Downloads/App.dmg", bytes: 2 * SpaceAnalysis.gb)
+        let zip = SpaceItem(path: "/Users/x/Downloads/alt.zip", bytes: 3 * SpaceAnalysis.gb)
+        let movie = SpaceItem(path: "/Users/x/Movies/a.mov", bytes: 4 * SpaceAnalysis.gb)
+        let result = SpaceAnalysis.withoutDuplicates(input {
+            $0.xcodeBytes = 7
+            $0.items = ["a36-installer": [dmg], "a36-downloads": [dmg, zip], "a36-bigold": [dmg, zip, movie]]
+        })
+        XCTAssertEqual(result.installerBytes, dmg.bytes)
+        XCTAssertEqual(result.oldDownloadsBytes, zip.bytes)
+        XCTAssertEqual(result.bigOldFilesBytes, movie.bytes)
+        XCTAssertEqual(result.items["a36-bigold"], [movie])
+        XCTAssertEqual(result.xcodeBytes, 7)
+    }
+
     func testPlanTargetUnreachableKeepsAll() {
         let s = [SpaceSuggestion(id: "a", title: "", reason: "", estimatedBytes: 1 * SpaceAnalysis.gb, targetSection: nil, actionTitle: "")]
         let p = SpaceAnalysis.plan(s, targetBytes: 100 * SpaceAnalysis.gb)

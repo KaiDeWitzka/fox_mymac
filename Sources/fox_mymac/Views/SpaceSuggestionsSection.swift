@@ -31,19 +31,32 @@ struct SpaceSuggestionsSection: View {
                 let list = analysis.targetBytes != nil ? analysis.planned : analysis.suggestions
                 if analysis.targetBytes != nil {
                     let sum = list.reduce(0) { $0 + $1.estimatedBytes }
-                    Text("Mit diesen \(list.count) Schritten etwa \(ByteCountFormatter.string(fromByteCount: sum, countStyle: .file)) frei.")
+                    Text("Mit diesen \(list.count) Schritten etwa \(size(sum)) frei.")
                         .foregroundStyle(.secondary)
-                }
-                ForEach(list) { s in
-                    VStack(alignment: .leading, spacing: 4) {
-                        row(s)
-                        if !s.items.isEmpty { details(s) }
+                    if let target = analysis.targetBytes, sum < target {
+                        Text("Das reicht nicht für dein Ziel, es fehlen etwa \(size(target - sum)).")
+                            .foregroundStyle(.secondary)
                     }
-                    .padding(.vertical, 3)
                 }
+                group("Unbedenklich", list.filter { !$0.needsReview })
+                group("Vorher ansehen", list.filter(\.needsReview))
             }
             if !analysis.statusMessage.isEmpty {
                 Text(analysis.statusMessage).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func group(_ title: LocalizedStringKey, _ list: [SpaceSuggestion]) -> some View {
+        if !list.isEmpty {
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            ForEach(list) { s in
+                VStack(alignment: .leading, spacing: 4) {
+                    row(s)
+                    if !s.items.isEmpty { details(s) }
+                }
+                .padding(.vertical, 3)
             }
         }
     }

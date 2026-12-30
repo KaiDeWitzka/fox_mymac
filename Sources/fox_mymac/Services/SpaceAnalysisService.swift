@@ -87,10 +87,12 @@ final class SpaceAnalysisService {
         let backupDir = home + "/Library/Application Support/MobileSync/Backup"
         if let items = try? fm.contentsOfDirectory(atPath: backupDir) {
             for item in items {
+                guard let date = (try? fm.attributesOfItem(atPath: backupDir + "/" + item)[.modificationDate]) as? Date,
+                      let age = Calendar.current.dateComponents([.day], from: date, to: Date()).day,
+                      age > SpaceAnalysis.oldBackupDays else { continue }
+                // Neuere Backups zählen nicht zur Ersparnis.
                 backupBytes += measureRoots("a36-backups", [backupDir + "/" + item])
-                if let date = (try? fm.attributesOfItem(atPath: backupDir + "/" + item)[.modificationDate]) as? Date {
-                    oldestBackupAgeDays = max(oldestBackupAgeDays, Calendar.current.dateComponents([.day], from: date, to: Date()).day ?? 0)
-                }
+                oldestBackupAgeDays = max(oldestBackupAgeDays, age)
             }
         }
 
@@ -150,6 +152,6 @@ final class SpaceAnalysisService {
             localSnapshotsCount: snapshots
         )
         input.items = hits
-        return input
+        return SpaceAnalysis.withoutDuplicates(input)
     }
 }
