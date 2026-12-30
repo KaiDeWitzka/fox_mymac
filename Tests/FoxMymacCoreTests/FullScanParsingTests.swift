@@ -132,6 +132,17 @@ final class FullScanParsingTests: XCTestCase {
         XCTAssertFalse(AdminCommands.fullScanDataVolume.contains("/Volumes/USB"))
     }
 
+    /// Admin-Retry für externe Laufwerke: Pfad nur als argv, nie im Skripttext.
+    func testExternesLaufwerkAdminRetryNurPerArgv() {
+        let call = AdminCommands.duExternalAdmin(volume: "/Volumes/USB Disk")
+        XCTAssertEqual(call.path, "/usr/bin/osascript")
+        XCTAssertEqual(call.arguments.last, "/Volumes/USB Disk")
+        XCTAssertFalse(call.arguments[1].contains("/Volumes/USB Disk"))
+        XCTAssertTrue(call.arguments[1].contains("quoted form of (item 1 of argv)"))
+        XCTAssertTrue(call.arguments[1].contains("with administrator privileges"))
+        XCTAssertTrue(call.arguments[1].contains("; true")) // du-Exit 1 bei unlesbaren Ordnern nicht fatal
+    }
+
     func testGrundOhnePfad() {
         XCTAssertEqual(FullScanParsing.failureReason(fromDuErrors: "du: /Volumes/A: B/x: Operation not permitted\ndu: y: Permission denied\n"), "Operation not permitted")
         XCTAssertNil(FullScanParsing.failureReason(fromDuErrors: ""))

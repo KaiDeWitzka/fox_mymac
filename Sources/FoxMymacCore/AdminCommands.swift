@@ -13,10 +13,24 @@ public enum AdminCommands {
     /// der Fall). `do shell script` verwirft dann das ganze Ergebnis.
     public static let fullScanDataVolume = "du -x -k -d 3 /System/Volumes/Data 2>/dev/null; true"
 
-    /// Externe Laufwerke misst die App selbst, ohne Admin: Befehle über osascript mit Admin-Rechten
-    /// erben den Festplattenvollzugriff der App nicht, macOS verweigert ihnen externe Laufwerke.
+    /// Externe Laufwerke misst die App zuerst selbst, ohne Admin. Schlägt das fehl (leere Ausgabe,
+    /// z. B. wenn macOS den Plattenzugriff verweigert), versucht sie es einmal mit Admin-Rechten.
     public static func duExternal(volume: String) -> (path: String, arguments: [String]) {
         ("/usr/bin/du", ["-x", "-k", "-d", "3", volume])
+    }
+
+    /// Admin-Retry für externe Laufwerke: Der Pfad kommt nur als argv an den osascript-Lauf und wird
+    /// im Skript nur über `quoted form of` verwendet – nie in den Skripttext eingesetzt.
+    /// `; true`: `du` meldet Exit-Code 1, sobald ein Ordner nicht lesbar ist; `do shell script` verwirft
+    /// dann sonst das ganze Ergebnis.
+    public static let duExternalScript = """
+    on run argv
+        do shell script "du -x -k -d 3 " & quoted form of (item 1 of argv) & " 2>/dev/null; true" with administrator privileges without altering line endings
+    end run
+    """
+
+    public static func duExternalAdmin(volume: String) -> (path: String, arguments: [String]) {
+        ("/usr/bin/osascript", ["-e", duExternalScript, volume])
     }
 
     /// osascript-Aufruf mit Admin-Abfrage. Der Befehl ist eine Konstante aus diesem Enum.

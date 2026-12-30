@@ -121,20 +121,32 @@ final class FullScanService {
             : String(localized: "Scan fertig, aber nicht lesbar: \(unread.joined(separator: ", "))")
     }
 
-    /// Misst ein externes Laufwerk als normaler Benutzer. `du` meldet schon bei einem gesperrten Ordner
-    /// Exit-Code 1; gescheitert ist der Scan nur ohne Messwerte.
+    /// Misst ein externes Laufwerk zuerst als normaler Benutzer. Kommen dabei keine Messwerte zurück
+    /// (z. B. verweigert macOS den Plattenzugriff), gibt es genau einen Retry mit Admin-Rechten
+    /// (osascript, Pfad nur als argv). `du` meldet schon bei einem gesperrten Ordner Exit-Code 1;
+    /// gescheitert ist der Scan nur ohne Messwerte.
     nonisolated private static func scanExternal(_ volume: String, handle: ScanProcessHandle) -> (tree: DuTreeNode?, reason: String?) {
-        let command = AdminCommands.duExternal(volume: volume)
-        let result = ShellRunner.execute(command.path, command.arguments, onStart: { handle.set($0) })
+        let user = AdminCommands.duExternal(volume: volume)
+        let first = ShellRunner.execute(user.path, user.arguments, onStart: { handle.set($0) })
         handle.set(nil)
+        if !FullScanParsing.parseDu(first.output).isEmpty {
+            return finishExternal(volume, result: first, viaAdmin: false)
+        }
+        let admin = AdminCommands.duExternalAdmin(volume: volume)
+        let second = ShellRunner.execute(admin.path, admin.arguments, onStart: { handle.set($0) })
+        handle.set(nil)
+        return finishExternal(volume, result: second, viaAdmin: true, fallbackReason: FullScanParsing.failureReason(fromDuErrors: first.errorOutput))
+    }
+
+    nonisolated private static func finishExternal(_ volume: String, result: CommandResult, viaAdmin: Bool, fallbackReason: String? = nil) -> (tree: DuTreeNode?, reason: String?) {
         let tree = FullScanParsing.tree(from: FullScanParsing.parseDu(result.output), root: volume)
-        let reason = FullScanParsing.failureReason(fromDuErrors: result.errorOutput)
+        let reason = FullScanParsing.failureReason(fromDuErrors: result.errorOutput) ?? (tree == nil ? fallbackReason : nil)
         let unreadable = result.errorOutput.split(separator: "\n").count
         let seconds = String(format: "%.0f", result.seconds)
         if tree == nil {
-            AppLog.shared.command("external volume scan", exitStatus: result.exitStatus, seconds: result.seconds, error: reason ?? "no output")
+            AppLog.shared.command("external volume scan\(viaAdmin ? " (admin)" : "")", exitStatus: result.exitStatus, seconds: result.seconds, error: reason ?? "no output")
         } else {
-            AppLog.shared.summary("external volume scan: \(seconds) s, \(unreadable) folders not readable\(reason.map { " (\($0))" } ?? "")")
+            AppLog.shared.summary("external volume scan\(viaAdmin ? " (admin)" : ""): \(seconds) s, \(unreadable) folders not readable\(reason.map { " (\($0))" } ?? "")")
         }
         return (tree, reason)
     }
