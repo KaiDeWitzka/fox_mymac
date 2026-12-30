@@ -3,6 +3,7 @@ import FoxMymacCore
 
 struct DiagnosticsView: View {
     @Bindable var service: DiagnosticsService
+    @Bindable var resources: ResourceService
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -13,10 +14,36 @@ struct DiagnosticsView: View {
                         .font(.largeTitle.bold())
                     Spacer()
                     Button("Aktualisieren") {
-                        Task { await service.start() }
+                        Task {
+                            await service.start()
+                            await resources.load()
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(service.isLoading)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text("Ressourcenfresser (nur lesend)").font(.headline)
+                        Spacer()
+                        Button("Prozesse aktualisieren") { Task { await resources.load() } }
+                            .buttonStyle(.bordered)
+                            .disabled(resources.isLoading)
+                    }
+                    if resources.topCPU.isEmpty {
+                        Text(resources.isLoading ? "…" : "Noch nicht gemessen – „Prozesse aktualisieren“ klicken.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Table(resources.topCPU) {
+                            TableColumn("PID") { Text(String($0.pid)).monospacedDigit() }
+                            TableColumn("% CPU") { Text(String(format: "%.1f", $0.cpuPercent)).monospacedDigit() }
+                            TableColumn("RAM") { Text(ByteCountFormatter.string(fromByteCount: $0.memBytes, countStyle: .memory)).monospacedDigit() }
+                            TableColumn("Prozess") { Text($0.command).lineLimit(1) }
+                        }
+                        .frame(maxHeight: 260)
+                    }
+                    Text(resources.statusMessage).font(.caption).foregroundStyle(.secondary)
                 }
 
                 if service.waitsForDrive, case .notConnected(let drive, _) = service.backup {

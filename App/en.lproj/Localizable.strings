@@ -385,3 +385,12 @@
 "%lld verdächtige Einträge – nur lesend, nichts wurde geändert." = "%lld suspicious entries – read-only, nothing was changed.";
 "Bericht exportieren" = "Export report";
 "Seriennummer weglassen" = "Omit serial number";
+"Ressourcenfresser (nur lesend)" = "Resource hogs (read-only)";
+"Prozesse aktualisieren" = "Refresh processes";
+"Noch nicht gemessen – „Prozesse aktualisieren“ klicken." = "Not measured yet – click “Refresh processes”.";
+"Top 10 nach CPU." = "Top 10 by CPU.";
+"Prozesse werden gemessen …" = "Measuring processes …";
+"PID" = "PID";
+"% CPU" = "% CPU";
+"RAM" = "RAM";
+"Prozess" = "Process";
