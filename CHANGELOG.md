@@ -26,6 +26,8 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 - Komplett-Scan: Externe Laufwerke blieben „nicht lesbar“, weil Admin-Befehle den Festplattenvollzugriff der
   App nicht erben. Die App misst sie jetzt selbst und nennt sonst den Grund.
 - Eine Firewall, die alle eingehenden Verbindungen blockiert, gilt als eingeschaltet.
+- Vorschläge zum Aufräumen: Unbedenkliches steht vor dem, was du vorher ansehen solltest. Dateien zählen nur
+  noch einmal, neuere iPhone-Backups gar nicht mehr. Reicht es nicht für das Ziel, steht da, wie viel fehlt.
 
 ### Hinzugefügt
 

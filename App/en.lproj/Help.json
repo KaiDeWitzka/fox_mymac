@@ -64,7 +64,7 @@
         },
         {
           "term": "Target in GB",
-          "meaning": "If you enter a target, the list shows only the largest steps that reach it."
+          "meaning": "If you enter a target, the list shows only as many steps as you need. Safe items come first, then those you should check."
         },
         {
           "term": "Local Time Machine snapshots",
