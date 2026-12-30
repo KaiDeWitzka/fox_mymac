@@ -33,9 +33,13 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+
+            LabeledContent("Version") {
+                Text(verbatim: AppVersion.current).textSelection(.enabled)
+            }
         }
         .formStyle(.grouped)
-        .frame(width: 460, height: 190)
+        .frame(width: 460, height: 230)
     }
 
     private func restart() {

@@ -31,6 +31,7 @@ Alle nennenswerten Änderungen an fox_mymac. Format nach
 
 - Backups: Diagnose und Übersicht zeigen Time Machine und die Finder-Backups von iPhone und iPad getrennt,
   je Gerät mit Datum. Unter „Abfälle“ stehen Gerätename und Datum statt der Kennung.
+- Einstellungen und Protokoll nennen neben der Version den Commit, aus dem die App gebaut wurde.
 - Das Protokoll hat einen eigenen Eintrag in der Seitenleiste und ein Hilfethema.
 
 ### Geändert

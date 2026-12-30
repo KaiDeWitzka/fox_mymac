@@ -49,7 +49,11 @@ jobs:
           swift build --scratch-path .build/strings -Xswiftc -emit-localized-strings -Xswiftc -emit-localized-strings-path -Xswiftc "$PWD/build/strings"
           python3 scripts/check-localization.py build/strings
       - name: App-Paket assemblieren
-        run: bash scripts/build-app.sh
+        run: |
+          bash scripts/build-app.sh
+          commit="$(plutil -extract FoxCommit raw build/fox_mymac.app/Contents/Info.plist)"
+          echo "Commit im App-Paket: $commit"
+          if [ "${commit%+}" != "$(git rev-parse --short=7 HEAD)" ]; then echo "Commit fehlt im App-Paket"; exit 1; fi
       # ZIP zum Ausprobieren: ditto behaelt Signatur und Bundle-Struktur bei.
       - name: App-Paket packen
         run: ditto -c -k --keepParent build/fox_mymac.app build/fox_mymac.zip

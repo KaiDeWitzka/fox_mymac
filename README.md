@@ -54,6 +54,9 @@ Das App-Paket hat eine eigene Bundle-ID (`dev.fox.foxmymac`) und `Info.plist` �
 darüber vergibt macOS die Automation-Berechtigung pro App (Login-Items):
 Datenschutz & Sicherheit → Automation → fox_mymac → System Events.
 
+Welcher Stand läuft, steht unter fox_mymac → Einstellungen, z. B. `1.1.0 (5bac466)`: Version und Commit.
+Ein `+` dahinter heißt, dass beim Bau noch nicht committete Änderungen dabei waren.
+
 **Immer das App-Paket starten** (`open build/fox_mymac.app`), nicht `swift run`:
 Ohne Bundle-ID meldet macOS im Konsolen-Log NSCocoaErrorDomain Code=4097
 (linkd/AppIntents) und „missing main bundle identifier“.
