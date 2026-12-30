@@ -394,3 +394,5 @@
 "% CPU" = "% CPU";
 "RAM" = "RAM";
 "Prozess" = "Process";
+"KI-Modelldateien" = "AI model files";
+"Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst." = "Large language models quickly take up several GB. Move only what you no longer need to the Trash.";

@@ -67,7 +67,17 @@ public enum CleanupCatalog {
             ]),
             CleanupCategory(id: "a16-backups", title: String(localized: "iPhone-/iPad-Backups"), roots: [
                 home + "/Library/Application Support/MobileSync/Backup"
-            ])
+            ]),
+            CleanupCategory(
+                id: "a18-models",
+                title: String(localized: "KI-Modelldateien"),
+                roots: [
+                    home + "/.lmstudio/models",
+                    home + "/.cache/huggingface/hub"
+                ],
+                note: String(localized: "Große Sprachmodelle belegen schnell mehrere GB. Nur einzeln in den Papierkorb legen, was du sicher nicht mehr brauchst."),
+                singleSelection: true
+            )
         ]
     }
 
