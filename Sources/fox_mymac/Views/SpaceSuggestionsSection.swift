@@ -8,7 +8,26 @@ struct SpaceSuggestionsSection: View {
     @Binding var selection: SidebarItem
 
     var body: some View {
-        StorageCard(title: "Vorschläge zum Aufräumen", text: "Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts.") {
+        StorageCard(title: "Vorschläge zum Aufräumen", text: "Sucht im Benutzerordner oder auf einem externen Laufwerk nach Dateien, die oft entbehrlich sind. Gelöscht wird hier nichts.") {
+            Picker("Laufwerk", selection: $analysis.selectedDrive) {
+                Text("Dein Benutzerordner").tag(String?.none)
+                ForEach(analysis.drives) { drive in
+                    Text("\(drive.name), \(size(drive.freeBytes)) frei").tag(String?.some(drive.path))
+                }
+            }
+            .fixedSize()
+            .disabled(analysis.isAnalyzing)
+            .task { await analysis.loadDrives() }
+            .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didMountNotification)) { _ in
+                Task { await analysis.loadDrives() }
+            }
+            .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)) { _ in
+                Task { await analysis.loadDrives() }
+            }
+            if !analysis.backupDrives.isEmpty {
+                Text("Nicht zur Auswahl: \(analysis.backupDrives.joined(separator: ", ")). Auf Time-Machine-Laufwerken kann Löschen von Hand die Backups beschädigen.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
             HStack(spacing: 12) {
                 TextField("Ziel in GB (optional)", text: $analysis.targetGB)
                     .frame(width: 140)
@@ -19,6 +38,9 @@ struct SpaceSuggestionsSection: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(analysis.isAnalyzing)
+                if analysis.isAnalyzing && analysis.selectedDrive != nil {
+                    Button("Abbrechen") { analysis.cancel() }.buttonStyle(.bordered)
+                }
             }
             if analysis.isAnalyzing && analysis.suggestions.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {

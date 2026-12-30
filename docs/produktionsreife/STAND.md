@@ -20,6 +20,7 @@
 - **Fortsetzungsschritte:** W10-PR mergen, CI watch; lokaler Nachtest je Welle durch Kai; danach Diagnose (D25–D29), dann Admin & C9.
 - **Protokoll (2026-12-28):** zusätzlich als eigener Eintrag in der Seitenleiste, mit Hilfethema.
 - **Backup (2026-12-28):** Diagnose prüft zuerst, ob das Time-Machine-Laufwerk verbunden ist, und fragt sonst nach; Übersicht zeigt den Backup-Stand. iPhone-/iPad-Backups aus dem Finder stehen getrennt daneben, je Gerät mit Datum.
+- **Sparziel je Laufwerk (Go von Kai, 2026-12-30):** Vorschläge nach Risiko geordnet und ohne Doppelzählung; danach Auswahl externer Laufwerke (`ExternalDrives`), ohne Time-Machine- und Netzlaufwerke, nur lesend.
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
 (siehe UEBERGABE 9.8).

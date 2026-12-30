@@ -67,6 +67,10 @@
           "meaning": "Gibst du ein Ziel ein, zeigt die Liste nur so viele Schritte, wie du dafür brauchst. Unbedenkliches kommt zuerst, dann das, was du vorher ansehen solltest."
         },
         {
+          "term": "Laufwerk",
+          "meaning": "Das Ziel gilt für das gewählte Laufwerk. Auf externen sucht fox_mymac nach deren Papierkorb, Installern und Abbildern sowie großen Dateien, die seit einem Jahr unverändert sind. Time-Machine- und Netzlaufwerke stehen nicht zur Auswahl. Frei wird der Platz erst, wenn du den Papierkorb leerst."
+        },
+        {
           "term": "Lokale Time-Machine-Schnappschüsse",
           "meaning": "Sicherungen auf dem eigenen Laufwerk. macOS löscht sie selbst, wenn Platz gebraucht wird."
         },

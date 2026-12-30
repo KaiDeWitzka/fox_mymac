@@ -25,7 +25,8 @@ struct DashboardView: View {
             downloadsBytes: downloads.entries.reduce(0) { $0 + $1.sizeBytes },
             logsBytes: logs.entries.reduce(0) { $0 + $1.sizeBytes }
         )
-        built += spaceAnalysis.suggestions.map {
+        // Befunde betreffen diesen Mac, nicht ein externes Laufwerk.
+        built += (spaceAnalysis.selectedDrive == nil ? spaceAnalysis.suggestions : []).map {
             Finding(id: "a36-\($0.id)", severity: .canGo, title: $0.title,
                     detail: "\(ByteCountFormatter.string(fromByteCount: $0.estimatedBytes, countStyle: .file)) – \($0.reason)",
                     targetSection: $0.targetSection, actionTitle: $0.actionTitle, source: String(localized: "Speicher-Analyse"))

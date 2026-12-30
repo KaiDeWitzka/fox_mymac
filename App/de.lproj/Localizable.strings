@@ -14,6 +14,7 @@
 "%@ von %@ verfügbar" = "%@ von %@ verfügbar";
 "%@ – Befehl fehlgeschlagen." = "%@ – Befehl fehlgeschlagen.";
 "%@ – abgebrochen oder fehlgeschlagen." = "%@ – abgebrochen oder fehlgeschlagen.";
+"%@, %@ frei" = "%@, %@ frei";
 "%lld Blocker" = "%lld Blocker";
 "%lld Dateien älter als %lld Tage gefunden." = "%lld Dateien älter als %lld Tage gefunden.";
 "%lld Dateien älter als %lld Tage im Downloads-Ordner." = "%lld Dateien älter als %lld Tage im Downloads-Ordner.";
@@ -32,10 +33,12 @@
 "%lld lokale Snapshots – nur ein Hinweis, macOS räumt sie selbst auf" = "%lld lokale Snapshots – nur ein Hinweis, macOS räumt sie selbst auf";
 "%lld wiederhergestellt, %lld nicht: %@" = "%lld wiederhergestellt, %lld nicht: %@";
 "%lld×, zuletzt %@" = "%lld×, zuletzt %@";
+".dmg, .pkg, .iso und .xip, meist erneut ladbar" = ".dmg, .pkg, .iso und .xip, meist erneut ladbar";
 ".dmg/.pkg in Downloads, App liegt in /Applications" = ".dmg/.pkg in Downloads, App liegt in /Applications";
 "1 Objekt in den Papierkorb gelegt." = "1 Objekt in den Papierkorb gelegt.";
 "1 Objekt wiederhergestellt." = "1 Objekt wiederhergestellt.";
 "> 1 GB und letzter Zugriff vor über 365 Tagen" = "> 1 GB und letzter Zugriff vor über 365 Tagen";
+"> 1 GB und seit über 365 Tagen unverändert" = "> 1 GB und seit über 365 Tagen unverändert";
 "> 200 MB alte Logs" = "> 200 MB alte Logs";
 "Abbrechen" = "Abbrechen";
 "Abfälle" = "Abfälle";
@@ -52,6 +55,7 @@
 "Alte Build-Daten, gefahrlos weg" = "Alte Build-Daten, gefahrlos weg";
 "Alte Downloads (älter als 90 Tage)" = "Alte Downloads (älter als 90 Tage)";
 "Alte Log-Dateien" = "Alte Log-Dateien";
+"Analyse abgebrochen." = "Analyse abgebrochen.";
 "Analysiere …" = "Analysiere …";
 "Analysieren" = "Analysieren";
 "Ansicht" = "Ansicht";
@@ -145,6 +149,7 @@
 "Gerät" = "Gerät";
 "Gilt nach einem Neustart der App." = "Gilt nach einem Neustart der App.";
 "Grafik" = "Grafik";
+"Große, lange nicht geänderte Dateien" = "Große, lange nicht geänderte Dateien";
 "Große, lange nicht geöffnete Dateien" = "Große, lange nicht geöffnete Dateien";
 "Größe: %@" = "Größe: %@";
 "Gut zu wissen" = "Gut zu wissen";
@@ -164,6 +169,7 @@
 "In den Papierkorb" = "In den Papierkorb";
 "In den Papierkorb legen" = "In den Papierkorb legen";
 "Installer bereits installierter Apps" = "Installer bereits installierter Apps";
+"Installer und Abbilder" = "Installer und Abbilder";
 "Installierte Programme" = "Installierte Programme";
 "Jetzt neu starten" = "Jetzt neu starten";
 "Jetzt scannen (Admin-Passwort erforderlich)" = "Jetzt scannen (Admin-Passwort erforderlich)";
@@ -184,11 +190,14 @@
 "Kopieren" = "Kopieren";
 "Label: %@" = "Label: %@";
 "Ladezyklen" = "Ladezyklen";
+"Laufwerk" = "Laufwerk";
 "Laufwerk nicht verbunden" = "Laufwerk nicht verbunden";
 "Laufwerk nicht verbunden, letztes Backup: %@" = "Laufwerk nicht verbunden, letztes Backup: %@";
 "Letzte Backups" = "Letzte Backups";
 "Neustart fehlgeschlagen. Beende die App und öffne sie wieder." = "Neustart fehlgeschlagen. Beende die App und öffne sie wieder.";
+"Nicht zur Auswahl: %@. Auf Time-Machine-Laufwerken kann Löschen von Hand die Backups beschädigen." = "Nicht zur Auswahl: %@. Auf Time-Machine-Laufwerken kann Löschen von Hand die Backups beschädigen.";
 "Ohne Laufwerk prüfen" = "Ohne Laufwerk prüfen";
+"Papierkorb dieses Laufwerks" = "Papierkorb dieses Laufwerks";
 "Programme neu anmelden" = "Programme neu anmelden";
 "Programme neu angemeldet" = "Programme neu angemeldet";
 "Lese Ruhezustand …" = "Lese Ruhezustand …";
@@ -278,7 +287,7 @@
 "Suche alte Log-Dateien …" = "Suche alte Log-Dateien …";
 "Suche nach Updates …" = "Suche nach Updates …";
 "Suche …" = "Suche …";
-"Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts." = "Sucht in deinem Benutzerordner nach Dateien, die meist entbehrlich sind. Gelöscht wird hier nichts.";
+"Sucht im Benutzerordner oder auf einem externen Laufwerk nach Dateien, die oft entbehrlich sind. Gelöscht wird hier nichts." = "Sucht im Benutzerordner oder auf einem externen Laufwerk nach Dateien, die oft entbehrlich sind. Gelöscht wird hier nichts.";
 "System" = "System";
 "System-Daemon" = "System-Daemon";
 "Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren." = "Systemeinstellungen → Datenschutz & Sicherheit → Automation → dieses Tool erlauben und „System Events“ anhaken, dann aktualisieren.";
