@@ -47,7 +47,7 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
 | B6 | Launch Agents und Daemons | lesen (später: Agents deaktivieren) | nein | hoch | umgesetzt (W5, nur lesend) |
 | B19 | Ruhezustand-Blocker und Weckgründe | lesen | nein | hoch | umgesetzt (W6) |
-| B20 | Ressourcenfresser | lesen | nein | niedrig | neu |
+| B20 | Ressourcenfresser | lesen | nein | niedrig | umgesetzt (W19) |
 | C9 | Datenschutz-Berechtigungen | lesen | nein (aber voller Festplattenzugriff) | niedrig | umgesetzt (W12) |
 | C21 | Sicherheits-Check | lesen | nein | hoch | umgesetzt (W5) |
 | C22 | Konfigurationsprofile und MDM | lesen | nein | hoch | umgesetzt (W5) |

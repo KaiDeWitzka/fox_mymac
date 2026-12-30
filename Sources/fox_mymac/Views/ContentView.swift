@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var sleep = SleepService()
     @State private var maintenance = MaintenanceService()
     @State private var diagnostics = DiagnosticsService()
+    @State private var resources = ResourceService()
     @State private var spaceAnalysis = SpaceAnalysisService()
     @State private var fullScan = FullScanService()
     @State private var ai = AIService()
@@ -63,7 +64,7 @@ struct ContentView: View {
             case "maintenance":
                 MaintenanceView(sleep: sleep, maintenance: maintenance)
             case "diagnostics":
-                DiagnosticsView(service: diagnostics)
+                DiagnosticsView(service: diagnostics, resources: resources)
             case "log":
                 LogView(showsTitle: true)
             default:
