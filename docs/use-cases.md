@@ -40,10 +40,8 @@ Ein Use Case kommt erst nach Go von Kai in eine Welle. Die Reihenfolge am Ende i
 | A14 | Abfälle von Xcode und Simulatoren | lesen + Aufräumen | nein | hoch | umgesetzt (W7) |
 | A15 | Paketmanager- und Container-Caches | lesen + Aufräumen | nein | mittel | umgesetzt (W7) |
 | A16 | iPhone- und iPad-Backups | lesen + Papierkorb | nein | mittel | umgesetzt (W7) |
-| A17 | Lokale Time-Machine-Snapshots | lesen (löschen: Admin) | teils | niedrig | neu |
-| A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | umgesetzt (W21) |
 | A17 | Lokale Time-Machine-Snapshots | lesen (löschen: Admin) | teils | niedrig | umgesetzt (W20, nur lesend) |
-| A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | neu |
+| A18 | Große Modelldateien (LM Studio u. Ä.) | lesen + Papierkorb | nein | niedrig | umgesetzt (W21) |
 | A36 | Speicher-Analyse mit Vorschlägen | lesen | nein | hoch | umgesetzt (W13) |
 | A37 | Komplett-Scan des Macs (externe Laufwerke nur als Option) | lesen | ja | mittel | umgesetzt (W14) |
 | B5 | Login-Items | lesen + ändern | nein | – | umgesetzt |
