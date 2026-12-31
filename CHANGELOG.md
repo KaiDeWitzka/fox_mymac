@@ -3,7 +3,26 @@
 Alle nennenswerten Änderungen an fox_mymac. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unreleased]
+## [1.2.0]
+
+### Hinzugefuegt
+
+- Verdachts-Check (nur lesend, keine Netzanfragen): cron/periodic, Quarantaene-Attribute auf Downloads,
+  unsignierte Start-Agents; eigene Ansicht „Verdacht“ plus Befunde in der Uebersicht.
+- Systembericht exportieren: Markdown-Bericht (Systeminfo + Sicherheits-Check) als Text-Datei,
+  Seriennummer standardmaessig weggelassen.
+- Ressourcenfresser: Top 10 Prozesse nach CPU/RAM in der Diagnose (nur lesend).
+- Lokale Time-Machine-Snapshots: nur lesend auflisten mit Erklaerung, warum der Speicher voll wirken kann.
+- KI-Modelldateien (LM Studio, Hugging Face) als eigene Aufräum-Kategorie, einzeln in den Papierkorb.
+- Versteckte Einstellungen (Bildschirmfotos, Finder, Dock, .DS_Store auf Netzlaufwerken) mit gespeichertem
+  Ursprungswert und Zurücksetzen – einzeln oder alle.
+- Speicher: externes Laufwerk als Sparziel; Aufräumplan nach Risiko sortiert, ohne Doppelzaehlung;
+  externe Laufwerke ohne Admin-Befehl messen; verweigerte Laufwerke werden erkannt und erklaert.
+- Diagnose: Backups nach Art und Geraet; SMART, XProtect und Akku werden richtig ausgelesen;
+  Backup-Laufwerk wird vor der Pruefung abgefragt.
+- Einstellungen zeigen Version und Commit; eigenes Protokoll in der Seitenleiste; Sprachwahl in den
+  Einstellungen; Commit in Einstellungen und Protokoll anzeigen.
+- CI: Dependabot fuer GitHub Actions.
 
 ### Behoben
 
